@@ -1,0 +1,110 @@
+# Reproducing the retained release
+
+This project uses Python 3.11 and Node 20 or later. No paid API, GPU service or
+hosting is required. The web app needs no Python or dataset download.
+Install the tested research dependencies with `python -m pip install -r requirements.txt`.
+The optional official baseline uses its authors' PyTorch environment separately.
+
+## Run the product
+
+```sh
+cd web
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173
+```
+
+Open the printed localhost URL. Try the synthetic samples, a local H.264 MP4
+or WebM of at least 15 seconds, or the camera. Use HTTPS for a camera on
+another device. Models are already included; do not run an exporter merely
+to open the product. Build a public deployment from the sanitized snapshot,
+which excludes ignored local infant samples and their model overrides.
+
+## Inspect published evidence without raw videos
+
+`results/final_numbers.json` contains the v6 headline results and the v7
+release decision. Per-clip outputs, references and fold IDs are retained.
+
+```sh
+python -P research/v7/compare_ts.py
+python -P research/v7/robust_ts.py --summarize
+python -P research/v7/report_robust.py
+python -P research/scripts/final_numbers.py
+python -P research/scripts/export_evidence.py
+```
+
+These commands recompute statistics from completed results, not training or
+inference. `compare_ts.py` requires exactly 395 clips at each AIR speed and
+137 VEP-dev clips. Child bootstrap uses 4,000 draws, seed 0. The speed variants
+of a child remain in the same bootstrap cluster. Bootstrap and Wilcoxon
+tests answer different questions; both are reported.
+
+From `web`, run `npx tsx scripts/audit_review_policy.ts` to apply the current display rule to the 195 archived stage-2
+decisions. The script first matches every historical decision to the stored call. It then replays the display rule
+with no manual tally and reports the additional review workload. Human decisions are unobserved in this replay.
+
+To compare sequential and simultaneous video counting, point `TALLY_URL` at the local production preview and run
+`node scripts/compare_recount_time.mjs public/samples/phantom-fast.mp4` from `web`. The two browser runs use the same
+clip, playback speed and scripted marks. The script checks the full-precision worker estimate and interval before
+reporting elapsed time. It measures software waiting time with scripted input.
+
+## Rebuild inference or training, only when needed
+
+Acquire AIR-400 and VEP from their authors under the terms in
+`DATA_AND_LICENSES.md`. Videos and frame caches are deliberately excluded.
+By default, data are in `../data/air400/extracted`, `../data/vep`, and caches
+in `../data/cache`, relative to this repository. Python honours `TALLY_DATA`
+and `TALLY_CACHE`; the TypeScript shell runners honour `TALLY_CACHE`.
+Set it to an absolute cache-directory path when using a custom location.
+
+Use the stage commands in README for frame preparation, v5 nesting and v6
+rule calibration. Pin folds with `results/clips.csv`, and retain each subject
+in one fold across all speeds. A local v6 rebuild follows historical stage
+order; it must not be presented as a new untouched VEP test.
+
+The v7 development stack has its own commands:
+
+```sh
+TALLY_VARIANT=v7u TALLY_WORKERS=2 python -P research/v7/build_v7.py --workers 2
+python -P research/v7/rule_v7.py
+python -P research/v7/export_v7.py
+N=2 sh web/scripts/eval_v7.sh
+python -P research/v7/merge_engine.py
+python -P research/v7/compare_ts.py
+```
+
+Analysis caches must first be prepared by `research/v7/build_v7u.sh`; they
+use stab=1, whereas deployed fold models use stab=2. The cached-table nested
+run is canonical because CSV round trips can flip discrete rank choices;
+see the dated protocol. Never add `--shipped` to v7 export for this release:
+v7 failed acceptance. Never score VEP-test to select a development change.
+
+On 16 GB RAM, limit heavy processes to 1–2 workers, set `OMP_NUM_THREADS=1`
+and `OPENBLAS_NUM_THREADS=1`, and run training stages one at a time. Git Bash
+supports the shell examples; PowerShell uses `$env:OMP_NUM_THREADS='1'`.
+
+## Paired capture stress study
+
+```sh
+python -P research/v7/robust_ts.py --workers 2
+```
+
+This applies all nine `exp_robust.py` conditions to one deterministic clip
+per AIR subject, runs both TypeScript fold engines on the same float32
+frames, and resumes completed checkpoints. The subset is chosen by clip ID,
+without error-based selection. No models are retrained. Output includes MAE,
+within ±2, empirical range coverage, the width-gate recount share, accepted
+MAE and accepted errors >10/min. This is a controlled perturbation study,
+not a prospective clinical test or a full 395-clip robustness evaluation.
+`report_robust.py` requires all 306 results, verifies the paired cohort and
+clean-engine agreement, then writes the descriptive paired bootstrap results,
+the complete comparison table and `docs/figures/robustness.png`.
+`python -P research/v7/make_release_figures.py` redraws the release-decision
+and baseline-reference figures directly from `final_numbers.json`.
+
+## Baseline lineage
+
+The completed EfficientPhys re-run is not repeated by these commands.
+`results/baselines.json` and `docs/BASELINE_FAIRNESS.md` retain its exact
+matched/unmatched settings and paired-reference comparisons. Ultralytics
+weights and baseline checkpoints are not shipped.

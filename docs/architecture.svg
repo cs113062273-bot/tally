@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title>Tally architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#4b5e62"/>
+    </marker>
+    <style>
+      .h{font-size:13px;font-weight:650;fill:#0f2328}
+      .t{font-size:11.5px;fill:#4b5e62}
+      .lab{font-size:11px;font-weight:600;letter-spacing:.08em;fill:#7d8e91}
+      .box{fill:#fff;stroke:#d9e1e0;stroke-width:1.2}
+      .key{fill:#e5e9fb;stroke:#2a45c4;stroke-width:1.2}
+      .ln{stroke:#4b5e62;stroke-width:1.4;fill:none}
+      .mono{font-family:'IBM Plex Mono',Consolas,monospace;font-size:11px;fill:#2a45c4}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#f3f6f5"/>
+
+  <!-- device boundary -->
+  <rect x="24" y="24" width="1152" height="380" rx="14" fill="none" stroke="#2a45c4" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="44" y="50" class="lab">ON THE DEVICE · STATIC WEB APP · NO VIDEO LEAVES THE PHONE OR LAPTOP</text>
+
+  <!-- row 1: capture -->
+  <rect x="44" y="70" width="230" height="86" rx="10" class="box"/>
+  <text x="60" y="96" class="h">Camera or video file</text>
+  <text x="60" y="116" class="t">Rear or front camera, any browser;</text>
+  <text x="60" y="132" class="t">or a recorded clip. 60 s count.</text>
+
+  <rect x="314" y="70" width="270" height="86" rx="10" class="box"/>
+  <text x="330" y="96" class="h">Front end</text>
+  <text x="330" y="116" class="t">Grayscale, long side 320 px, 10 Hz.</text>
+  <text x="330" y="132" class="t">Live checks: too dark · camera moving.</text>
+
+  <rect x="624" y="70" width="532" height="86" rx="10" class="box"/>
+  <text x="640" y="96" class="h">Web Worker · streaming engine (TypeScript, no ML runtime)</text>
+  <text x="640" y="116" class="t">Updates a provisional count every 5 s; the final result equals the batch result exactly.</text>
+  <text x="640" y="132" class="t">Same arithmetic as the Python reference (float32 parity), checked on every benchmark clip.</text>
+
+  <path d="M274 113H310" class="ln" marker-end="url(#a)"/>
+  <path d="M584 113H620" class="ln" marker-end="url(#a)"/>
+  <path d="M890 156V184" class="ln" marker-end="url(#a)"/>
+
+  <!-- row 2: engine stages -->
+  <g transform="translate(44 190)">
+    <rect x="0" width="148" height="132" rx="10" class="box"/>
+    <text x="12" y="24" class="h">1 Motion</text>
+    <text x="12" y="44" class="t">Lucas–Kanade flow</text>
+    <text x="12" y="60" class="t">per block, 10 s</text>
+    <text x="12" y="76" class="t">windows, 5 s hop,</text>
+    <text x="12" y="92" class="t">stitched.</text>
+
+    <rect x="163" width="148" height="132" rx="10" class="box"/>
+    <text x="175" y="24" class="h">2 Clean</text>
+    <text x="175" y="44" class="t">Jump removal,</text>
+    <text x="175" y="60" class="t">impulse filter,</text>
+    <text x="175" y="76" class="t">0.12–1.5 Hz band,</text>
+    <text x="175" y="92" class="t">whitening.</text>
+
+    <rect x="326" width="148" height="132" rx="10" class="key"/>
+    <text x="338" y="24" class="h">3 Which blocks</text>
+    <text x="338" y="44" class="t">Learned reliability</text>
+    <text x="338" y="60" class="t">score per block;</text>
+    <text x="338" y="76" class="t">top-32 consensus.</text>
+    <text x="338" y="116" class="mono">HGB · 4 speeds</text>
+
+    <rect x="489" width="148" height="132" rx="10" class="key"/>
+    <text x="501" y="24" class="h">4 Octave check</text>
+    <text x="501" y="44" class="t">Half, same or double</text>
+    <text x="501" y="60" class="t">the rate? Picks the</text>
+    <text x="501" y="76" class="t">period that the</text>
+    <text x="501" y="92" class="t">signal supports.</text>
+    <text x="501" y="116" class="mono">3-class HGB</text>
+
+    <rect x="652" width="148" height="132" rx="10" class="box"/>
+    <text x="664" y="24" class="h">5 Count</text>
+    <text x="664" y="44" class="t">Breath peaks;</text>
+    <text x="664" y="60" class="t">rate from the span</text>
+    <text x="664" y="76" class="t">first → last peak.</text>
+    <text x="664" y="92" class="t">Tally marks on screen.</text>
+
+    <rect x="815" width="148" height="132" rx="10" class="key"/>
+    <text x="827" y="24" class="h">6 How sure</text>
+    <text x="827" y="44" class="t">Difficulty model ×</text>
+    <text x="827" y="60" class="t">rate-binned conformal</text>
+    <text x="827" y="76" class="t">quantile → 90% range.</text>
+    <text x="827" y="116" class="mono">frozen before VEP</text>
+
+    <rect x="978" width="134" height="132" rx="10" class="box" stroke="#0f2328"/>
+    <text x="990" y="24" class="h">7 Decision</text>
+    <text x="990" y="44" class="t">IMCI age cut-off:</text>
+    <text x="990" y="62" class="t" fill="#b3321c" font-weight="600">FAST</text>
+    <text x="990" y="78" class="t" fill="#17734f" font-weight="600">NOT FAST</text>
+    <text x="990" y="94" class="t" fill="#a8620c" font-weight="600">RECOUNT</text>
+    <text x="990" y="116" class="t">Adults: NEWS2.</text>
+
+    <path d="M148 66H159" class="ln" marker-end="url(#a)"/>
+    <path d="M311 66H322" class="ln" marker-end="url(#a)"/>
+    <path d="M474 66H485" class="ln" marker-end="url(#a)"/>
+    <path d="M637 66H648" class="ln" marker-end="url(#a)"/>
+    <path d="M800 66H811" class="ln" marker-end="url(#a)"/>
+    <path d="M963 66H974" class="ln" marker-end="url(#a)"/>
+  </g>
+  <text x="44" y="350" class="t">Shaded stages are learned (gradient-boosted trees over signal-quality features, 1.1 MB JSON); the rest is signal processing.</text>
+  <text x="44" y="370" class="t">RECOUNT means "do not trust this reading": the range is too wide or crosses the cut-off, so count again or count by hand.</text>
+
+  <!-- evidence lane -->
+  <text x="44" y="440" class="lab">EVIDENCE · OFFLINE · DEPLOYED ENGINE, FIXED FOLDS AND EXPLICIT BASELINES</text>
+  <rect x="44" y="456" width="268" height="150" rx="10" class="box"/>
+  <text x="60" y="482" class="h">AIR-400 · development</text>
+  <text x="60" y="502" class="t">395 clips, 17 sleeping infants.</text>
+  <text x="60" y="518" class="t">Six published subject-disjoint folds;</text>
+  <text x="60" y="534" class="t">nested cross-fitting for every</text>
+  <text x="60" y="550" class="t">stacked model.</text>
+  <text x="60" y="582" class="mono">pooled MAE + child-level bootstrap</text>
+
+  <rect x="332" y="456" width="268" height="150" rx="10" class="box"/>
+  <text x="348" y="482" class="h">Fast-breathing stress test</text>
+  <text x="348" y="502" class="t">Every clip replayed at 0.6×, 1.5×</text>
+  <text x="348" y="518" class="t">and 2× speed (up to 86 /min), so</text>
+  <text x="348" y="534" class="t">fast-breathing cut-offs can be</text>
+  <text x="348" y="550" class="t">checked.</text>
+  <text x="348" y="582" class="mono">miss / recount on all clips</text>
+
+  <rect x="620" y="456" width="268" height="150" rx="10" class="key"/>
+  <text x="636" y="482" class="h">VEP · staged evaluation</text>
+  <text x="636" y="502" class="t">332 children, 0–59 months, three</text>
+  <text x="636" y="518" class="t">Bangladeshi facilities; expert-panel</text>
+  <text x="636" y="534" class="t">video counts; 137 dev / 195 test.</text>
+  <text x="636" y="550" class="t">Stage 1 preceded development.</text>
+  <text x="636" y="582" class="mono">prior exposure disclosed</text>
+
+  <rect x="908" y="456" width="248" height="150" rx="10" class="box"/>
+  <text x="924" y="482" class="h">Official deep baselines</text>
+  <text x="924" y="502" class="t">AIR-400 authors' code, re-run</text>
+  <text x="924" y="518" class="t">locally on the same folds, the same</text>
+  <text x="924" y="534" class="t">reference and the same metrics.</text>
+  <text x="924" y="582" class="mono">paired bootstrap + Wilcoxon</text>
+</svg>
