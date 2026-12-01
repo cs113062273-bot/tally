@@ -1,0 +1,58 @@
+{
+ "n": 195,
+ "pos": {
+  "fast": {
+   "fast": 1,
+   "notfast": 0,
+   "recount": 7
+  },
+  "notfast": {
+   "fast": 0,
+   "notfast": 3,
+   "recount": 0
+  },
+  "recount": {
+   "fast": 0,
+   "notfast": 5,
+   "recount": 26
+  }
+ },
+ "neg": {
+  "notfast": {
+   "notfast": 53,
+   "recount": 4
+  },
+  "recount": {
+   "notfast": 61,
+   "recount": 35
+  }
+ },
+ "miss": {
+  "s1": 8,
+  "s2": 3,
+  "n": 42,
+  "discordant": [
+   5,
+   0
+  ],
+  "mcnemar_p": 0.0625
+ },
+ "strict": {
+  "s1": 1,
+  "s2": 8,
+  "n": 42,
+  "discordant": [
+   0,
+   7
+  ],
+  "mcnemar_p": 0.015625
+ },
+ "cov90": {
+  "s1": 0.8307692307692308,
+  "s2": 0.9128205128205128
+ },
+ "recount_all": {
+  "s1": 0.36923076923076925,
+  "s2": 0.6512820512820513
+ }
+}

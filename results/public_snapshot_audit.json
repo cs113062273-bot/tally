@@ -1,0 +1,28 @@
+{
+  "target_directory": "tally-public-ready",
+  "published": false,
+  "n_tracked_files": 588,
+  "n_commits": 1,
+  "checks": {
+    "one_commit": true,
+    "no_tags": true,
+    "no_remotes": true,
+    "no_private_author_or_committer_email": true,
+    "synthetic_media_only": true,
+    "no_local_samples_or_builds": true,
+    "no_user_paths": true,
+    "no_personal_email_in_tree": true,
+    "no_token_pattern": true,
+    "retained_v6_model": true
+  },
+  "pass": true,
+  "unexpected_media": [],
+  "forbidden_paths": [],
+  "local_path_files": [],
+  "email_files": [],
+  "secret_files": [],
+  "limits": [
+    "pattern-based source audit, not a legal licence determination",
+    "model parameters retain research/non-commercial terms; no baseline neural weights are shipped"
+  ]
+}

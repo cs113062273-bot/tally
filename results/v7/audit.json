@@ -1,0 +1,52 @@
+{
+ "1_vep_test_isolation": {
+  "ok": true,
+  "detail": {
+   "csv_hits": {},
+   "weight_files_from_test": 0,
+   "v7_caches_with_test_clips": 0,
+   "n_test": 195,
+   "n_dev": 137
+  }
+ },
+ "2_subject_disjoint": {
+  "ok": true,
+  "detail": {
+   "subjects": 154,
+   "multi_fold": 0
+  }
+ },
+ "3_vep_fold_map": {
+  "ok": true,
+  "detail": {
+   "n": 137
+  }
+ },
+ "4_nesting": {
+  "ok": true,
+  "detail": {
+   "refit_maxdiff": {
+    "k0_j1": 0.0,
+    "k3_j5": 0.0,
+    "k2_j2": 0.0
+   },
+   "outer_rows_fold_k_only": true,
+   "inner_rows_fold_j_only": true
+  }
+ },
+ "5_cache_complete": {
+  "ok": true,
+  "detail": {
+   "counts": {
+    "v7u_s0.6": 395,
+    "v7u_s1": 395,
+    "v7u_s1.5": 395,
+    "v7u_s2": 395,
+    "vep_v7u": 137,
+    "base": 395,
+    "vep_base": 137
+   },
+   "built_by": "research/v7/build_v7u.sh (gmc=1 stab=1, GMC only on moving segments); TS ships stab=2 (half-resolution tracker, <= 0.02 px from stab=1 on the parity clips)"
+  }
+ }
+}

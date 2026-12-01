@@ -1,0 +1,131 @@
+{
+  "source": "raw TS shards; no inference repeated",
+  "sets": {
+    "vepdev": {
+      "n": 137,
+      "missing": 0,
+      "duplicates": 0,
+      "stale": 0,
+      "fold_mapping": "PASS",
+      "shards": [
+        {
+          "file": "vepdev_p0.csv",
+          "rows": 34
+        },
+        {
+          "file": "vepdev_p1.csv",
+          "rows": 35
+        },
+        {
+          "file": "vepdev_p2.csv",
+          "rows": 34
+        },
+        {
+          "file": "vepdev_p3.csv",
+          "rows": 34
+        }
+      ]
+    },
+    "air_s1": {
+      "n": 395,
+      "missing": 0,
+      "duplicates": 0,
+      "stale": 0,
+      "fold_mapping": "PASS",
+      "shards": [
+        {
+          "file": "air_s1_p0.csv",
+          "rows": 98
+        },
+        {
+          "file": "air_s1_p1.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s1_p2.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s1_p3.csv",
+          "rows": 99
+        }
+      ]
+    },
+    "air_s0.6": {
+      "n": 395,
+      "missing": 0,
+      "duplicates": 0,
+      "stale": 0,
+      "fold_mapping": "PASS",
+      "shards": [
+        {
+          "file": "air_s0.6_p0.csv",
+          "rows": 98
+        },
+        {
+          "file": "air_s0.6_p1.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s0.6_p2.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s0.6_p3.csv",
+          "rows": 99
+        }
+      ]
+    },
+    "air_s1.5": {
+      "n": 395,
+      "missing": 0,
+      "duplicates": 0,
+      "stale": 0,
+      "fold_mapping": "PASS",
+      "shards": [
+        {
+          "file": "air_s1.5_p0.csv",
+          "rows": 98
+        },
+        {
+          "file": "air_s1.5_p1.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s1.5_p2.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s1.5_p3.csv",
+          "rows": 99
+        }
+      ]
+    },
+    "air_s2": {
+      "n": 395,
+      "missing": 0,
+      "duplicates": 0,
+      "stale": 0,
+      "fold_mapping": "PASS",
+      "shards": [
+        {
+          "file": "air_s2_p0.csv",
+          "rows": 98
+        },
+        {
+          "file": "air_s2_p1.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s2_p2.csv",
+          "rows": 99
+        },
+        {
+          "file": "air_s2_p3.csv",
+          "rows": 99
+        }
+      ]
+    }
+  },
+  "complete": true
+}

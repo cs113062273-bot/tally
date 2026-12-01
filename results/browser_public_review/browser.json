@@ -1,0 +1,30 @@
+{
+  "input": "synthetic phantoms only; no human camera validation",
+  "url": "http://127.0.0.1:4174/",
+  "checks": [
+    {
+      "name": "desktop measure",
+      "pass": true
+    },
+    {
+      "name": "desktop evidence",
+      "pass": true
+    },
+    {
+      "name": "desktop method",
+      "pass": true
+    },
+    {
+      "name": "calm sample through real Web Worker",
+      "pass": true,
+      "rr": 33,
+      "range": "90% range 31–35",
+      "verdict": "Not fast breathing\n\nBelow the 50/min threshold for a child aged 2–12 months.",
+      "external_requests": 0
+    }
+  ],
+  "limitations": [
+    "mobile viewport emulation is not an Android/iOS device test",
+    "Safari and Firefox are not installed or tested"
+  ]
+}
