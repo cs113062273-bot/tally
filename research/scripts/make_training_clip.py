@@ -31,6 +31,9 @@ def main():
     parser.add_argument("video", type=Path)
     parser.add_argument("--rate", type=float, default=54.)
     parser.add_argument("--amplitude", type=float, default=6.5)
+    parser.add_argument("--shake", type=float, default=0., help="Camera translation amplitude in output pixels")
+    parser.add_argument("--shake-hz", type=float, default=1.18)
+    parser.add_argument("--crf", type=int, default=19)
     args = parser.parse_args()
     cv2.setNumThreads(1)
     image = cv2.imread(str(args.image))
@@ -44,14 +47,20 @@ def main():
     encoding = [
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264",
-        "-crf", "19", "-preset", "fast", "-threads", "3", "-pix_fmt", "yuv420p",
+        "-crf", str(args.crf), "-preset", "fast", "-threads", "3", "-pix_fmt", "yuv420p",
         "-movflags", "+faststart", str(args.video),
     ]
     with subprocess.Popen(encoding, stdin=subprocess.PIPE) as process:
-        for gain in amplitude:
+        for seconds, gain in zip(t, amplitude, strict=True):
             frame = cv2.remap(image, (x - 2.6 * spread * gain).astype(np.float32), (y + lift * gain).astype(np.float32),
                               cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             frame = np.clip(frame * (1 + shade[:, :, None] * gain), 0, 255).astype(np.uint8)
+            if args.shake:
+                phase = 2 * np.pi * args.shake_hz * seconds
+                # The same breath trace can be rendered with and without this field-wide disturbance.
+                camera = np.array([[1., 0., args.shake * np.sin(phase)],
+                                   [0., 1., .6 * args.shake * np.sin(phase + .8)]], dtype=np.float32)
+                frame = cv2.warpAffine(frame, camera, (W, H), borderMode=cv2.BORDER_REFLECT)
             process.stdin.write(frame.tobytes())
         process.stdin.close()
         if process.wait():
@@ -62,6 +71,8 @@ def main():
         "synthetic": True, "kind": "generated training mannequin", "ref": reference,
         "rate_nominal": args.rate, "breath_times": times[times <= SECONDS].round(4).tolist(),
         "seconds": SECONDS, "fps": FPS, "amplitude_pixels": args.amplitude,
+        "event_count_first_minute": int(inside.size),
+        "camera_motion": {"amplitude_pixels": args.shake, "frequency_hz": args.shake_hz} if args.shake else None,
     }, indent=2) + "\n", encoding="utf-8")
     print(f"Synthetic reference: {reference:.3f} breaths/min")
 

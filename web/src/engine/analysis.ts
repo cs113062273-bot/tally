@@ -196,45 +196,46 @@ export function meanAbsDiff(a: Float32Array, b: Float32Array): number {
 }
 
 /** Stage-1 analysis from the stitched displacement signals. */
-export function analyzeSignals(Xraw: Float64Array, T: number, gh: number, gw: number, J: number[], p: Params): Analysis {
+export function analyzeSignals(Xraw: Float64Array, T: number, gh: number, gw: number, J: number[], p: Params,
+  prefilteredImpulsiveness?: Float64Array): Analysis {
   const nb = gh * gw, S = CH * nb;
   const X = Xraw; // modified in place
-  const isJ = new Uint8Array(T);
-  for (const j of J) isJ[j] = 1;
-  const imp = new Float64Array(S);
-  const kTop = Math.max(1, Math.floor(0.03 * (T - 1)));
-  const d = new Float64Array(T - 1);
-  for (let s = 0; s < S; s++) {
-    const o = s * T;
-    // remove jumps: zero increments at refresh frames, re-integrate
-    if (J.length) {
-      let acc = X[o], prev = X[o];
-      for (let t = 1; t < T; t++) {
-        const cur = X[o + t];
-        const inc = isJ[t] ? 0 : cur - prev;
-        prev = cur;
-        acc += inc;
-        X[o + t] = acc;
-      }
-    }
-    let tot = 0;
-    for (let t = 1; t < T; t++) { d[t - 1] = Math.abs(X[o + t] - X[o + t - 1]); tot += d[t - 1]; }
-    const sd = Float64Array.from(d).sort();
-    let top = 0;
-    for (let k = 0; k < kTop; k++) top += sd[sd.length - 1 - k];
-    imp[s] = top / (tot + 1e-12);
-  }
-  // band-pass
-  const sos = butterBandpass(2, p.band[0], p.band[1], p.fs);
   const col = new Float64Array(T);
-  for (let s = 0; s < S; s++) {
-    const o = s * T;
-    let m = 0;
-    for (let t = 0; t < T; t++) m += X[o + t];
-    m /= T;
-    for (let t = 0; t < T; t++) col[t] = X[o + t] - m;
-    const y = sosfiltfilt(sos, col);
-    X.set(y, o);
+  const imp = prefilteredImpulsiveness ?? new Float64Array(S);
+  if (!prefilteredImpulsiveness) {
+    const isJ = new Uint8Array(T);
+    for (const j of J) isJ[j] = 1;
+    const kTop = Math.max(1, Math.floor(0.03 * (T - 1)));
+    const d = new Float64Array(T - 1);
+    for (let s = 0; s < S; s++) {
+      const o = s * T;
+      // Remove jumps by zeroing increments at refresh frames, then re-integrating.
+      if (J.length) {
+        let acc = X[o], prev = X[o];
+        for (let t = 1; t < T; t++) {
+          const cur = X[o + t];
+          const inc = isJ[t] ? 0 : cur - prev;
+          prev = cur;
+          acc += inc;
+          X[o + t] = acc;
+        }
+      }
+      let tot = 0;
+      for (let t = 1; t < T; t++) { d[t - 1] = Math.abs(X[o + t] - X[o + t - 1]); tot += d[t - 1]; }
+      const sd = Float64Array.from(d).sort();
+      let top = 0;
+      for (let k = 0; k < kTop; k++) top += sd[sd.length - 1 - k];
+      imp[s] = top / (tot + 1e-12);
+    }
+    const sos = butterBandpass(2, p.band[0], p.band[1], p.fs);
+    for (let s = 0; s < S; s++) {
+      const o = s * T;
+      let m = 0;
+      for (let t = 0; t < T; t++) m += X[o + t];
+      m /= T;
+      for (let t = 0; t < T; t++) col[t] = X[o + t] - m;
+      X.set(sosfiltfilt(sos, col), o);
+    }
   }
   // spectra on the band
   const fft = new RFFT(p.nfft);

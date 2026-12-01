@@ -63,5 +63,7 @@
   ],
   "seconds": 62,
   "fps": 30,
-  "amplitude_pixels": 6.5
+  "amplitude_pixels": 6.5,
+  "event_count_first_minute": 54,
+  "camera_motion": null
 }

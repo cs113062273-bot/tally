@@ -3,6 +3,7 @@
 // most pairwise comparisons (mean win probability against every other hypothesis of the clip).
 import type { Analysis } from './analysis';
 import { RFFT, hanning, interp, mean, median, std } from './dsp';
+import { motionEvidence, peripheralMotion } from './motionEvidence';
 import { argsortDesc, autocorr, bandCols, columns, countRate, fuse, fusedWave, hgbRaw, interpPeak, type HGB } from './estimator';
 
 const NWIN = 4;
@@ -120,6 +121,11 @@ function meanCorr(cols: Float64Array[]): number {
 
 export type CandidateSources = 'local' | 'deformation';
 export interface Pool { hyps: Hyp[]; waves: Float64Array[]; peaks: number[][]; rates: number[] }
+
+export function addMotionEvidence(a: Analysis, pool: Pool, fs: number) {
+  const references = peripheralMotion(a);
+  pool.hyps.forEach((h, i) => Object.assign(h, motionEvidence(pool.waves[i], references, h.f, fs)));
+}
 
 export function hypotheses(a: Analysis, w: Float64Array, fs: number, sources?: CandidateSources): Pool {
   const { S, T, fb, F, inner, feats } = a;

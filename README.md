@@ -34,7 +34,13 @@ npm run dev        # open the printed URL in a current desktop browser
 ```
 
 Open the [public app](https://cs113062273-bot.github.io/tally/), select **Try the sample**, choose **2–11 mo**, then start the count.
-The bundled clip animates the chest and belly of a generated training mannequin at a known rate.
+The bundled videos animate the chest and belly of a generated training mannequin. The same body and camera angle show
+steady breathing, clear fast breathing, faint chest motion, a rate close to the cut-off, and shallow breathing with
+camera shake. Each result shows the interval-based reference and the number of scheduled events in the first minute.
+The faint-motion and shake videos use the same authored breath times and chest amplitude.
+The [training clip generator](research/scripts/make_training_clip.py) and adjacent sample JSON files record the
+rendering parameters and the scheduled breath times for each case. On the shake clip, the current model counts the
+faster camera movement. The app marks the result as a false elevation for this known example.
 Select **Recount by hand** to play the analysed minute, slow it down, and mark breaths directly on
 the timeline. After the clip finishes, **Compare with estimate** shows your tally alongside the automated result.
 With a local recording, **Count by hand alongside Tally** plays the measured segment while the worker analyses its
@@ -210,6 +216,13 @@ v1–v4 are Python cross-validation runs without strict nesting (results/runs).
 **Which reference.** AIR-400's official reference is the peak frequency of the label waveform; it disagrees with the
 annotated breaths by more than 2/min on 155 of 395 clips, on 82 of them by close to double. Tally is scored against the
 breath marks; both columns are in [results/clips.csv](results/clips.csv).
+
+### Candidate credibility and periodic motion
+
+The [threshold study](results/v7/threshold_study/README.md) separates estimation, waveform credibility and threshold
+decisions. Its [protocol](research/v7/THRESHOLD_PROTOCOL.md) covers the frozen v7 block-weight replay, independent
+development split and new motion perturbations. Prediction, candidate and calibration tables allow the main results to
+be recomputed without the videos.
 
 ## Reproduce
 

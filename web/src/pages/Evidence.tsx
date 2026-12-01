@@ -344,6 +344,7 @@ export function Evidence() {
             We kept v6. The clinic development set is not an independent test, and v7 was not run on the 195 test children.
           </p>
           <p className="caption">Both versions used the TypeScript engine on identical clips. The protocol, complete paired results and parity diagnosis are in the repository.</p>
+          <p className="caption">The follow-up <a href="https://github.com/cs113062273-bot/tally/tree/main/results/v7/threshold_study">threshold and motion study</a> publishes candidate rankings, calibration rows and the remaining false alerts under motion.</p>
         </div>
       </section>
 

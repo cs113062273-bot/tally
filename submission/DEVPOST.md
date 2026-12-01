@@ -10,6 +10,8 @@ observation and lets staff replay the same minute when the count is uncertain. A
 Open the [public app](https://cs113062273-bot.github.io/tally/) and try the **synthetic training mannequin**. Choose
 **2–11 months** and open the estimated range after analysis. It straddles 50 breaths/min. Replay the minute to
 mark visible breaths, or start with **Count by hand alongside Tally**. The estimate stays hidden while you mark.
+Compare steady and fast breathing with matched shallow-breathing clips recorded with and without synthetic camera
+shake. The app reports the authored interval-based frequency and the number of scheduled breaths in the first minute.
 
 ## Method
 
@@ -28,8 +30,13 @@ The same dominant motion can defeat a human and an automated estimate. By rerunn
 Seven lacked such a candidate. Local waveforms recover four of the seven missing candidates in the original TypeScript
 front end. A matched ranker ablation also improved Recall@1 from 76.6% to 80.3% on the Dhaka development videos by
 preserving candidate context and ranking actual count errors. Spatial flow derivatives rejected pure translation in
-an analytic check and still produced serious errors on perturbed infant clips. We report those failures and retain
-the evaluated v6 release. [Research report](../results/v7/RANKER_ABLATION_REPORT.md).
+an analytic check and still produced serious errors on perturbed infant clips. A follow-up [threshold study](../results/v7/threshold_study/README.md)
+separates which waveform to count from whether a competing fast rhythm deserves attention. The earlier hybrid's loss
+from 17 to eight correct direct elevations came from wider intervals. Point-estimate swaps alone retained all ten
+lost cases. The follow-up reached 21/42 correct direct elevations and 4.53/min MAE on the same 137 development clips,
+with 0/95 false direct elevations. The fixed motion screens still produced false alerts. The study publishes
+candidate ranks, threshold calls and calibration rows for independent analysis.
+The app uses the evaluated v6 release. [Candidate-generation report](../results/v7/RANKER_ABLATION_REPORT.md).
 
 ## Evaluation
 
@@ -70,9 +77,8 @@ Periodic camera motion and fast, shallow breaths can produce large errors with a
 do not establish performance in other settings. Our browser tests use synthetic footage and timed scripted actions.
 Whether the workflow improves reader accuracy or saves staff time requires a participant study.
 
-With another month, we would compare pure manual counting, sequential review and simultaneous counting on the same
-clip set with counterbalanced readers, then evaluate the frozen system on a new site. We would record time to a
-committed result, count error, missed fast breathing and unresolved measurements.
+With another month, we would test motion attribution against synchronized camera references and evaluate a frozen rule
+on a new site. The study would track false elevations during motion, missed fast breathing, and unresolved measurements.
 
 ## Attribution
 

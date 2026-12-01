@@ -2,7 +2,8 @@
 // calibrated interval. Mirrors research/tally_ref/{decide,octave,deploy}.py (v5).
 import type { Analysis, Params } from './analysis';
 import { butterBandpass, findPeaks, interp, mean, sosfiltfilt, std } from './dsp';
-import { hypotheses, rankHypotheses, type CandidateSources } from './hypotheses';
+import { hypotheses, rankHypotheses, addMotionEvidence, type CandidateSources, type Pool } from './hypotheses';
+import { credibleFastEvidence, type ThresholdEvidence } from './thresholdEvidence';
 
 type Node = [number, number, number, number, number, number, number]; // feat, thr, left, right, leaf, value, missLeft
 export interface HGB { features: string[]; baseline: number; trees: Node[][] }
@@ -12,6 +13,7 @@ export interface Models {
   /** v7: pairwise ranker over the hypothesis pool (replaces the octave arbiter when present). */
   ranker?: HGB;
   candidateSources?: CandidateSources;
+  authenticity?: HGB;
   conformal: Record<'80' | '90' | '95', number>; abstain_hw90: number;
   /** Frozen v5.1 rule: per-bin (predicted rate) conformal quantiles + relative quality gate. */
   mondrian?: { edges: number[]; q: Record<'80' | '90' | '95', number[]> }; gate?: number;
@@ -27,14 +29,19 @@ export const SAFETY_CUTOFFS = [40, 50, 60] as const;
  * AND (when a safety tau is given) the consensus spectrum shows no strong peak at or above the cut-off.
  */
 export function callAt(
-  e: { rr: number; halfWidth: Record<'90', number>; decision: string; hFast?: Record<string, number> },
+  e: { rr: number; halfWidth: Record<'90', number>; decision: string; hFast?: Record<string, number>;
+    candidateEvidence?: Record<string, ThresholdEvidence> },
   thr: number, tau?: number,
+  evidenceRule?: { reviewAt?: number; elevateAt?: number },
 ): Call {
+  const evidence = e.candidateEvidence?.[String(thr)];
+  if (evidenceRule?.elevateAt !== undefined && evidence && evidence.contrast > evidenceRule.elevateAt) return 'fast';
   if (e.decision === 'recount') return 'recount';
   if (e.rr - e.halfWidth['90'] >= thr) return 'fast';
   if (e.rr + e.halfWidth['90'] < thr) {
     const h = e.hFast?.[String(thr)];
     if (tau !== undefined && h !== undefined && !(h < tau)) return 'recount';
+    if (evidenceRule?.reviewAt !== undefined && evidence && evidence.fast > evidenceRule.reviewAt) return 'recount';
     return 'notfast';
   }
   return 'recount';
@@ -90,6 +97,7 @@ export interface Estimate {
   peaks: number[];            // detected breaths (sample indices)
   consensus: Float64Array;    // consensus spectrum on a.fb
   hFast: Record<string, number>; // max consensus at f >= T/60 over its overall max (inner band), T in SAFETY_CUTOFFS
+  candidateEvidence?: Record<string, ThresholdEvidence>;
 }
 
 export function argsortDesc(a: ArrayLike<number>): number[] {
@@ -161,17 +169,30 @@ export function autocorr(x: Float64Array, lag: number): number {
 
 const TAGS = [['half', 0.5], ['one', 1.0], ['dbl', 2.0]] as const;
 
-export function estimate(a: Analysis, models: Models): Estimate {
-  const p = models.params;
-  const { S, F, T, fb, inner, Qp } = a;
-  // ---- block reliability
-  const bf = models.block.features.map((n) => a.feats[n]);
+export function blockWeights(a: Analysis, block: HGB): Float64Array {
+  const bf = block.features.map((n) => a.feats[n]);
   const x = new Float64Array(bf.length);
-  const w = new Float64Array(S);
-  for (let s = 0; s < S; s++) {
+  const w = new Float64Array(a.S);
+  for (let s = 0; s < a.S; s++) {
     for (let j = 0; j < bf.length; j++) x[j] = bf[j][s];
-    w[s] = 1 / (1 + Math.exp(-hgbRaw(models.block, x)));
+    w[s] = 1 / (1 + Math.exp(-hgbRaw(block, x)));
   }
+  return w;
+}
+
+export function scoreCandidates(pool: Pick<Pool, 'hyps' | 'rates'>, ranker: HGB, authenticity?: HGB) {
+  const scores = rankHypotheses(pool.hyps, ranker);
+  const probabilities = authenticity && pool.hyps.map((h) => 1 / (1 + Math.exp(-hgbRaw(authenticity,
+    authenticity.features.map((name) => Math.fround(h[name] ?? NaN))))));
+  const combined = probabilities?.map((p, i) => .65 * scores[i] + .35 * p);
+  return { scores, probabilities, combined,
+    evidence: probabilities && credibleFastEvidence(pool.rates, probabilities, SAFETY_CUTOFFS) };
+}
+
+export function estimate(a: Analysis, models: Models, inspect?: (pool: Pool, scores: number[]) => void): Estimate {
+  const p = models.params;
+  const { F, T, fb, inner, Qp } = a;
+  const w = blockWeights(a, models.block);
   // ---- consensus
   const ord = argsortDesc(w);
   const order = ord.slice(0, p.topk);
@@ -232,10 +253,14 @@ export function estimate(a: Analysis, models: Models): Estimate {
   let rr = Number.isFinite(rrCount) ? rrCount : rrPeak;
   let outWave = wave, outPeaks = peaks;
   let octave: Estimate['octave'] = 'one';
+  let candidateEvidence: Estimate['candidateEvidence'];
   // ---- v7 hypothesis pool + pairwise ranker
   if (models.ranker) {
     const pool = hypotheses(a, w, p.fs, models.candidateSources);
-    const sc = rankHypotheses(pool.hyps, models.ranker);
+    if (models.authenticity || models.ranker.features.some((name) => name.includes('motion_'))) addMotionEvidence(a, pool, p.fs);
+    const { scores: sc, evidence } = scoreCandidates(pool, models.ranker, models.authenticity);
+    candidateEvidence = evidence;
+    inspect?.(pool, sc);
     let jb = 0;
     for (let j = 1; j < sc.length; j++) if (sc[j] > sc[jb]) jb = j;
     const srt = [...sc].sort((u, v) => v - u);
@@ -297,5 +322,6 @@ export function estimate(a: Analysis, models: Models): Estimate {
     rr, rrPeak, rrCount, octave, halfWidth, scale, q,
     decision: ok ? 'ok' : 'recount',
     weights: w, order, wave: outWave, peaks: outPeaks, consensus: cons, hFast,
+    ...(candidateEvidence ? { candidateEvidence } : {}),
   };
 }

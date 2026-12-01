@@ -12,7 +12,7 @@ const MIN_SECONDS = 15;
 /** Entry of public/samples/samples.json (and the optional, git-ignored samples.local.json). */
 export interface SampleEntry {
   id: string; file: string; title: string; blurb: string; ref: number; kind: 'synthetic' | 'recording';
-  truth: string; models?: string;
+  truth: string; models?: string; eventCount?: number; cameraRate?: number; fixture?: boolean;
 }
 
 export async function loadSamples(): Promise<SampleEntry[]> {

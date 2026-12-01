@@ -25,6 +25,7 @@ export function Measure() {
   const [samples, setSamples] = useState<SampleEntry[]>([]);
   useEffect(() => { loadSamples().then(setSamples); }, []);
   const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
+  const otherSamples = samples.filter((sample) => sample !== featuredSample && !sample.fixture);
   const v = videoRef.current;
   const size = v && v.videoWidth ? frameSize(v.videoWidth, v.videoHeight) : { W: 320, H: 180 };
   const snap = s.result ?? s.provisional;
@@ -120,8 +121,16 @@ export function Measure() {
       {!short && cutOff !== undefined && <ThresholdBar threshold={cutOff} rr={res ? res.rr : null} hw={res ? res.halfWidth['90'] : null} />}
     </>
   );
-  const sampleReference = res && s.sample && (
-    <p className="truth">{s.sample.truth.split('{ref}')[0]}<b className="num">{s.sample.ref.toFixed(1)}</b>{s.sample.truth.split('{ref}')[1] ?? ''}</p>
+  const examples = s.sample;
+  const falseFastSample = examples?.cameraRate !== undefined && cutOff !== undefined
+    && examples.ref < cutOff && automated?.kind === 'fast';
+  const sampleReference = res && examples && (
+    <div className="truth">
+      <p>{examples.truth.split('{ref}')[0]}<b className="num">{examples.ref.toFixed(1)}</b>{examples.truth.split('{ref}')[1] ?? ''}
+        {examples.eventCount !== undefined && <> The first minute contains <b className="num">{examples.eventCount}</b> scheduled breaths.</>}
+      </p>
+      {falseFastSample && <p><strong>False fast reading in this example.</strong> The camera moves at {examples.cameraRate?.toFixed(1)} cycles/min.</p>}
+    </div>
   );
 
   return (
@@ -215,9 +224,12 @@ export function Measure() {
                 <FileIcon />
                 <span><b>Open a video file</b><small>Choose a recording or drop it into the viewer.</small></span>
               </button>
-              {samples.filter((x) => x.id !== featuredSample?.id).map((x) => (
-                <button key={x.id} className="btn ghost" onClick={() => openSample(x)}>{x.title} sample</button>
-              ))}
+              {otherSamples.length > 0 && <div className="sample-options" role="group" aria-label="More example videos">
+                <span className="eyebrow">More synthetic examples</span>
+                {otherSamples.map((x) => <button key={x.id} className="input-option" onClick={() => openSample(x)}>
+                  <PlayIcon /><span><b>{x.title}</b><small>{x.blurb}</small></span>
+                </button>)}
+              </div>}
               {s.error && <div className="verdict recount" role="alert"><b>Measurement could not start</b><p>{s.error}</p></div>}
             </div>
           ) : liveTally ? (
