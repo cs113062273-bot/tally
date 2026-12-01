@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+__pycache__/
+*.pyc
+.vite/
+results/runs/*.log
+# third-party media: never commit (see DATA_AND_LICENSES.md)
+web/public/samples/air400-*
+web/public/samples/vep-*
+*.npy
+web/public/samples/samples.local.json
+web/public/samples/models-heldout.json
+results/v7/w/
+results/v7/nested*/
+results/v7/cands_*.csv
+# Resumable stress-study checkpoints; consolidated rows and summaries are tracked.
+results/robustness_ts/AIR_*.json
+results/robustness_ts/models_v6/

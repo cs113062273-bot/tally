@@ -1,0 +1,2 @@
+# Keep shell runners executable by Git Bash after a Windows checkout.
+*.sh text eol=lf
