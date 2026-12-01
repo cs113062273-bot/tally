@@ -1,0 +1,8 @@
+# Tested research environment, Python 3.11. The web app uses web/package-lock.json.
+numpy==2.3.1
+scipy==1.16.0
+pandas==2.3.0
+scikit-learn==1.7.0
+opencv-python==4.13.0.92
+h5py==3.16.0
+matplotlib==3.10.7
