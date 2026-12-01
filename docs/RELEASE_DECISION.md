@@ -111,6 +111,8 @@ when the reported range is narrow. These failure modes are disclosed in the
 Evidence page and model card. The paired synthetic perturbation study is in
 `results/robustness_ts/`; it is separate from real clinical validation.
 
-This release is a reproducible research prototype. Passing build/browser
-checks does not establish prospective clinical utility or a 95/100 quality
-score. Live adult validation and a recorded demonstration remain owner work.
+The app remains a research prototype. Browser checks cover software behavior.
+Prospective reader accuracy and operator time remain unmeasured.
+
+The [subsequent motion-routing study](../results/v7/HYBRID_REPORT.md) replays the paired development predictions,
+checks periodic-shake failures and runs a separate TypeScript research prototype.

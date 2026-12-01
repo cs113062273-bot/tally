@@ -130,6 +130,12 @@ AIR 1x MAE: v6 1.467437, v7 1.778613, increase **0.311175**, exceeding the pre-s
 AIR all-speed MAE: 2.723918 -> 2.926409. VEP-dev MAE: 9.312945 -> 5.630663,
 paired delta -3.682282, child-bootstrap 95% CI [-5.958495,-1.712154]; Wilcoxon p=0.062043.
 VEP-dev recount 57.664% -> 43.066%, miss 4/42 -> 3/42, strict FAST 0/42 -> 19/42.
+
+**Decision provenance correction (2026-12-01).** The left column of that historical comparison came from the
+v5.1 stage-1 rule. Recomputing v6's rule out of fold gives 86/137 recounts, 1/42 misses and 4/42 fast calls.
+Replaying the separately frozen clinic interval on Dhaka gives 90/137 recounts. The paired development comparison
+and the AIR release gate use the cross-fitted v6 rule. [Reproduction](../v7/HYBRID_REPORT.md).
+
 **v7 is rejected; v6 remains shipped. No acceptance criterion is changed and no v7 VEP-test run is performed.**
 
 Parity diagnosis reproduced the largest VEP discrepancy by changing tracker resolution within Python:

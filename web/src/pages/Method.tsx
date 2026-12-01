@@ -29,7 +29,7 @@ const STEPS = [
   },
   {
     title: 'Say how sure it is',
-    body: 'A second model predicts how hard this clip is from the quality of the result. Conformal calibration on held-out infants and clinic video turns that into a 90% range, separately for slow, middle and fast counts. Tally says “fast” only if the whole range is above the cut-off, and “not fast” only if the whole range is below it and no strong rhythm above the cut-off remains. Otherwise it asks for a recount.',
+    body: 'A second model rates the difficulty of the clip. Conformal calibration uses that score to form a 90% range. After age selection, a result below the cut-off requires the entire range to be below it, no strong faster rhythm, and a completed manual tally inside the range. An elevated reading in an infant under 2 months prompts a new full-minute observation.',
     figure: 'range',
   },
 ];
@@ -131,10 +131,10 @@ export function Method() {
         <div>
           <h2>Why it can say &ldquo;count again&rdquo;</h2>
           <p>
-            Tally asks for a recount when its calibrated range is too wide, crosses the age cut-off, or overlaps with evidence
-            of a faster rhythm. On held-out clinic video it missed fast breathing in
-            {' '}{ev.vep.test.paired.miss.s2} of {ev.vep.test.s2.imci.pos.n} children ({(ev.vep.test.s2.imci.miss * 100).toFixed(1)}%), and its 90% ranges held
-            {' '}{Math.round(ev.vep.test.s2.cov90 * 100)}% of the time. The price is a recount for about two in three clips.
+            Tally pauses the classification when the range is too wide, crosses the age cut-off, or a faster rhythm is visible.
+            Its historical v6 rule missed {ev.vep.test.paired.miss.s2} of {ev.vep.test.s2.imci.pos.n} fast-breathing children.
+            Replaying those predictions with the current display rule and no tally leaves
+            {' '}{ev.vep.review_policy.display_without_manual.recount} of {ev.vep.review_policy.children} results unresolved.
           </p>
         </div>
         <div>

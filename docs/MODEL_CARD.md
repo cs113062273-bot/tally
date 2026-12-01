@@ -6,8 +6,7 @@ Research on contactless respiratory-rate estimation from visible chest and
 abdominal motion, with an age-specific fast-breathing flag and a recount
 option. Intended for researchers and supervised demonstrations. No
 prospective clinical deployment or medical-device certification is claimed.
-Adult NEWS2 respiratory bands are displayed as a reference feature; adult
-estimator accuracy and NEWS2 decision performance have not been validated.
+The age-based decision interface covers children aged 0–59 months.
 
 ## Model and execution
 
@@ -58,10 +57,18 @@ Authoritative numbers: `results/final_numbers.json`.
 | VEP-test v6, 195 children | MAE 4.67/min (3.44–6.03) |
 | VEP-test fast children | 8 FAST / 3 NOT FAST / 31 RECOUNT, out of 42 |
 | VEP-test all children | 65.1% recount; 91.3% interval coverage |
+| Current app, archived VEP-test replay without a manual tally | 8 elevated estimates and 187 unresolved (95.9%) |
 
 The 5% missed-fast-breathing target was not met (3/42 = 7.1%). A recount is
 not a correct positive diagnosis. Range coverage is empirical on these sets,
 not a guarantee for new devices, sites, children or motion conditions.
+
+The current app requires a full-minute manual tally inside the automated range for a below-cut-off
+result. It prompts a fresh full-minute manual observation after an elevated reading in infants under
+2 months. [WHO young-infant chart booklet](https://www.who.int/publications/i/item/9789241516365).
+The replay holds all three historical misses for review. For all three, a low integer tally could also
+agree with the incorrect estimate because both counts use the same visible motion. The
+[policy replay](../results/vep/review_policy.json) quantifies these scenarios without observed human tallies.
 
 The v7 candidate improved VEP-dev but failed the pre-specified AIR regression
 limit. See `RELEASE_DECISION.md`; no exploratory v7 test result is claimed.
@@ -78,10 +85,10 @@ limit. See `RELEASE_DECISION.md`; no exploratory v7 test result is claimed.
 - AIR contains sleeping infants; clinic data come from one country. The
   model is not validated for diagnosis, treatment, emergency monitoring or
   ruling out pneumonia. Fast breathing is only one part of an assessment.
-- Frequent recounts can increase workload. A displayed “not fast” can be
-  wrong; it must not override clinical assessment or a manual count.
-- No live adult study has yet been performed. Automated camera tests use
-  synthetic phantoms through a fake webcam.
+- Frequent recounts can increase workload. Agreement can occur when both measurement methods follow
+  the wrong movement. Interpret both counts within the full clinical assessment.
+- Automated camera tests use synthetic phantoms through a virtual webcam. Reader accuracy and elapsed
+  time with human operators remain unmeasured.
 
 ## Baseline, licence and attribution
 

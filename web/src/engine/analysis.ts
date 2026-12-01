@@ -1,6 +1,6 @@
 // Stage 1: video -> per-block respiratory spectra and descriptors.
 // Mirrors research/tally_ref/core.py + pipeline.py (parity-tested on 395 clips).
-import { cameraSpread, ShakeTracker, warpFrame } from './stab';
+import { cameraSpread, trackCamera, warpFrame } from './stab';
 import {
   bartlett, butterBandpass, gaussKernel, gaussianBlur, gradient2d, hanning, median, RFFT, searchsorted, sosfiltfilt,
 } from './dsp';
@@ -345,13 +345,13 @@ export function analyzeSignals(Xraw: Float64Array, T: number, gh: number, gw: nu
 }
 
 /** Batch analysis of a whole clip (frames already in gray levels 0..255). */
-export function analyze(frames: Float32Array[], H: number, W: number, p: Params): Analysis {
+export function analyze(frames: Float32Array[], H: number, W: number, p: Params, cameraTrack?: [number, number][]): Analysis {
   const T = frames.length;
   const bl = frames.map((f) => prepareFrame(f, H, W, p));
   let sh: [number, number][] = [], bs: Float32Array[] = [];
   if (p.stab) {
-    const tr = new ShakeTracker(frames.slice(0, Math.min(T, 100)), H, W, (p.stab ?? 0) >= 2);
-    sh = frames.map((f) => tr.next(f, H, W));
+    sh = cameraTrack ?? trackCamera(frames, H, W, p.stab >= 2);
+    if (sh.length !== T) throw new Error('The camera track must cover every frame.');
     bs = frames.map((f, t) => prepareFrame(warpFrame(f, H, W, sh[t]), H, W, p));
   }
   const gm = new Float64Array(T - 1);

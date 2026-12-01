@@ -48,7 +48,7 @@ def main():
         n_clips=int(len(d)), n_subjects=int(d.subject.nunique()), air_source=fn["air_source"],
         all=a1["all"], consensus=accuracy(d[d.consensus]), accepted=a1["accepted"],  # same rows as final_numbers
         accept_rate=float(d.ok.mean()), cov90=a1["cov90"],
-        constant_baseline=float(np.mean([np.mean(np.abs(g.ref - d[d.fold != f].ref.mean())) for f, g in d.groupby("fold")])),
+        constant_baseline=float(pd.concat([(g.ref - d[d.fold != f].ref.mean()).abs() for f, g in d.groupby("fold")]).mean()),
         clips=[dict(k=r.key, s=names[r.subject], ref=round(r.ref, 2), fft=round(r.gt_fft, 2), rr=round(r.rr, 2),
                     hw=round(r.hw90, 2), ok=bool(r.ok), c=bool(r.consensus), u=round(r.u, 4)) for r in d.itertuples()],
         subjects=[dict(s=names[s], n=int(len(g)), mae=float(g.err.abs().mean()),
@@ -80,6 +80,11 @@ def main():
                   paired=fn["vep_paired"]),
     )
     t = pd.read_csv(os.path.join(RES, "vep", "v6test", "engine_test_scored.csv"))
+    with open(os.path.join(RES, "vep", "review_policy.json"), encoding="utf-8") as policy:
+        out["vep"]["review_policy"] = json.load(policy)
+    with open(os.path.join(RES, "browser_review_policy", "desktop.json"), encoding="utf-8") as workflow:
+        timing = json.load(workflow)["recorded_video"]
+        out["workflow_check"] = {k: timing[k] for k in ("sequential_seconds", "alongside_seconds")}
     short = {f: ("Upazila Health Complex" if "Upazila" in f else "Community Clinic" if "Community" in f else f)
              for f in t.facility.unique()}
     out["vep"]["points"] = [dict(r=round(r.ref, 1), e=round(r.rr, 1), ok=r.call != "recount", s=1, t=short[r.facility])

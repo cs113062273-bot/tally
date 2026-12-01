@@ -161,6 +161,11 @@ export function warpFrame(frame: Float32Array, H: number, W: number, d: [number,
 }
 
 /** Robust spread (px) of a shift track: 1.4826 x median absolute deviation, worst axis. */
+export function trackCamera(frames: Float32Array[], H: number, W: number, halfResolution: boolean) {
+  const tracker = new ShakeTracker(frames.slice(0, Math.min(frames.length, 100)), H, W, halfResolution);
+  return frames.map((frame) => tracker.next(frame, H, W));
+}
+
 export function cameraSpread(sh: [number, number][]): number {
   let best = 0;
   for (const ax of [0, 1]) {

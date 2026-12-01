@@ -1,0 +1,43 @@
+{
+  "scope": "Production build, desktop synthetic fixtures and scripted marks. Timing is wall-clock software workflow time per run.",
+  "chrome": "158.0.8127.37",
+  "recorded_video": {
+    "sample": "phantom-fast",
+    "sequential_seconds": 88.76,
+    "alongside_seconds": 60.17,
+    "difference_seconds": 28.59,
+    "identical_worker_rate": 56.38487490718014,
+    "identical_90_percent_half_width": 11.028946432257586,
+    "passed": [
+      "Age selection required",
+      "Estimate and trace hidden while tallying",
+      "Slow playback, duplicate mark filtering and undo",
+      "Full-minute comparison preserves estimator uncertainty",
+      "Unresolved manual review and clearing state on input change"
+    ]
+  },
+  "virtual_camera_chrome": {
+    "sample": "phantom-calm",
+    "seconds_to_confirmed_result": 61.11,
+    "scripted_marks": 33,
+    "range": "31.1–34.3",
+    "passed": [
+      "Camera denial and retry",
+      "Age selection required",
+      "Missed frame slots rejected",
+      "Stop and restart",
+      "Duplicate mark filtering and undo",
+      "Estimate hidden until manual confirmation",
+      "Confirmed below-cut-off result",
+      "No age classification for short clips"
+    ]
+  },
+  "virtual_camera_edge": {
+    "version": "158.0.4370.45",
+    "sample": "phantom-calm",
+    "seconds_to_confirmed_result": 61.04,
+    "scripted_marks": 33,
+    "range": "31.1–34.2",
+    "passed_same_checks_as_chrome_virtual_camera": true
+  }
+}

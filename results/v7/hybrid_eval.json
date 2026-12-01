@@ -1,0 +1,3577 @@
+{
+  "scope": "Exploratory development replay of archived TypeScript outputs and paired AIR perturbations.",
+  "thresholds": {
+    "camera_spread_px": 0.3,
+    "disagreement_breaths_per_minute": 5.0
+  },
+  "point_estimates": {
+    "air_1x": {
+      "route_v7": 21,
+      "point": {
+        "v6": {
+          "n": 395,
+          "mae": 1.4674373844364128,
+          "absolute_error_gt10": 12
+        },
+        "v7": {
+          "n": 395,
+          "mae": 1.7786128442074285,
+          "absolute_error_gt10": 19
+        },
+        "mean": {
+          "n": 395,
+          "mae": 1.4559731971401142,
+          "absolute_error_gt10": 10
+        },
+        "maximum": {
+          "n": 395,
+          "mae": 1.6092834829742002,
+          "absolute_error_gt10": 13
+        },
+        "routing": {
+          "n": 395,
+          "mae": 1.4426585647160912,
+          "absolute_error_gt10": 10
+        },
+        "oracle": {
+          "n": 395,
+          "mae": 1.1573244212616187,
+          "absolute_error_gt10": 6
+        }
+      },
+      "routing_vs_v6": {
+        "delta": -0.024778819720321588,
+        "delta_ci": [
+          -0.12338775961994636,
+          0.02740069615110657
+        ],
+        "p_boot": 0.6355,
+        "wilcoxon_p": 0.7353166906373405,
+        "n_subjects": 17,
+        "subjects_a_better": 4
+      },
+      "coverage": {
+        "v6": 0.979746835443038,
+        "v7": 0.9772151898734177,
+        "routing": 0.979746835443038,
+        "recalibrated": 0.9772151898734177
+      },
+      "median_engine_seconds_v7": 30.074,
+      "median_engine_seconds_v6": 17.917,
+      "median_engine_seconds_both_serial_estimate": 48.047
+    },
+    "air_all": {
+      "route_v7": 87,
+      "point": {
+        "v6": {
+          "n": 1580,
+          "mae": 2.7239179609004682,
+          "absolute_error_gt10": 100
+        },
+        "v7": {
+          "n": 1580,
+          "mae": 2.9264089051045437,
+          "absolute_error_gt10": 116
+        },
+        "mean": {
+          "n": 1580,
+          "mae": 2.7038616289363504,
+          "absolute_error_gt10": 99
+        },
+        "maximum": {
+          "n": 1580,
+          "mae": 2.803251427426461,
+          "absolute_error_gt10": 107
+        },
+        "routing": {
+          "n": 1580,
+          "mae": 2.7040628179675688,
+          "absolute_error_gt10": 97
+        },
+        "oracle": {
+          "n": 1580,
+          "mae": 2.096368978386722,
+          "absolute_error_gt10": 67
+        }
+      },
+      "routing_vs_v6": {
+        "delta": -0.019855142932899472,
+        "delta_ci": [
+          -0.16246593390281877,
+          0.08101717077861707
+        ],
+        "p_boot": 0.7505,
+        "wilcoxon_p": 0.5937116848746409,
+        "n_subjects": 17,
+        "subjects_a_better": 6
+      },
+      "coverage": {
+        "v6": 0.9183544303797468,
+        "v7": 0.930379746835443,
+        "routing": 0.920253164556962,
+        "recalibrated": 0.9183544303797468
+      },
+      "median_engine_seconds_v7": 30.773,
+      "median_engine_seconds_v6": 16.8525,
+      "median_engine_seconds_both_serial_estimate": 46.274
+    },
+    "vep_dev": {
+      "route_v7": 114,
+      "point": {
+        "v6": {
+          "n": 137,
+          "mae": 9.312945410879603,
+          "absolute_error_gt10": 32
+        },
+        "v7": {
+          "n": 137,
+          "mae": 5.630663084436396,
+          "absolute_error_gt10": 18
+        },
+        "mean": {
+          "n": 137,
+          "mae": 6.856313091831128,
+          "absolute_error_gt10": 25
+        },
+        "maximum": {
+          "n": 137,
+          "mae": 5.087133652275973,
+          "absolute_error_gt10": 15
+        },
+        "routing": {
+          "n": 137,
+          "mae": 6.00745544632087,
+          "absolute_error_gt10": 20
+        },
+        "oracle": {
+          "n": 137,
+          "mae": 4.804007667201214,
+          "absolute_error_gt10": 15
+        }
+      },
+      "routing_vs_v6": {
+        "delta": -3.305489964558733,
+        "delta_ci": [
+          -5.489065967270057,
+          -1.4129189416344194
+        ],
+        "p_boot": 0.0,
+        "wilcoxon_p": 0.13072660267534436,
+        "n_subjects": 137,
+        "subjects_a_better": 61
+      },
+      "coverage": {
+        "v6": 0.8905109489051095,
+        "v7": 0.9051094890510949,
+        "routing": 0.9051094890510949,
+        "recalibrated": 0.8759124087591241
+      },
+      "median_engine_seconds_v7": 30.043,
+      "median_engine_seconds_v6": 15.99,
+      "median_engine_seconds_both_serial_estimate": 45.538,
+      "v7_vs_v6": {
+        "delta": -3.6822823264432074,
+        "delta_ci": [
+          -5.954587174261073,
+          -1.7044434010636706
+        ],
+        "p_boot": 0.0,
+        "wilcoxon_p": 0.062042789868361516,
+        "n_subjects": 137,
+        "subjects_a_better": 77
+      }
+    },
+    "vep_at_least_60": {
+      "route_v7": 22,
+      "point": {
+        "v6": {
+          "n": 25,
+          "mae": 27.90879226467129,
+          "absolute_error_gt10": 13
+        },
+        "v7": {
+          "n": 25,
+          "mae": 15.317299475044308,
+          "absolute_error_gt10": 7
+        },
+        "mean": {
+          "n": 25,
+          "mae": 20.894129573605877,
+          "absolute_error_gt10": 13
+        },
+        "maximum": {
+          "n": 25,
+          "mae": 13.63220181979643,
+          "absolute_error_gt10": 7
+        },
+        "routing": {
+          "n": 25,
+          "mae": 16.5684753048154,
+          "absolute_error_gt10": 8
+        },
+        "oracle": {
+          "n": 25,
+          "mae": 13.408130412542027,
+          "absolute_error_gt10": 7
+        }
+      },
+      "routing_vs_v6": {
+        "delta": -11.34031695985589,
+        "delta_ci": [
+          -21.620904257443424,
+          -2.6176506714218557
+        ],
+        "p_boot": 0.0065,
+        "wilcoxon_p": 0.5266812848042953,
+        "n_subjects": 25,
+        "subjects_a_better": 10
+      },
+      "coverage": {
+        "v6": 0.76,
+        "v7": 0.84,
+        "routing": 0.84,
+        "recalibrated": 0.8
+      },
+      "median_engine_seconds_v7": 30.043,
+      "median_engine_seconds_v6": 16.007,
+      "median_engine_seconds_both_serial_estimate": 46.067
+    }
+  },
+  "vep_decisions": {
+    "v6": {
+      "expert_fast": {
+        "fast": 4,
+        "miss": 1,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 1,
+        "below": 45,
+        "n": 95
+      },
+      "recount": 86,
+      "new_misses": 0,
+      "new_false_fast": 0,
+      "specificity_among_committed": 0.9782608695652174,
+      "ui_without_tally": {
+        "correct_elevated": 4,
+        "false_elevated": 1,
+        "unresolved": 132
+      }
+    },
+    "v7": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 3,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 56,
+        "n": 95
+      },
+      "recount": 59,
+      "new_misses": 2,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    },
+    "routing": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 3,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 54,
+        "n": 95
+      },
+      "recount": 61,
+      "new_misses": 2,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    },
+    "disagreement_veto": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 2,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 52,
+        "n": 95
+      },
+      "recount": 64,
+      "new_misses": 1,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    },
+    "protect_below": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 1,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 37,
+        "n": 95
+      },
+      "recount": 80,
+      "new_misses": 0,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    },
+    "recalibrated": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 3,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 63,
+        "n": 95
+      },
+      "recount": 52,
+      "new_misses": 2,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    },
+    "recalibrated_protect_below": {
+      "expert_fast": {
+        "fast": 19,
+        "miss": 1,
+        "n": 42
+      },
+      "expert_below": {
+        "false_fast": 0,
+        "below": 38,
+        "n": 95
+      },
+      "recount": 79,
+      "new_misses": 0,
+      "new_false_fast": 0,
+      "specificity_among_committed": 1.0,
+      "ui_without_tally": {
+        "correct_elevated": 17,
+        "false_elevated": 0,
+        "unresolved": 120
+      }
+    }
+  },
+  "air_decisions": {
+    "40": {
+      "v6": {
+        "expert_fast": {
+          "fast": 267,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 15,
+          "below": 374,
+          "n": 1209
+        },
+        "recount": 923,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 0.961439588688946
+      },
+      "v7": {
+        "expert_fast": {
+          "fast": 259,
+          "miss": 2,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 13,
+          "below": 695,
+          "n": 1209
+        },
+        "recount": 611,
+        "new_misses": 1,
+        "new_false_fast": 8,
+        "specificity_among_committed": 0.981638418079096
+      },
+      "routing": {
+        "expert_fast": {
+          "fast": 271,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 16,
+          "below": 381,
+          "n": 1209
+        },
+        "recount": 911,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9596977329974811
+      },
+      "disagreement_veto": {
+        "expert_fast": {
+          "fast": 271,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 16,
+          "below": 379,
+          "n": 1209
+        },
+        "recount": 913,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.959493670886076
+      },
+      "protect_below": {
+        "expert_fast": {
+          "fast": 271,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 16,
+          "below": 372,
+          "n": 1209
+        },
+        "recount": 920,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9587628865979382
+      },
+      "recalibrated": {
+        "expert_fast": {
+          "fast": 269,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 15,
+          "below": 685,
+          "n": 1209
+        },
+        "recount": 610,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9785714285714285
+      },
+      "recalibrated_protect_below": {
+        "expert_fast": {
+          "fast": 269,
+          "miss": 1,
+          "n": 371
+        },
+        "expert_below": {
+          "false_fast": 15,
+          "below": 369,
+          "n": 1209
+        },
+        "recount": 926,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9609375
+      }
+    },
+    "50": {
+      "v6": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 6,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 9,
+          "below": 643,
+          "n": 1474
+        },
+        "recount": 876,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 0.9861963190184049
+      },
+      "v7": {
+        "expert_fast": {
+          "fast": 36,
+          "miss": 4,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 8,
+          "below": 968,
+          "n": 1474
+        },
+        "recount": 564,
+        "new_misses": 0,
+        "new_false_fast": 3,
+        "specificity_among_committed": 0.9918032786885246
+      },
+      "routing": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 6,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 10,
+          "below": 647,
+          "n": 1474
+        },
+        "recount": 871,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.984779299847793
+      },
+      "disagreement_veto": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 5,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 10,
+          "below": 640,
+          "n": 1474
+        },
+        "recount": 879,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9846153846153847
+      },
+      "protect_below": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 5,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 10,
+          "below": 633,
+          "n": 1474
+        },
+        "recount": 886,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9844479004665629
+      },
+      "recalibrated": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 5,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 10,
+          "below": 956,
+          "n": 1474
+        },
+        "recount": 563,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.989648033126294
+      },
+      "recalibrated_protect_below": {
+        "expert_fast": {
+          "fast": 46,
+          "miss": 4,
+          "n": 106
+        },
+        "expert_below": {
+          "false_fast": 10,
+          "below": 631,
+          "n": 1474
+        },
+        "recount": 889,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.984399375975039
+      }
+    },
+    "60": {
+      "v6": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 1,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 2,
+          "below": 757,
+          "n": 1534
+        },
+        "recount": 804,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 0.997364953886693
+      },
+      "v7": {
+        "expert_fast": {
+          "fast": 13,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 1096,
+          "n": 1534
+        },
+        "recount": 468,
+        "new_misses": 0,
+        "new_false_fast": 2,
+        "specificity_among_committed": 0.997270245677889
+      },
+      "routing": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 765,
+          "n": 1534
+        },
+        "recount": 796,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.99609375
+      },
+      "disagreement_veto": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 749,
+          "n": 1534
+        },
+        "recount": 812,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9960106382978723
+      },
+      "protect_below": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 741,
+          "n": 1534
+        },
+        "recount": 820,
+        "new_misses": 0,
+        "new_false_fast": 1,
+        "specificity_among_committed": 0.9959677419354839
+      },
+      "recalibrated": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 1073,
+          "n": 1534
+        },
+        "recount": 488,
+        "new_misses": 0,
+        "new_false_fast": 2,
+        "specificity_among_committed": 0.9972118959107806
+      },
+      "recalibrated_protect_below": {
+        "expert_fast": {
+          "fast": 16,
+          "miss": 0,
+          "n": 46
+        },
+        "expert_below": {
+          "false_fast": 3,
+          "below": 737,
+          "n": 1534
+        },
+        "recount": 824,
+        "new_misses": 0,
+        "new_false_fast": 2,
+        "specificity_among_committed": 0.995945945945946
+      }
+    }
+  },
+  "v6_frozen_clinic_interval_replay": {
+    "expert_fast": {
+      "fast": 4,
+      "miss": 1,
+      "n": 42
+    },
+    "expert_below": {
+      "false_fast": 1,
+      "below": 41,
+      "n": 95
+    },
+    "recount": 90,
+    "new_misses": 0,
+    "new_false_fast": 0,
+    "specificity_among_committed": 0.9761904761904762
+  },
+  "development_gates": {
+    "v6": {
+      "clinic_paired_mae_improvement": false,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": false,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": true
+    },
+    "v7": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": false,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": false,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": false
+    },
+    "routing": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": false,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": false
+    },
+    "disagreement_veto": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": true,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": false
+    },
+    "protect_below": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": true,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": true
+    },
+    "recalibrated": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": false,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": false
+    },
+    "recalibrated_protect_below": {
+      "clinic_paired_mae_improvement": true,
+      "air_mae_increase_at_most_0_3": true,
+      "clinic_recount_no_higher": true,
+      "miss_at_most_5_percent_all_thresholds": true,
+      "committed_specificity_at_least_95_percent": true,
+      "clinic_no_new_misses": true
+    }
+  },
+  "newly_missed_vep_cases": {
+    "v6": [],
+    "v7": [
+      "VEP_100-4703",
+      "VEP_100-4868"
+    ],
+    "routing": [
+      "VEP_100-4703",
+      "VEP_100-4868"
+    ],
+    "disagreement_veto": [
+      "VEP_100-4868"
+    ],
+    "protect_below": [],
+    "recalibrated": [
+      "VEP_100-4703",
+      "VEP_100-4868"
+    ],
+    "recalibrated_protect_below": []
+  },
+  "runtime_probe": {
+    "v6_edges": [
+      20,
+      32,
+      45
+    ],
+    "v6_q_by_fold": [
+      {
+        "80": [
+          3.5771040692074805,
+          3.2553463776165663,
+          1.4202686131702458,
+          0.5094201760569427
+        ],
+        "90": [
+          9.244977235356899,
+          9.483673589526713,
+          2.3402967772881005,
+          1.795649295649838
+        ],
+        "95": [
+          12.908888643599123,
+          19.058727479483633,
+          4.655962600477872,
+          3.982580292945287
+        ]
+      },
+      {
+        "80": [
+          6.30947099587487,
+          2.8973325982132887,
+          1.1341048207882403,
+          0.634555867534229
+        ],
+        "90": [
+          11.933936445046111,
+          5.545633676851595,
+          2.1775986737629447,
+          1.7504507198783736
+        ],
+        "95": [
+          14.492281910109105,
+          16.329318646639834,
+          4.0577376637405065,
+          3.6448974827218144
+        ]
+      },
+      {
+        "80": [
+          5.702592452728172,
+          3.4887972791007695,
+          1.2989882679759972,
+          0.7281878110790485
+        ],
+        "90": [
+          11.899211710366668,
+          11.244058427224815,
+          2.041185125058089,
+          2.307280838041223
+        ],
+        "95": [
+          14.492281910109105,
+          23.022605427225074,
+          3.7540252050349214,
+          4.064957793700715
+        ]
+      },
+      {
+        "80": [
+          4.020111986234717,
+          2.5285633012358097,
+          1.345151802419931,
+          0.594422713927865
+        ],
+        "90": [
+          7.374596559440731,
+          9.483673589526713,
+          2.3402967772881005,
+          1.5188110133022872
+        ],
+        "95": [
+          11.899211710366668,
+          23.022605427225074,
+          3.911177215683745,
+          3.6448974827218144
+        ]
+      },
+      {
+        "80": [
+          4.020111986234717,
+          3.2553463776165663,
+          1.4202686131702458,
+          0.5101906770082469
+        ],
+        "90": [
+          9.244977235356899,
+          10.826454005435677,
+          2.3402967772881005,
+          1.361702745652326
+        ],
+        "95": [
+          14.492281910109105,
+          23.022605427225074,
+          4.492061146731492,
+          3.1113453451920825
+        ]
+      },
+      {
+        "80": [
+          4.228602878934751,
+          2.8973325982132887,
+          1.4202686131702458,
+          0.6312667183315211
+        ],
+        "90": [
+          11.899211710366668,
+          9.483673589526713,
+          2.3402967772881005,
+          1.7504507198783736
+        ],
+        "95": [
+          14.492281910109105,
+          23.022605427225074,
+          3.848534622324749,
+          3.6448974827218144
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "key": "AIR_125_S04_024",
+        "fold": 5,
+        "clinic": false,
+        "threshold": 40,
+        "reference": 28.173913043478265,
+        "camera_spread": 0.0115832471677634,
+        "route": 6,
+        "rr6": 47.3885032893152,
+        "rr7": 51.542640664890975,
+        "hw906": 4.2702824794628835,
+        "hw907": 34.52082217470011,
+        "call": "fast"
+      },
+      {
+        "key": "VEP_100-4957",
+        "fold": 1,
+        "clinic": true,
+        "threshold": 60,
+        "reference": 80.0,
+        "camera_spread": 3.855037892142213,
+        "route": 7,
+        "rr6": 8.327907215912747,
+        "rr7": 77.47582208042844,
+        "hw906": 149.98971209305822,
+        "hw907": 10.915698685173822,
+        "call": "fast"
+      },
+      {
+        "key": "VEP_100-4868",
+        "fold": 0,
+        "clinic": true,
+        "threshold": 40,
+        "reference": 51.5,
+        "camera_spread": 4.685900192674279,
+        "route": 7,
+        "rr6": 22.1357961018779,
+        "rr7": 22.22130350637661,
+        "hw906": 8.847607487529638,
+        "hw907": 8.538930639666535,
+        "call": "recount"
+      }
+    ]
+  },
+  "shared_underestimates_gt10_vep": {
+    "n": 14,
+    "expert_fast": 9,
+    "cases": [
+      {
+        "key": "VEP_100-4627",
+        "ref": 39.5,
+        "imci_thr": 50.0,
+        "rr6": 14.885441349356558,
+        "rr7": 15.259559353100787,
+        "cam": 0.9897495162194488
+      },
+      {
+        "key": "VEP_100-4685",
+        "ref": 56.0,
+        "imci_thr": 50.0,
+        "rr6": 23.063421482301635,
+        "rr7": 13.130747493530118,
+        "cam": 0.6895617716591198
+      },
+      {
+        "key": "VEP_100-4703",
+        "ref": 74.0,
+        "imci_thr": 60.0,
+        "rr6": 19.21011378688149,
+        "rr7": 35.63455665759072,
+        "cam": 9.929490243086406
+      },
+      {
+        "key": "VEP_100-4720",
+        "ref": 35.5,
+        "imci_thr": 60.0,
+        "rr6": 25.430026440682585,
+        "rr7": 24.497860568467093,
+        "cam": 13.69348708890624
+      },
+      {
+        "key": "VEP_100-4734",
+        "ref": 36.0,
+        "imci_thr": 40.0,
+        "rr6": 25.277048550268663,
+        "rr7": 25.279783354997868,
+        "cam": 2.74086500173423
+      },
+      {
+        "key": "VEP_100-4807",
+        "ref": 78.5,
+        "imci_thr": 60.0,
+        "rr6": 22.85860672775411,
+        "rr7": 11.825989892656866,
+        "cam": 7.763207085737811
+      },
+      {
+        "key": "VEP_100-4818",
+        "ref": 80.5,
+        "imci_thr": 60.0,
+        "rr6": 25.60673418480623,
+        "rr7": 25.57907880443808,
+        "cam": 2.8726953147696563
+      },
+      {
+        "key": "VEP_100-4833",
+        "ref": 69.0,
+        "imci_thr": 60.0,
+        "rr6": 35.28523790045968,
+        "rr7": 29.11534302032616,
+        "cam": 9.522250459357698
+      },
+      {
+        "key": "VEP_100-4868",
+        "ref": 51.5,
+        "imci_thr": 40.0,
+        "rr6": 22.1357961018779,
+        "rr7": 22.22130350637661,
+        "cam": 4.685900192674279
+      },
+      {
+        "key": "VEP_100-4923",
+        "ref": 40.0,
+        "imci_thr": 50.0,
+        "rr6": 19.951652005552205,
+        "rr7": 18.3082393690172,
+        "cam": 0.6014601386090165
+      },
+      {
+        "key": "VEP_100-4927",
+        "ref": 65.5,
+        "imci_thr": 60.0,
+        "rr6": 13.131056579764564,
+        "rr7": 10.986926938627972,
+        "cam": 4.7880587613545895
+      },
+      {
+        "key": "VEP_100-4934",
+        "ref": 76.0,
+        "imci_thr": 50.0,
+        "rr6": 13.622226862848724,
+        "rr7": 63.60909333174427,
+        "cam": 3.929501098082286
+      },
+      {
+        "key": "VEP_100-4962",
+        "ref": 43.5,
+        "imci_thr": 60.0,
+        "rr6": 21.109242024248573,
+        "rr7": 20.58093048362885,
+        "cam": 12.939660434563107
+      },
+      {
+        "key": "VEP_100-4980",
+        "ref": 96.5,
+        "imci_thr": 50.0,
+        "rr6": 38.0061671572912,
+        "rr7": 24.970465304066646,
+        "cam": 6.860821583600993
+      }
+    ]
+  },
+  "stress": {
+    "clean": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 2.3683262254244286,
+        "absolute_error_gt10": 1,
+        "accepted": 5,
+        "accepted_error_gt10": 0
+      },
+      "v7": {
+        "n": 17,
+        "mae": 2.293996935678484,
+        "absolute_error_gt10": 0,
+        "accepted": 13,
+        "accepted_error_gt10": 0
+      },
+      "routing": {
+        "n": 17,
+        "mae": 1.7770490012885904,
+        "absolute_error_gt10": 0,
+        "accepted": 8,
+        "accepted_error_gt10": 0
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 16
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 11,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 16
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 12,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 17
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 17
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 12,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 17
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 17
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "dark0.04": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 11.339686975673644,
+        "absolute_error_gt10": 7,
+        "accepted": 5,
+        "accepted_error_gt10": 4
+      },
+      "v7": {
+        "n": 17,
+        "mae": 10.603935070003576,
+        "absolute_error_gt10": 7,
+        "accepted": 5,
+        "accepted_error_gt10": 2
+      },
+      "routing": {
+        "n": 17,
+        "mae": 11.278649643079238,
+        "absolute_error_gt10": 7,
+        "accepted": 6,
+        "accepted_error_gt10": 4
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 1,
+              "below": 2,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.6666666666666666
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 1,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.25
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 1,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.25
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.3333333333333333
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.5
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.5
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.3333333333333333
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 16,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 16,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "dark0.1": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 6.134241434781721,
+        "absolute_error_gt10": 6,
+        "accepted": 3,
+        "accepted_error_gt10": 1
+      },
+      "v7": {
+        "n": 17,
+        "mae": 7.397563750146628,
+        "absolute_error_gt10": 7,
+        "accepted": 7,
+        "accepted_error_gt10": 1
+      },
+      "routing": {
+        "n": 17,
+        "mae": 6.025526049973214,
+        "absolute_error_gt10": 6,
+        "accepted": 4,
+        "accepted_error_gt10": 1
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 16
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 6,
+              "n": 17
+            },
+            "recount": 11,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 6,
+              "n": 17
+            },
+            "recount": 11,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "dark0.25": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 4.926776571380881,
+        "absolute_error_gt10": 4,
+        "accepted": 2,
+        "accepted_error_gt10": 0
+      },
+      "v7": {
+        "n": 17,
+        "mae": 2.793842868582724,
+        "absolute_error_gt10": 2,
+        "accepted": 9,
+        "accepted_error_gt10": 0
+      },
+      "routing": {
+        "n": 17,
+        "mae": 3.6106218265178733,
+        "absolute_error_gt10": 3,
+        "accepted": 3,
+        "accepted_error_gt10": 0
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 16
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 8,
+              "n": 16
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 16
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 9,
+              "n": 17
+            },
+            "recount": 8,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 9,
+              "n": 17
+            },
+            "recount": 8,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "noise3": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 3.4117233556611986,
+        "absolute_error_gt10": 2,
+        "accepted": 4,
+        "accepted_error_gt10": 0
+      },
+      "v7": {
+        "n": 17,
+        "mae": 2.817549265744098,
+        "absolute_error_gt10": 1,
+        "accepted": 12,
+        "accepted_error_gt10": 0
+      },
+      "routing": {
+        "n": 17,
+        "mae": 2.6875631200432846,
+        "absolute_error_gt10": 1,
+        "accepted": 6,
+        "accepted_error_gt10": 0
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 10,
+              "n": 16
+            },
+            "recount": 7,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 16
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 16
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 11,
+              "n": 17
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 11,
+              "n": 17
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 5,
+              "n": 17
+            },
+            "recount": 12,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 4,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "noise8": {
+      "route_v7": 3,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 5.492760252884697,
+        "absolute_error_gt10": 4,
+        "accepted": 2,
+        "accepted_error_gt10": 0
+      },
+      "v7": {
+        "n": 17,
+        "mae": 6.342318915299594,
+        "absolute_error_gt10": 4,
+        "accepted": 7,
+        "accepted_error_gt10": 1
+      },
+      "routing": {
+        "n": 17,
+        "mae": 5.329255634156082,
+        "absolute_error_gt10": 4,
+        "accepted": 3,
+        "accepted_error_gt10": 0
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 16
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 1,
+              "below": 6,
+              "n": 16
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 1,
+            "specificity_among_committed": 0.8571428571428571
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 16
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 16
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 6,
+              "n": 17
+            },
+            "recount": 11,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 6,
+              "n": 17
+            },
+            "recount": 11,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 3,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 2,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          }
+        }
+      }
+    },
+    "shake0.5": {
+      "route_v7": 17,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 32.456763208907866,
+        "absolute_error_gt10": 15,
+        "accepted": 8,
+        "accepted_error_gt10": 8
+      },
+      "v7": {
+        "n": 17,
+        "mae": 4.289154379479028,
+        "absolute_error_gt10": 4,
+        "accepted": 11,
+        "accepted_error_gt10": 1
+      },
+      "routing": {
+        "n": 17,
+        "mae": 4.289154379479028,
+        "absolute_error_gt10": 4,
+        "accepted": 11,
+        "accepted_error_gt10": 1
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 8,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 1,
+              "n": 16
+            },
+            "recount": 16,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 17,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": null
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 8,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 16,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 17,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": null
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 7,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 10,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 9,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 1,
+              "n": 17
+            },
+            "recount": 16,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 1.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 0,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 17,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": null
+          }
+        }
+      }
+    },
+    "shake1.5": {
+      "route_v7": 17,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 41.43106915489016,
+        "absolute_error_gt10": 16,
+        "accepted": 12,
+        "accepted_error_gt10": 12
+      },
+      "v7": {
+        "n": 17,
+        "mae": 13.748741581668266,
+        "absolute_error_gt10": 6,
+        "accepted": 14,
+        "accepted_error_gt10": 5
+      },
+      "routing": {
+        "n": 17,
+        "mae": 13.748741581668266,
+        "absolute_error_gt10": 6,
+        "accepted": 14,
+        "accepted_error_gt10": 5
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 1,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 11,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.6363636363636364
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.6363636363636364
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 12,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.6666666666666666
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.6666666666666666
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 10,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 7,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 7,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.8
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 7,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.8
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 2,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 15,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          }
+        }
+      }
+    },
+    "shake4": {
+      "route_v7": 17,
+      "n": 17,
+      "v6": {
+        "n": 17,
+        "mae": 40.536200313915785,
+        "absolute_error_gt10": 16,
+        "accepted": 11,
+        "accepted_error_gt10": 11
+      },
+      "v7": {
+        "n": 17,
+        "mae": 13.765429703082855,
+        "absolute_error_gt10": 5,
+        "accepted": 14,
+        "accepted_error_gt10": 5
+      },
+      "routing": {
+        "n": 17,
+        "mae": 13.765429703082855,
+        "absolute_error_gt10": 5,
+        "accepted": 14,
+        "accepted_error_gt10": 5
+      },
+      "thresholds": {
+        "40": {
+          "v6": {
+            "expert_fast": {
+              "fast": 1,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 10,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.6363636363636364
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 7,
+              "n": 16
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.6363636363636364
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 1
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 16
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          }
+        },
+        "50": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 11,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 6,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.6666666666666666
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 8,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.6666666666666666
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 4,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 13,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          }
+        },
+        "60": {
+          "v6": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 10,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 7,
+            "new_misses": 0,
+            "new_false_fast": 0,
+            "specificity_among_committed": 0.0
+          },
+          "v7": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 9,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.75
+          },
+          "routing": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 9,
+              "n": 17
+            },
+            "recount": 5,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.75
+          },
+          "disagreement_veto": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          },
+          "protect_below": {
+            "expert_fast": {
+              "fast": 0,
+              "miss": 0,
+              "n": 0
+            },
+            "expert_below": {
+              "false_fast": 3,
+              "below": 0,
+              "n": 17
+            },
+            "recount": 14,
+            "new_misses": 0,
+            "new_false_fast": 2,
+            "specificity_among_committed": 0.0
+          }
+        }
+      }
+    }
+  }
+}

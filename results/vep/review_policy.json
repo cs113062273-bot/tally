@@ -1,0 +1,52 @@
+{
+  "cohort": "Archived VEP stage-2 decisions, two retained sites",
+  "children": 195,
+  "fast_reference": 42,
+  "archived_v6": {
+    "fast": 8,
+    "notfast": 60,
+    "recount": 127,
+    "missed_fast": 3
+  },
+  "display_without_manual": {
+    "fast": 8,
+    "notfast": 0,
+    "recount": 187,
+    "missed_fast": 0
+  },
+  "display_by_reference": {
+    "fast": {
+      "fast": 8,
+      "notfast": 0,
+      "recount": 34
+    },
+    "below": {
+      "fast": 0,
+      "notfast": 0,
+      "recount": 153
+    }
+  },
+  "below_held_for_review": 60,
+  "elevated_young_infants_held_for_repeat": 0,
+  "shared_error_scenarios": [
+    {
+      "threshold": 40,
+      "expert_count": 46,
+      "lowest_agreeing_mark": 34,
+      "highest_agreeing_mark": 37
+    },
+    {
+      "threshold": 50,
+      "expert_count": 69.5,
+      "lowest_agreeing_mark": 31,
+      "highest_agreeing_mark": 35
+    },
+    {
+      "threshold": 40,
+      "expert_count": 47,
+      "lowest_agreeing_mark": 23,
+      "highest_agreeing_mark": 38
+    }
+  ],
+  "interpretation": "Offline policy replay. An unresolved result is not a correct fast-breathing detection. Shared-error scenarios use hypothetical tallies."
+}

@@ -1,0 +1,91 @@
+{
+  "chromium_version": "158.0.8127.37",
+  "scope": "Post-hoc browser import from six previously evaluated VEP source files. No media or requests left localhost.",
+  "selection": "All three historical misses, first key with a fast call, first key with a true below-cut-off call, and first infant under 2 months with a recount.",
+  "checks": [
+    {
+      "key": "VEP_100-5239",
+      "reference": 46,
+      "age_cutoff": 40,
+      "archived_call": "notfast",
+      "archived_rate": 35.51659571782405,
+      "browser": {
+        "rate": 34.340958441646386,
+        "half_width_90": 2.691381657537041,
+        "frames": 600
+      },
+      "status_without_manual": "Manual check needed",
+      "elapsed_s": 65.86
+    },
+    {
+      "key": "VEP_100-5385",
+      "reference": 69.5,
+      "age_cutoff": 50,
+      "archived_call": "notfast",
+      "archived_rate": 32.75856837607656,
+      "browser": {
+        "rate": 30.482027430622058,
+        "half_width_90": 58.55798729660878,
+        "frames": 600
+      },
+      "status_without_manual": "Count again",
+      "elapsed_s": 70.07
+    },
+    {
+      "key": "VEP_100-5694",
+      "reference": 47,
+      "age_cutoff": 40,
+      "archived_call": "notfast",
+      "archived_rate": 30.29509512264629,
+      "browser": {
+        "rate": 30.28210843955709,
+        "half_width_90": 8.177624834796118,
+        "frames": 600
+      },
+      "status_without_manual": "Manual check needed",
+      "elapsed_s": 65.6
+    },
+    {
+      "key": "VEP_100-5110",
+      "reference": 67.5,
+      "age_cutoff": 50,
+      "archived_call": "fast",
+      "archived_rate": 66.95848218916771,
+      "browser": {
+        "rate": 66.83310777890605,
+        "half_width_90": 9.9591588978006,
+        "frames": 600
+      },
+      "status_without_manual": "Estimated fast breathing",
+      "elapsed_s": 62.14
+    },
+    {
+      "key": "VEP_100-5134",
+      "reference": 24,
+      "age_cutoff": 50,
+      "archived_call": "notfast",
+      "archived_rate": 23.866287354100457,
+      "browser": {
+        "rate": 23.86960454421196,
+        "half_width_90": 6.194044972535241,
+        "frames": 600
+      },
+      "status_without_manual": "Manual check needed",
+      "elapsed_s": 63.84
+    },
+    {
+      "key": "VEP_100-5251",
+      "reference": 45,
+      "age_cutoff": 60,
+      "archived_call": "recount",
+      "archived_rate": 46.12869523873553,
+      "browser": {
+        "rate": 45.09992353986468,
+        "half_width_90": 10.717605264979841,
+        "frames": 600
+      },
+      "status_without_manual": "Manual check needed",
+      "elapsed_s": 63.67
+    }
+  ]
+}

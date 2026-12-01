@@ -27,6 +27,8 @@ interface StressMetric { version: string; cond: string; n: number; mae: number; 
 export function Evidence() {
   const clips = ev.clips as ClipRow[];
   const v = ev.vep;
+  const policy = v.review_policy;
+  const displayed = policy.display_without_manual;
   const t1 = counts(v.test.s1.imci as Imci, true), t2 = counts(v.test.s2.imci as Imci, true);
   const s1all = counts(v.stage1.imci as Imci, true);
   const r6 = ev.rules.v6, r51 = ev.rules.v51;
@@ -49,7 +51,8 @@ export function Evidence() {
           Two tests. AIR-400 (WACV 2026): {ev.n_clips} one-minute videos of {ev.n_subjects} sleeping infants with every breath
           marked, scored with strictly nested cross-validation so no infant ever informs its own result. Then VEP: {v.n} children
           aged 0–59 months filmed in {v.facilities} Bangladeshi health facilities, counted by an expert panel. The first rule was
-          committed before any VEP scoring. We then used 137 children for development and kept 195 at the other sites for the v6 test.
+          committed before any VEP scoring. We then used 137 children for development and reserved 195 at the other sites for the v6 test.
+          Stage 1 had already scored these children, and three of their clips were inspected in the failure review.
         </p>
       </header>
 
@@ -57,7 +60,7 @@ export function Evidence() {
         <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
         <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
         <div><span className="eyebrow">Fast breathing missed</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
-        <div><span className="eyebrow">Recounts, held-out clinics</span><b className="num">{pct(v.test.s2.imci.recount)}</b><small>{t2.pos.recount + t2.neg.recount} of {v.test.n} children<br />90% ranges covered {pct(v.test.s2.cov90, 1)} of expert counts</small></div>
+        <div><span className="eyebrow">Unresolved without a manual tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips replayed through the current app policy</small></div>
       </section>
 
       <section className="fig">
@@ -124,11 +127,6 @@ export function Evidence() {
           rate of 5% or less; stage 2 reached {pct(v.test.s2.imci.miss, 1)}, so the target was not met. The price is more recounts: about two in three
           clinic clips. Rate error is unchanged ({f2(v.test.all.mae)} breaths/min, 95% CI {ci(v.test.all.mae_ci)}), because only the range and the decision changed.
         </p>
-        <p className="caption">
-          The current app requires a manual tally before it displays a below-cut-off result. Replaying the archived decisions with no operator tally
-          holds {t2.pos.notfast + t2.neg.notfast} additional clips for review, including the {t2.pos.notfast} historical misses.
-          That leaves {v.test.n - t2.pos.fast - t2.neg.fast} of {v.test.n} clips unresolved. Manual review accuracy and time require a reader study.
-        </p>
         <div className="legend-row">
           <span><i className="sw ok" />Committed call (fast or not fast)</span>
           <span><i className="sw no" />Recount requested</span>
@@ -137,6 +135,39 @@ export function Evidence() {
         <div className="chart-scroll" style={{ maxWidth: 640 }}>
           <RateScatter points={v.points} refLabel="Expert" title={(p) => p.t ?? 'VEP'} />
         </div>
+      </section>
+
+      <section className="fig">
+        <div className="text">
+          <h2>What the current app would show</h2>
+          <p>
+            We replayed all {policy.children} archived v6 predictions through the app’s display rule. The historical rule
+            requested {policy.archived_v6.recount} recounts ({pct(policy.archived_v6.recount / policy.children, 1)}).
+            With no manual input, the app leaves {displayed.recount} unresolved ({pct(displayed.recount / policy.children, 1)})
+            and shows {displayed.fast} elevated estimates. Among the {policy.fast_reference} children breathing fast by expert count,
+            {' '}{policy.display_by_reference.fast.recount} remain unresolved. The {policy.below_held_for_review} historical below-cut-off calls
+            now need a manual check, including all {policy.archived_v6.missed_fast} historical misses.
+          </p>
+          <p>
+            A tally inside the automated range can still agree with a wrong estimate because both use the same visible motion.
+            For each historical miss, the table shows which manual tallies would still have let a below-cut-off result through.
+          </p>
+        </div>
+        <div className="table-wrap">
+          <table className="vep-table">
+            <thead><tr><th>Age cut-off (breaths/min)</th><th>Expert rate</th><th>Manual tallies that would agree with the error</th></tr></thead>
+            <tbody>{policy.shared_error_scenarios.map((row) => (
+              <tr key={row.expert_count}><td className="num">{row.threshold}</td><td className="num">{row.expert_count}</td>
+                <td className="num">{row.lowest_agreeing_mark}–{row.highest_agreeing_mark}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="caption">These are hypothetical tallies. A reader study is needed to measure completion time, accuracy and overlapping errors.</p>
+        <p className="caption">
+          In a scripted desktop run on one synthetic video, counting alongside Tally took
+          {' '}{f1(ev.workflow_check.alongside_seconds)} s, compared with {f1(ev.workflow_check.sequential_seconds)} s sequentially.
+          Both routes returned the same rate estimate and range. This measures software waiting time.
+        </p>
       </section>
 
       {bRef && (
@@ -351,7 +382,7 @@ export function Evidence() {
           <ul className="limits">
             <li>Very fast breathing in clinic video: above 60 breaths/min Tally still reads far too low, and relies on asking for a recount.</li>
             <li>Periodic camera movement can look like breathing and produce an incorrect, narrow range. Rest the camera on a steady support.</li>
-            <li>The safety rule asks for a recount on about two in three clinic clips. It saves a health worker a count on the other third, not all of them.</li>
+            <li>Manual and automated counts can agree on the same wrong movement. The effect on staff time and final accuracy has yet to be measured with readers.</li>
             <li>Two datasets, one country for the clinic video. Other skin tones, clothing, lighting and phones are not established.</li>
             <li>No prospective study. Tally has not been used by health workers on real patients, and it is not a medical device.</li>
           </ul>

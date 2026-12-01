@@ -20,7 +20,7 @@ dataset, video or image, and it does not change the terms of third-party materia
 | Item | Why it is excluded | How to obtain it |
 |---|---|---|
 | AIR-400 videos and annotations (Song et al., WACV 2026) | No data licence is stated. The project page says the data are "available for public use" under IRB approval. The CC BY-NC-ND 4.0 label applies to the arXiv paper, and the MIT licence applies to the code (github.com/michaelwwan/air-400), not to the infant videos. Neither one is a licence to redistribute the videos | From the authors' release linked at github.com/michaelwwan/air-400 |
-| Any AIR-400 frame or clip, including the local test sample `air400-s05-23.mp4` | Same reason. The file is git-ignored and **must be removed from git history before the repository goes public** (see the checklist below) | Local only |
+| Any AIR-400 frame or clip, including the local test sample `air400-s05-23.mp4` | Same reason. Keep real footage out of public commits, builds and submission materials | Local only |
 | VEP videos (Khan AM et al., Mendeley Data, doi:10.17632/72dd3rkttf.2) | They are CC BY 4.0, so redistribution is legally allowed with attribution. They are still videos of identifiable real children (bodies, no faces), so Tally does not republish them by default. Publishing even one clip as a demo needs the project owner's explicit decision | Mendeley Data, `research/scripts/fetch_vep.py` |
 | Frame caches (`data/cache/*`), official-baseline outputs and checkpoints | Derived from the videos above | Rebuilt with the scripts listed in README → Reproduce |
 | Ultralytics YOLOv8 weights used by the official AIR-400 baseline for body ROI | AGPL-3.0. Used only locally to reproduce the published baseline. Never shipped in Tally | Ultralytics |
@@ -50,16 +50,12 @@ redistributed binary. Font licences are retained through the Fontsource packages
 - **Synthetic phantom.** Generated here. Its reference rate is exact, because every breath time is written to a
   sidecar `.json` file.
 
-## Publication checklist (to run before the repository is made public)
+## Public release checks
 
-1. Use `SQUASH=1 sh tools/make_public_snapshot.sh <new-directory>` to prepare a fresh one-commit local snapshot.
-   It copies the committed tree into a new repository without old commits, tags, remotes or private author metadata.
-   The original research repository is preserved. Do not publish its old history: an AIR clip was committed during development.
-2. Confirm that `git ls-files | grep -Ei "\.(mp4|avi|mov|npy)$"` lists only `phantom-*.mp4`.
-3. Keep the AIR-400 attribution and the non-commercial note on the deployed model parameters.
-4. Get the owner's explicit approval before adding any clip that shows a real person, including a CC BY VEP clip.
-5. Deploy only through `.github/workflows/pages.yml`, which builds from the git checkout. Never upload a locally built
-   `web/dist`: it also contains the git-ignored local sample (`air400-s05-23.mp4`, `samples.local.json`,
-   `models-heldout.json`).
-6. Model/data terms remain distinct: research use does not establish a commercial licence. Retain dataset attribution
-   and the model-use note. Obtain clarification from the AIR authors before any commercial use or stronger licensing claim.
+1. Build from a clean checkout of the public repository. The original research history contains a private AIR clip.
+2. Run `git ls-files '*.mp4' '*.avi' '*.mov' '*.webm' '*.npy'`. The public tree should list only the two synthetic phantom MP4s.
+   Verify that the build contains the same public assets. Ignored local files can enter a build from a research checkout.
+3. Retain the dataset attribution and the model-use note. Obtain clarification from the AIR authors before commercial use.
+4. Use synthetic public footage in the demo. Publishing identifiable footage requires consent and applicable dataset rights.
+5. To deploy, enable GitHub Actions as the Pages source and run the
+   [Deploy site workflow](.github/workflows/pages.yml) on the reviewed public branch.

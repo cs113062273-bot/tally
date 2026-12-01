@@ -89,9 +89,9 @@
     <text x="990" y="24" class="h">7 Decision</text>
     <text x="990" y="44" class="t">IMCI age cut-off:</text>
     <text x="990" y="62" class="t" fill="#b3321c" font-weight="600">FAST</text>
-    <text x="990" y="78" class="t" fill="#17734f" font-weight="600">NOT FAST</text>
+    <text x="990" y="78" class="t" fill="#17734f" font-weight="600">BELOW + TALLY</text>
     <text x="990" y="94" class="t" fill="#a8620c" font-weight="600">RECOUNT</text>
-    <text x="990" y="116" class="t">Adults: NEWS2.</text>
+    <text x="990" y="116" class="t">Infant repeat if high.</text>
 
     <path d="M148 66H159" class="ln" marker-end="url(#a)"/>
     <path d="M311 66H322" class="ln" marker-end="url(#a)"/>

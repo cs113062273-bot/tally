@@ -1,6 +1,10 @@
 // Frame capture at the engine's input format: gray levels 0..255, long side 320 px, 10 frames per second.
 export const FS = 10;
 export const LONG_SIDE = 320;
+// A second tap within 250 ms of video time is treated as a duplicate.
+export function markBreath(marks: number[], seconds: number): number[] {
+  return marks.length && seconds - marks[marks.length - 1] < 0.25 ? marks : [...marks, seconds];
+}
 
 export function frameSize(vw: number, vh: number): { W: number; H: number } {
   return vw >= vh

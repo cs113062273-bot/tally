@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import { FS } from '../lib/capture';
+import { FS, markBreath } from '../lib/capture';
 import { Trace } from './Trace';
 
 export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, canCompare = true }: {
@@ -64,11 +64,11 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
     try { await video.play(); } catch { setError(true); }
   }
 
-  function markBreath() {
+  function addMark() {
     const video = videoRef.current!;
     if (video.currentTime <= 0 || video.currentTime >= seconds || video.seeking) return;
     const timestamp = video.currentTime;
-    setMarks((old) => old[old.length - 1] === timestamp ? old : [...old, timestamp]);
+    setMarks((old) => markBreath(old, timestamp));
   }
 
   return (
@@ -94,7 +94,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
         {!(manual && finished) && <button className="btn" autoFocus={manual && time === 0} onClick={togglePlayback}>{playing ? 'Pause' : time === 0 ? 'Play from start' : finished ? 'Replay' : 'Play'}</button>}
         <button className="btn" aria-pressed={slow} onClick={() => { videoRef.current!.playbackRate = slow ? 1 : 0.5; setSlow(!slow); }}>Slow playback</button>
         {manual && <>
-          <button className="btn primary" onClick={markBreath} disabled={time === 0 || finished}>Mark a breath</button>
+          <button className="btn primary" onClick={addMark} disabled={time === 0 || finished}>Mark a breath</button>
           <button className="btn ghost" onClick={() => setMarks((old) => old.slice(0, -1))} disabled={!marks.length}>Undo mark</button>
           <button className="btn ghost" onClick={restart} disabled={time === 0 && !marks.length}>Restart recount</button>
         </>}
@@ -103,7 +103,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
         <div className="manual-tally" role="status">
           <b className="num">{marks.length}</b>
           <span>{marks.length === 1 ? 'breath' : 'breaths'} marked{finished ? ` in ${seconds} seconds` : ''}</span>
-          {finished && <button className="btn" disabled={!canCompare} onClick={() => onFinish(marks.length)}>Compare with estimate</button>}
+          {finished && <button className="btn" disabled={!canCompare || !marks.length} onClick={() => onFinish(marks.length)}>Compare with estimate</button>}
         </div>
       )}
       {error && <p role="alert">Playback could not start. Try playing again.</p>}

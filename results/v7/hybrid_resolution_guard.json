@@ -1,0 +1,296 @@
+{
+  "scope": "Selected development positives and false elevated estimates at AIR 40/min under two synthetic shake conditions.",
+  "required_agreement_breaths_per_minute": 5.0,
+  "counts": {
+    "clinic": {
+      "n": 15,
+      "retained": 13
+    },
+    "shake1.5": {
+      "n": 4,
+      "retained": 3
+    },
+    "shake4": {
+      "n": 4,
+      "retained": 4
+    }
+  },
+  "cases": [
+    {
+      "key": "VEP_100-4655",
+      "condition": "clinic",
+      "reference": 51.5,
+      "threshold": 40,
+      "half_rate": 50.71785025579198,
+      "full_rate": 50.7165667252867,
+      "full_half_width": 2.903840779097483,
+      "full_ms": 16827,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4692",
+      "condition": "clinic",
+      "reference": 75.0,
+      "threshold": 50,
+      "half_rate": 75.20052739702473,
+      "full_rate": 75.22807409232506,
+      "full_half_width": 4.130353500898004,
+      "full_ms": 20036,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4713",
+      "condition": "clinic",
+      "reference": 68.0,
+      "threshold": 50,
+      "half_rate": 72.80496119027725,
+      "full_rate": 73.81489631480538,
+      "full_half_width": 29.450601078062828,
+      "full_ms": 19999,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4728",
+      "condition": "clinic",
+      "reference": 74.0,
+      "threshold": 50,
+      "half_rate": 77.12025809172087,
+      "full_rate": 13.681944591348614,
+      "full_half_width": 34.29351465924211,
+      "full_ms": 16981,
+      "retains": false,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4780",
+      "condition": "clinic",
+      "reference": 56.5,
+      "threshold": 50,
+      "half_rate": 64.83601053560727,
+      "full_rate": 65.89142513591891,
+      "full_half_width": 8.429359255516037,
+      "full_ms": 24635,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4823",
+      "condition": "clinic",
+      "reference": 65.5,
+      "threshold": 50,
+      "half_rate": 73.06795640160671,
+      "full_rate": 75.19007678413705,
+      "full_half_width": 10.547536335963157,
+      "full_ms": 19260,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4836",
+      "condition": "clinic",
+      "reference": 70.5,
+      "threshold": 50,
+      "half_rate": 69.93473765233888,
+      "full_rate": 69.9364727623066,
+      "full_half_width": 4.171568771102435,
+      "full_ms": 16727,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4838",
+      "condition": "clinic",
+      "reference": 64.0,
+      "threshold": 50,
+      "half_rate": 66.12545824899698,
+      "full_rate": 66.12545824899698,
+      "full_half_width": 5.219533809231305,
+      "full_ms": 16116,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4843",
+      "condition": "clinic",
+      "reference": 54.5,
+      "threshold": 50,
+      "half_rate": 54.35053570348266,
+      "full_rate": 54.404787174724646,
+      "full_half_width": 4.11672496841785,
+      "full_ms": 20268,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4845",
+      "condition": "clinic",
+      "reference": 54.5,
+      "threshold": 50,
+      "half_rate": 53.82065359897209,
+      "full_rate": 53.83054077321043,
+      "full_half_width": 2.7259992894702734,
+      "full_ms": 16724,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-4996",
+      "condition": "clinic",
+      "reference": 55.0,
+      "threshold": 50,
+      "half_rate": 61.44918845668264,
+      "full_rate": 62.45242567395965,
+      "full_half_width": 4.803986982720773,
+      "full_ms": 21200,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-5027",
+      "condition": "clinic",
+      "reference": 82.0,
+      "threshold": 50,
+      "half_rate": 85.81785167653638,
+      "full_rate": 23.391813791875,
+      "full_half_width": 100.78282056517313,
+      "full_ms": 19428,
+      "retains": false,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-5035",
+      "condition": "clinic",
+      "reference": 47.5,
+      "threshold": 40,
+      "half_rate": 47.92404380582754,
+      "full_rate": 47.9245787701925,
+      "full_half_width": 2.7160922466779267,
+      "full_ms": 16518,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-5039",
+      "condition": "clinic",
+      "reference": 65.0,
+      "threshold": 50,
+      "half_rate": 64.79378513592177,
+      "full_rate": 64.79400618547864,
+      "full_half_width": 4.239417117190662,
+      "full_ms": 16890,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "VEP_100-5063",
+      "condition": "clinic",
+      "reference": 61.0,
+      "threshold": 50,
+      "half_rate": 61.27706945736844,
+      "full_rate": 61.2794064994001,
+      "full_half_width": 2.388557760652843,
+      "full_ms": 20050,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_125_S04_001",
+      "condition": "shake1.5",
+      "reference": 22.48722316865417,
+      "threshold": 40,
+      "half_rate": 65.66980902103666,
+      "full_rate": 65.66617745847115,
+      "full_half_width": 4.161138182999392,
+      "full_ms": 16051,
+      "retains": true,
+      "archived_perturbation_reproduced": true
+    },
+    {
+      "key": "AIR_400_S01_1",
+      "condition": "shake1.5",
+      "reference": 17.94392523364486,
+      "threshold": 40,
+      "half_rate": 77.03973312280552,
+      "full_rate": 76.06326556872325,
+      "full_half_width": 4.26249645346917,
+      "full_ms": 16692,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_400_S03_1",
+      "condition": "shake1.5",
+      "reference": 28.51919561243144,
+      "threshold": 40,
+      "half_rate": 70.91496117496507,
+      "full_rate": 65.86940805390648,
+      "full_half_width": 13.347767773017363,
+      "full_ms": 16519,
+      "retains": false,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_400_S05_1",
+      "condition": "shake1.5",
+      "reference": 26.132404181184672,
+      "threshold": 40,
+      "half_rate": 61.8137410914394,
+      "full_rate": 62.829044733585015,
+      "full_half_width": 10.36729071714243,
+      "full_ms": 17016,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_125_S04_001",
+      "condition": "shake4",
+      "reference": 22.48722316865417,
+      "threshold": 40,
+      "half_rate": 70.84459344590778,
+      "full_rate": 70.83455969777603,
+      "full_half_width": 3.746389855563644,
+      "full_ms": 16956,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_400_S01_1",
+      "condition": "shake4",
+      "reference": 17.94392523364486,
+      "threshold": 40,
+      "half_rate": 71.919627038667,
+      "full_rate": 70.92035481613745,
+      "full_half_width": 7.154743197149426,
+      "full_ms": 17258,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_400_S03_1",
+      "condition": "shake4",
+      "reference": 28.51919561243144,
+      "threshold": 40,
+      "half_rate": 66.46709703183964,
+      "full_rate": 65.41238668628117,
+      "full_half_width": 11.762586225246183,
+      "full_ms": 16699,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    },
+    {
+      "key": "AIR_400_S06_1",
+      "condition": "shake4",
+      "reference": 14.77272727272727,
+      "threshold": 40,
+      "half_rate": 67.07182775030834,
+      "full_rate": 67.02231773303735,
+      "full_half_width": 8.64040389940351,
+      "full_ms": 18560,
+      "retains": true,
+      "archived_perturbation_reproduced": false
+    }
+  ]
+}

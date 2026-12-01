@@ -4,8 +4,8 @@
 
 The WHO IMCI assessment uses a one-minute breath count to check for fast breathing in children with cough or difficult
 breathing. Across studies, a median of 39% of manual counts by non-physician health workers fell within ±2 breaths/min
-of a reference (Khan et al. 2022). Tally estimates a rate on the device. A below-cut-off result requires a manual
-tally on the same side. Recordings can be played back and counted by hand with the automated estimate hidden.
+of a reference (Khan et al. 2022). Tally estimates a rate on the device while an operator counts, or lets the operator
+replay a recording. A below-cut-off result requires a full-minute manual tally inside the automated range.
 
 | | Result |
 |---|---|
@@ -15,9 +15,10 @@ tally on the same side. Recordings can be played back and counted by hand with t
 | Fast breathing missed, held-out clinics (195 children, rule frozen before scoring) | **7.1%** (3/42), down from 19.0% with the stage-1 rule |
 | 90% ranges that contained the expert count, held-out clinics | **91%** |
 | Recount requested by the archived v6 rule, held-out clinics | **65.1%** (127/195) |
+| Unresolved by the current app with no manual tally, replay of the same predictions | **95.9%** (187/195) |
 
-Everything runs in the browser: no upload, no account, no server, no cost per count. Every number above is reproducible
-from this repository with free tools.
+Everything runs in the browser without uploads, accounts or per-count charges. The reproduction guide distinguishes metrics
+recomputed from prediction rows, archived statistical summaries, and the app policy replay.
 
 **Release: v6 retained.** The v7 candidate improved clinic-development MAE from 9.313 to 5.631, but increased
 AIR 1× MAE by 0.311, beyond the pre-specified 0.3 limit. It was rejected without changing the limit or scoring
@@ -29,11 +30,11 @@ VEP-test again. Complete comparison and parity diagnosis: [release decision](doc
 ```
 cd web
 npm ci
-npm run dev        # open the printed URL in Chrome, Edge or Safari, on a desktop or a phone
+npm run dev        # open the printed URL in a current desktop browser
 ```
 
-Select **Try the sample**, then start the count. The synthetic phantom's estimate straddles the
-default age cut-off. Select **Recount by hand** to play the analysed minute, slow it down, and mark breaths directly on
+Select **Try the sample**, choose **2–11 mo**, then start the count. The synthetic phantom's range straddles 50/min.
+Select **Recount by hand** to play the analysed minute, slow it down, and mark breaths directly on
 the timeline. After the clip finishes, **Compare with estimate** shows your tally alongside the automated result.
 With a local recording, **Count by hand alongside Tally** plays the measured segment while the worker analyses its
 own copy of the same video stream. With a live camera, mark breaths during the same capture window. The estimate
@@ -41,6 +42,8 @@ and trace stay hidden until the manual count is ready to compare. The live strea
 Clips shorter than a minute show a rate estimate and leave the age-based result open.
 Use **Breaths are hard to see** to record an unresolved manual review. A manual tally outside the automated range
 keeps a below-cut-off result unresolved, even if both estimates fall below the age cut-off.
+An elevated reading for an infant under 2 months prompts another full minute of new observation and manual counting.
+[WHO young-infant chart booklet](https://www.who.int/publications/i/item/9789241516365).
 
 On the 195 archived clinic results, the current display policy would hold all 60 automated below-cut-off calls for
 manual review. These include the three historical misses and 57 below-cut-off reference cases, bringing the
@@ -100,7 +103,7 @@ clip and its copies share a fold.
 | 1× | 23.2 | **1.47** (0.99–2.02) | 1.58 | 0.36 | 82% |
 | 1.5× | 34.9 | 2.52 (1.54–3.87) | 2.61 | 0.51 | 76% |
 | 2× | 46.5 | 4.04 (2.17–6.61) | 4.28 | 0.71 | 69% |
-| Predict the training mean (1×) | | 3.87 | | | |
+| Predict the training mean (1×, pooled across clips) | | 3.95 | | | |
 
 Decisions over all 1,580 clip-speeds (out-of-fold), shipped rule (v6) vs. the stage-1 rule (v5.1):
 
@@ -130,6 +133,8 @@ At the IMCI age cut-off, 84 children breathing fast: 1 called fast, 12 missed, 7
 Zakiganj sites (195) held out. A retrained model was rejected (AIR error 1.42 → 1.88). The selection criterion for a
 new decision rule was written down first; 78 candidates were scored on AIR + VEP-dev; the chosen one (VEP-weighted
 calibration, gate 0.35, safety τ = 0.6) was committed (2507bb1) and then run once on VEP-test.
+Both sites were excluded from fitting, rule selection and calibration. Stage 1 had scored the entire dataset, and the subsequent
+failure review examined three eventual VEP-test clips. See the [dated protocol](results/vep/PROTOCOL.md).
 
 | VEP-test, 195 children, every clip | Stage 1 | Stage 2 |
 |---|---|---|
@@ -144,6 +149,19 @@ calibration, gate 0.35, safety τ = 0.6) was committed (2507bb1) and then run on
 
 The rate estimator is unchanged (mean error 4.67, 3.44–6.03, from the canonical v6 test rows). The pre-registered miss target of ≤ 5% was **not met**
 (7.1%).
+
+**Current app policy.** With no manual tally, 8 elevated estimates remain and 187 of 195 are unresolved. All 60 historical
+below-cut-off calls now require a manual tally, including the three misses. Shared visual errors remain possible. For example,
+an expert rate of 69.5/min was missed historically, and a manual tally of 31–35 would still agree with that low automated
+range. The [policy replay](results/vep/review_policy.json) records all three cases and uses no human tallies.
+
+**Workflow timing.** On one synthetic recording in Chrome, simultaneous review took 60.17 s compared with 88.76 s
+sequentially. Both paths produced the same unrounded estimate and range. The scripted comparison measures software waiting.
+[Desktop browser results](results/browser_review_policy/desktop.json) · [Human reader pilot protocol](docs/READER_PILOT.md).
+
+**Browser transfer.** Six previously scored VEP files were decoded and analysed in Chrome. Each supplied 600 frames.
+All three historical misses remained unresolved without a manual tally. Estimates and intervals could differ from the
+archive. One expert count of 69.5/min still yielded about 30.5/min in the browser. [Selected cases](results/browser_review_policy/vep_import.json).
 
 ### 3. The benchmark authors' networks
 
@@ -227,10 +245,10 @@ certified medical device, and should support, not replace, the IMCI assessment.
 - Two datasets; the clinic video comes from one country. Other skin tones, clothing, lighting and phones are not established.
 - Above 60/min on clinic video the rate is usually far too low; the safety rule turns most of these into recounts, not
   correct calls.
-- Recounts are frequent (65% of clinic clips). Tally saves a count on about a third of children, not all of them.
-- The clinic evaluation stops at the automated decision. Recount prompts reached 31 of 42 fast-breathing children, and three received a below-threshold call. Manual review accuracy and time require a reader study.
+- The historical v6 rule requested a recount for 127 of 195 clinic clips. The current app leaves 187 unresolved without a manual tally.
+- The clinical evaluation measures the automated decision. Operator time, completion and accuracy after manual review require a reader study.
 - Periodic camera sway can produce an incorrect rate with a narrow range; the movement warning does not guarantee abstention.
-- Automated camera checks use synthetic phantoms. Live adult testing and Android/iOS hardware testing remain pending.
+- Automated camera checks use synthetic phantoms on a desktop browser. Physical device and reader performance remain unmeasured.
 
 ## Data, licences and attribution
 

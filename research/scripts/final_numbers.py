@@ -1,10 +1,10 @@
 """Every headline number, in one place, with one statistical convention (research/tally_ref/stats.py).
 
-AIR-400 rows: the shipped TS engine run with strictly nested fold models (results/engine_eval_v5n, assembled into
-results/engine_eval_v5n_all.csv) when all 1,580 rows exist, else the non-nested TS-engine rows. Both decision rules are applied out-of-fold:
+AIR-400 rows: the complete archive of the shipped TS engine run with strictly nested fold models
+(results/engine_eval_v5n_all.csv). Both decision rules are applied out-of-fold:
   v5.1  calibration on AIR only, gate 0.25, no safety rule                (frozen before VEP)
   v6    calibration AIR + VEP-dev ("mixw"), gate 0.35, safety tau 0.6     (frozen before VEP-test)
-VEP: stage 1 (v5.1, all 332 clips) and stage 2 (v6, the 195 VEP-test clips, scored once), from results/vep.
+VEP: archived study summaries, with primary stage-2 metrics verified against the 195 prediction rows.
 usage: python -P research/scripts/final_numbers.py -> results/final_numbers.json
 """
 import json
@@ -21,36 +21,48 @@ from exp_rule6 import decide, intervals  # noqa: E402
 from tally_ref.stats import accuracy, proportion  # noqa: E402
 
 RES = os.path.join(HERE, "..", "..", "results")
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 RULES = dict(v51=dict(cal="air", G=0.25, tau=None), v6=dict(cal="mixw", G=0.35, tau=0.6))
 
 
-def nested_engine_rows():
-    """Shipped TS engine with the strictly nested fold models (results/fold_models_v5n), all four speeds."""
-    import glob
-    fs = glob.glob(os.path.join(RES, "engine_eval_v5n", "pred_s*_*.csv"))
-    if not fs:
-        return None
-    P = pd.concat([pd.read_csv(f) for f in fs]).rename(columns={"scale": "dscale"}).rename(columns={"tscale": "scale"})
-    refs = pd.read_csv(os.path.join(RES, "runs", "rate_b15_aug_oct.csv"))[["key", "scale", "ref"]]
-    clips = pd.read_csv(os.path.join(RES, "clips.csv"))[["key", "subject", "fold", "gt_ann", "gt_fft"]]
-    d = P.merge(refs, on=["key", "scale"]).merge(clips, on="key")
-    d.to_csv(os.path.join(RES, "engine_eval_v5n_all.csv"), index=False)
-    return d
-
-
 def air_rows():
-    d = nested_engine_rows()
-    if d is not None and len(d) == 1580:
-        src = "engine_nested"
-    else:
-        d = pd.read_csv(os.path.join(RES, "engine_eval_v5_all.csv"))
-        src = "engine_v5"
+    clips = pd.read_csv(os.path.join(RES, "clips.csv"))
+    d = pd.read_csv(os.path.join(RES, "engine_eval_v5n_all.csv"))
+    speeds = {0.6, 1.0, 1.5, 2.0}
+    if len(clips) != 395 or not clips.key.is_unique or set(d.scale) != speeds or d.duplicated(["key", "scale"]).any():
+        raise ValueError("Nested AIR archive requires 395 unique clips at each of the four speeds")
+    for speed, rows in d.groupby("scale"):
+        if set(rows.key) != set(clips.key):
+            raise ValueError(f"Nested AIR archive clip IDs differ at {speed:g}×")
+    matched = d[["key", "subject", "fold"]].drop_duplicates().merge(
+        clips[["key", "subject", "fold"]], on=["key", "subject", "fold"], how="outer", indicator=True
+    )
+    if not matched["_merge"].eq("both").all() or clips.groupby("subject").fold.nunique().ne(1).any():
+        raise ValueError("Nested AIR archive disagrees with the subject-disjoint folds")
     d["atag"] = np.where(d.scale == 1, "base", "b15_s" + d.scale.map(lambda s: f"{s:g}"))
     feats = pd.read_csv(os.path.join(RES, "runs", "safety_feats.csv"))
-    d = d.merge(feats, on=["key", "atag"])
+    d = d.merge(feats, on=["key", "atag"], how="left", validate="one_to_one")
+    if not np.isfinite(d[["rr", "ref", "dscale", "hL40", "hL50", "hL60"]]).all().all():
+        raise ValueError("Nested AIR archive has missing prediction, reference or safety features")
     d["domain"] = "air"
-    return d, src
+    return d, "engine_nested"
+
+
+def verify_vep_stage2(summary):
+    rows = pd.read_csv(os.path.join(RES, "vep", "v6test", "engine_test_scored.csv"))
+    if len(rows) != 195 or not rows.subject.is_unique or not rows.key.is_unique:
+        raise ValueError("VEP stage 2 requires one row per child and 195 children")
+    err = (rows.rr - rows.ref).abs()
+    metrics = ((err.mean(), summary["all"]["mae"]),
+               ((err <= 2).mean(), summary["all"]["within2"]),
+               ((err <= rows.hw90).mean(), summary["cov90_all"]))
+    if not all(np.isclose(actual, archived, rtol=0, atol=1e-10) for actual, archived in metrics):
+        raise ValueError("VEP stage-2 prediction rows disagree with archived MAE, ±2 or coverage")
+    for label, mask in (("pos", rows.ref >= rows.imci_thr), ("neg", rows.ref < rows.imci_thr)):
+        group = rows[mask]
+        archived = summary["imci"][label]
+        if any((group.call == call).sum() != round(archived[call] * archived["n"])
+               for call in ("fast", "notfast", "recount")) or len(group) != archived["n"]:
+            raise ValueError(f"VEP stage-2 prediction rows disagree with archived {label} calls")
 
 
 def vep_dev_rows():
@@ -108,6 +120,7 @@ def main():
     res["vep_stage1_all"] = json.load(open(os.path.join(RES, "vep", "summary.json")))
     res["vep_stage1_test"] = json.load(open(os.path.join(RES, "vep", "stage1_test_summary.json")))
     res["vep_stage2_test"] = json.load(open(os.path.join(RES, "vep", "v6test", "summary_test.json")))
+    verify_vep_stage2(res["vep_stage2_test"])
     res["vep_paired"] = json.load(open(os.path.join(RES, "vep", "stage2_paired.json")))
     base = os.path.join(RES, "baselines.json")
     if os.path.exists(base):

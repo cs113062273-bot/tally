@@ -1,0 +1,60 @@
+{
+  "scope": "Targeted batch proof of concept on cached frames. Calls precede the clinical display policy.",
+  "cases": [
+    {
+      "key": "AIR_125_S04_024",
+      "reference": 28.173913043478265,
+      "threshold": 40,
+      "spread": 0.011583247167763407,
+      "track_ms": 1417,
+      "elapsed_ms": 8467,
+      "primary": {
+        "version": 6,
+        "rate": 47.3885032893152,
+        "half_width": 4.2702824794628835,
+        "call": "fast",
+        "engine_ms": 7050
+      },
+      "final_call": "fast"
+    },
+    {
+      "key": "VEP_100-4957",
+      "reference": 80,
+      "threshold": 60,
+      "spread": 3.8550378921422124,
+      "track_ms": 2589,
+      "elapsed_ms": 15256,
+      "primary": {
+        "version": 7,
+        "rate": 77.47582208042844,
+        "half_width": 10.915698685173822,
+        "call": "fast",
+        "engine_ms": 12667
+      },
+      "final_call": "fast"
+    },
+    {
+      "key": "VEP_100-4868",
+      "reference": 51.5,
+      "threshold": 40,
+      "spread": 4.6859001926742785,
+      "track_ms": 2600,
+      "elapsed_ms": 22350,
+      "primary": {
+        "version": 7,
+        "rate": 22.22130350637661,
+        "half_width": 8.538930639666535,
+        "call": "notfast",
+        "engine_ms": 12266
+      },
+      "secondary": {
+        "version": 6,
+        "rate": 22.1357961018779,
+        "half_width": 8.847607487529638,
+        "call": "recount",
+        "engine_ms": 7484
+      },
+      "final_call": "recount"
+    }
+  ]
+}

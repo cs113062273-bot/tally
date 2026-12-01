@@ -11,7 +11,7 @@ The optional official baseline uses its authors' PyTorch environment separately.
 cd web
 npm ci
 npm run build
-npm run preview -- --host 127.0.0.1 --port 4173
+npm run preview -- --host 127.0.0.1 --port 4184
 ```
 
 Open the printed localhost URL. Try the synthetic samples, a local H.264 MP4
@@ -33,20 +33,33 @@ python -P research/scripts/final_numbers.py
 python -P research/scripts/export_evidence.py
 ```
 
-These commands recompute statistics from completed results, not training or
-inference. `compare_ts.py` requires exactly 395 clips at each AIR speed and
-137 VEP-dev clips. Child bootstrap uses 4,000 draws, seed 0. The speed variants
+These commands use completed predictions. `final_numbers.py` recomputes AIR from the complete nested
+archive and fails if a clip-speed is missing or duplicated, a fold assignment differs, or safety features are missing.
+For VEP it consolidates archived statistical summaries and checks stage-2 MAE, ±2 agreement, coverage and
+decision counts against all 195 rows. `compare_ts.py` requires exactly 395 clips at each AIR speed and
+137 VEP-dev clips. `robust_ts.py --summarize` reads the published 306-row archive directly.
+Child bootstrap uses 4,000 draws, seed 0. The speed variants
 of a child remain in the same bootstrap cluster. Bootstrap and Wilcoxon
 tests answer different questions; both are reported.
 
-From `web`, run `npx tsx scripts/audit_review_policy.ts` to apply the current display rule to the 195 archived stage-2
-decisions. The script first matches every historical decision to the stored call. It then replays the display rule
-with no manual tally and reports the additional review workload. Human decisions are unobserved in this replay.
+From `web`, run `npx --no-install tsx scripts/audit_review_policy.ts --write` to match each historical call and
+replay the current display rule on the 195 archived predictions. It writes `results/vep/review_policy.json` and
+enumerates the possible agreeing integer tallies for the historical misses. Run `export_evidence.py` after that step
+to refresh the web evidence bundle.
 
 To compare sequential and simultaneous video counting, point `TALLY_URL` at the local production preview and run
 `node scripts/compare_recount_time.mjs public/samples/phantom-fast.mp4` from `web`. The two browser runs use the same
 clip, playback speed and scripted marks. The script checks the full-precision worker estimate and interval before
-reporting elapsed time. It measures software waiting time with scripted input.
+reporting elapsed time. It measures software waiting time with scripted input. [Recorded desktop results](../results/browser_review_policy/desktop.json).
+From `web`, run `node scripts/check_live_review.mjs` for the synthetic webcam checks (requires FFmpeg).
+Both desktop checks default to installed Chrome. Set `TALLY_BROWSER_EXE` to an installed Chromium-based browser
+executable to repeat the test there. The archived `browser_release` and `browser_public_review` logs describe earlier builds.
+
+When the source VEP files are available, run `node scripts/check_vep_import.mjs "<path to VEP Video Files>"` from
+`web`. This runs six documented archived cases through browser decode and the current display rule. It checks the
+full 600-frame analysis and records differences from the stored estimates. This post-hoc transfer check reuses
+previously evaluated cases. [Recorded VEP browser checks](../results/browser_review_policy/vep_import.json).
+The [reader pilot](READER_PILOT.md) describes a separate human workflow study.
 
 ## Rebuild inference or training, only when needed
 

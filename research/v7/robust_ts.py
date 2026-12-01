@@ -84,13 +84,21 @@ def work(row):
                 print(key, cond, ver, round(r['rr'], 3), flush=True)
 
 
-def summarize():
-    rows = [json.loads(p.read_text()) for p in OUT.glob('AIR_*.json')]
-    d = pd.DataFrame(rows)
+def summarize(from_archive=False):
+    if from_archive:
+        d = pd.read_csv(OUT / 'rows.csv')
+    else:
+        rows = [json.loads(p.read_text()) for p in sorted(OUT.glob('AIR_*.json'))]
+        d = pd.DataFrame(rows)
+    if len(d) != 17 * 9 * 2 or d.duplicated(['key', 'cond', 'version']).any():
+        raise ValueError('Expected 306 unique capture-stress predictions')
     # Match the analysed-window references, including older checkpoints.
     refs = pd.read_csv(ROOT / 'results/engine_eval_v5n_all.csv')
     d = d.drop(columns='ref').merge(refs[refs.scale == 1][['key', 'ref']], on='key', validate='many_to_one')
-    d.to_csv(OUT / 'rows.csv', index=False)
+    if len(d) != 17 * 9 * 2:
+        raise ValueError('Capture-stress archive is missing analysed-window references')
+    if not from_archive:
+        d.to_csv(OUT / 'rows.csv', index=False)
     d['ae'] = abs(d.rr - d.ref)
     d['accepted'] = d.decision == 'ok'
     records = []
@@ -117,7 +125,7 @@ def main():
         clips = prepare()
         with ThreadPoolExecutor(args.workers) as ex:
             list(ex.map(work, clips.itertuples(index=False, name=None)))
-    summarize()
+    summarize(from_archive=args.summarize)
 
 
 if __name__ == '__main__':

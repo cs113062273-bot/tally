@@ -1,4 +1,5 @@
 {
+  "scope": "Historical audit of the pre-publication local snapshot. Publication status and commit count below refer to that snapshot.",
   "target_directory": "tally-public-ready",
   "published": false,
   "n_tracked_files": 588,
