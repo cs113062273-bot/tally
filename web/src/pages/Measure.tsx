@@ -24,7 +24,7 @@ export function Measure() {
   const [manualResult, setManualResult] = useState<{ count: number | null } | null>(null);
   const [samples, setSamples] = useState<SampleEntry[]>([]);
   useEffect(() => { loadSamples().then(setSamples); }, []);
-  const featuredSample = samples.find((sample) => sample.id === 'phantom-fast');
+  const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
   const v = videoRef.current;
   const size = v && v.videoWidth ? frameSize(v.videoWidth, v.videoHeight) : { W: 320, H: 180 };
   const snap = s.result ?? s.provisional;
@@ -145,13 +145,13 @@ export function Measure() {
             <video ref={videoRef} playsInline muted hidden={!s.source} />
             {s.source && snap && !manual && !live && <HeatOverlay heat={snap.heat} gh={snap.gh} gw={snap.gw} W={size.W} H={size.H} />}
             {!s.source && <div className="sample-preview">
-              <img src="samples/phantom-fast.webp" alt="Patterned fabric on a synthetic breathing phantom" />
+              <img src="samples/training-mannequin.webp" alt="A synthetic infant training mannequin wearing a striped cotton onesie" />
               <div className="sample-preview-copy">
                 <div>
-                  <span className="eyebrow">Synthetic recording</span>
-                  <h2>Try a count near the cut-off</h2>
+                  <span className="eyebrow">Synthetic training clip</span>
+                  <h2>Try a one-minute breath count</h2>
                 </div>
-                {featuredSample && <button className="btn" aria-label="Fast breathing sample" onClick={() => openSample(featuredSample)}>
+                {featuredSample && <button className="btn" aria-label="Training mannequin sample" onClick={() => openSample(featuredSample)}>
                   <PlayIcon /> Try the sample
                 </button>}
               </div>

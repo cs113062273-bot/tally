@@ -1,4 +1,7 @@
 [
+ {"id": "training-mannequin", "file": "training-mannequin.mp4", "kind": "synthetic", "ref": 54.5,
+  "title": "Training mannequin", "blurb": "Synthetic chest and belly motion at a known rate",
+  "truth": "The generated training clip has a reference of {ref} breaths/min from its authored breath times."},
  {"id": "phantom-fast", "file": "phantom-fast.mp4", "kind": "synthetic", "ref": 56.5,
   "title": "Fast breathing", "blurb": "Synthetic phantom, 56 breaths/min",
   "truth": "This synthetic phantom was rendered breathing at {ref} breaths/min (exact, from its breath times)."},

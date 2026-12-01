@@ -1,12 +1,15 @@
 # Tally · Breath counting from video
 
-Community health workers count a child's breaths for one minute during WHO IMCI assessment. Quick, shallow movements,
-crying and camera motion can make the count hard to judge. Tally makes a second count available on the device while the
-operator counts, and lets them revisit the same recording if the two readings disagree.
+On one archived clinic video, the expert reference was 69.5 breaths/min. Tally counted the movement it could see and
+estimated 30.5 in the browser. The app held the result for review. This is the problem Tally makes visible. A single
+plausible rhythm can hide faster, smaller breaths.
 
-Try the synthetic clip. Choose **2–11 months**, start the analysis and open the 90% range.
-It crosses 50 breaths/min. Replay the minute to mark individual breaths, or start in **Count by hand alongside Tally**.
-The automatic estimate and trace stay hidden while the operator marks breaths.
+Community health workers use a one-minute count in WHO IMCI assessment. Tally supplies a local estimate during that
+observation and lets staff replay the same minute when the count is uncertain. A regular camera supplies the input.
+
+Open the [public app](https://cs113062273-bot.github.io/tally/) and try the **synthetic training mannequin**. Choose
+**2–11 months** and open the estimated range after analysis. It straddles 50 breaths/min. Replay the minute to
+mark visible breaths, or start with **Count by hand alongside Tally**. The estimate stays hidden while you mark.
 
 ## Method
 
@@ -17,6 +20,16 @@ difficulty model supplies an empirical 90% range. The complete pipeline runs in 
 
 A below-cut-off result requires a full-minute manual tally inside the automated range, with no strong faster rhythm.
 An elevated result in infants under 2 months prompts another full minute of new observation and manual counting.
+
+## Research contribution
+
+The same dominant motion can defeat a human and an automated estimate. By rerunning the candidate pool, we traced
+14 shared large underestimates to two failure modes. Seven had a near-correct candidate that the ranker did not select.
+Seven lacked such a candidate. Local waveforms recover four of the seven missing candidates in the original TypeScript
+front end. A matched ranker ablation also improved Recall@1 from 76.6% to 80.3% on the Dhaka development videos by
+preserving candidate context and ranking actual count errors. Spatial flow derivatives rejected pure translation in
+an analytic check and still produced serious errors on perturbed infant clips. We report those failures and retain
+the evaluated v6 release. [Research report](../results/v7/RANKER_ABLATION_REPORT.md).
 
 ## Evaluation
 
@@ -65,5 +78,6 @@ committed result, count error, missed fast breathing and unresolved measurements
 
 AIR-400 and the baseline code are from Song et al. (WACV 2026). VEP is from Khan et al.,
 Mendeley Data doi:10.17632/72dd3rkttf.2 (CC BY 4.0). The age cut-offs use WHO IMCI guidance.
-Claude (Anthropic) and Codex (OpenAI) assisted with code, debugging, evaluation tooling and writing.
+Claude (Anthropic) and Codex (OpenAI) assisted with code, debugging, evaluation tooling and writing. OpenAI ImageGen
+generated the synthetic mannequin still. The demonstration uses local Kokoro narration.
 Full attribution and model terms are in [Data and licences](../DATA_AND_LICENSES.md).

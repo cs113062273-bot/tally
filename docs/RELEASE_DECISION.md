@@ -116,3 +116,6 @@ Prospective reader accuracy and operator time remain unmeasured.
 
 The [subsequent motion-routing study](../results/v7/HYBRID_REPORT.md) replays the paired development predictions,
 checks periodic-shake failures and runs a separate TypeScript research prototype.
+The [ranker and waveform ablation](../results/v7/RANKER_ABLATION_REPORT.md) compares contextual and full pairwise
+features, clinical costs, local waveforms and flow divergence. It quantifies four recovered candidates on seven
+targeted TypeScript failures and traces the remaining shake risk.

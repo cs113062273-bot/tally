@@ -20,6 +20,16 @@ another device. Models are already included; do not run an exporter merely
 to open the product. Build a public deployment from the sanitized snapshot,
 which excludes ignored local infant samples and their model overrides.
 
+The featured training clip is generated from its bundled still. From the repository root, run the following
+with OpenCV, NumPy and FFmpeg installed.
+
+```sh
+python research/scripts/make_training_clip.py web/public/samples/training-mannequin.webp web/public/samples/training-mannequin.mp4
+```
+
+The same command writes the authored breath times and reference rate to the companion JSON. The older
+synthetic phantoms remain available for reproducing the scripted timing and virtual camera checks.
+
 ## Inspect published evidence without raw videos
 
 `results/final_numbers.json` contains the v6 headline results and the v7
@@ -60,6 +70,9 @@ When the source VEP files are available, run `node scripts/check_vep_import.mjs 
 full 600-frame analysis and records differences from the stored estimates. This post-hoc transfer check reuses
 previously evaluated cases. [Recorded VEP browser checks](../results/browser_review_policy/vep_import.json).
 The [reader pilot](READER_PILOT.md) describes a separate human workflow study.
+
+The [ranker and waveform ablation](../results/v7/RANKER_ABLATION_REPORT.md) gives the current research rerun
+commands and includes separate cached, raw-frame TypeScript, and synthetic shake checks.
 
 ## Rebuild inference or training, only when needed
 

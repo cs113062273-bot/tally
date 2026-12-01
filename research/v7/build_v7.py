@@ -97,6 +97,7 @@ def prep(rows, cands):
 
 
 def fit_ranker(C):
+    """Historical delta-only baseline. Context and full pairs are evaluated by ranker_ablation.py."""
     X = C[RANK].values
     I, J = CS.pairs(C)
     yi, yj = C.y.values[I], C.y.values[J]

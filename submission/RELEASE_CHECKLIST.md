@@ -1,6 +1,6 @@
 # Tally submission checklist
 
-- Build the reviewed public tree with `npm ci` and `npm run build`. Try both synthetic recordings on the hosted URL after deployment.
+- Build the reviewed public tree with `npm ci` and `npm run build`. Try the training clip and reference phantoms on the hosted URL.
 - Reproduce the archived model metrics, the current review policy and the desktop workflow checks. [Reproduction guide](../docs/REPRODUCING.md).
 - Confirm the published site has only public assets. [Data and licences](../DATA_AND_LICENSES.md).
 - Record a video of at least 60 seconds. Show age selection, the live product output, the uncertainty range and manual review within the first minute.

@@ -33,7 +33,8 @@ npm ci
 npm run dev        # open the printed URL in a current desktop browser
 ```
 
-Select **Try the sample**, choose **2–11 mo**, then start the count. The synthetic phantom's range straddles 50/min.
+Open the [public app](https://cs113062273-bot.github.io/tally/), select **Try the sample**, choose **2–11 mo**, then start the count.
+The bundled clip animates the chest and belly of a generated training mannequin at a known rate.
 Select **Recount by hand** to play the analysed minute, slow it down, and mark breaths directly on
 the timeline. After the clip finishes, **Compare with estimate** shows your tally alongside the automated result.
 With a local recording, **Count by hand alongside Tally** plays the measured segment while the worker analyses its
@@ -261,7 +262,8 @@ redistribute dataset videos. The repository ships no infant video; the public sa
 - Fonts: Bricolage Grotesque, Inter, IBM Plex Mono (SIL OFL). Libraries: React and Vite (MIT), TypeScript (Apache-2.0); NumPy,
   SciPy, scikit-learn, pandas, OpenCV (BSD/Apache).
 
-AI tools: Claude (Anthropic) and Codex (OpenAI) assisted with code, debugging, evaluation tooling and writing; the author is responsible for the method and claims.
+AI tools: Claude (Anthropic) and Codex (OpenAI) assisted with code, debugging, evaluation tooling and writing.
+OpenAI ImageGen produced the synthetic training mannequin still. The demo uses local Kokoro narration.
 
 ## Licence
 

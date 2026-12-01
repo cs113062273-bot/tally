@@ -2,7 +2,7 @@
 // calibrated interval. Mirrors research/tally_ref/{decide,octave,deploy}.py (v5).
 import type { Analysis, Params } from './analysis';
 import { butterBandpass, findPeaks, interp, mean, sosfiltfilt, std } from './dsp';
-import { hypotheses, rankHypotheses } from './hypotheses';
+import { hypotheses, rankHypotheses, type CandidateSources } from './hypotheses';
 
 type Node = [number, number, number, number, number, number, number]; // feat, thr, left, right, leaf, value, missLeft
 export interface HGB { features: string[]; baseline: number; trees: Node[][] }
@@ -11,6 +11,7 @@ export interface Models {
   version: string; params: Params; block: HGB; difficulty: HGB; arbiter?: HGBMulti;
   /** v7: pairwise ranker over the hypothesis pool (replaces the octave arbiter when present). */
   ranker?: HGB;
+  candidateSources?: CandidateSources;
   conformal: Record<'80' | '90' | '95', number>; abstain_hw90: number;
   /** Frozen v5.1 rule: per-bin (predicted rate) conformal quantiles + relative quality gate. */
   mondrian?: { edges: number[]; q: Record<'80' | '90' | '95', number[]> }; gate?: number;
@@ -233,13 +234,13 @@ export function estimate(a: Analysis, models: Models): Estimate {
   let octave: Estimate['octave'] = 'one';
   // ---- v7 hypothesis pool + pairwise ranker
   if (models.ranker) {
-    const pool = hypotheses(a, w, p.fs);
+    const pool = hypotheses(a, w, p.fs, models.candidateSources);
     const sc = rankHypotheses(pool.hyps, models.ranker);
     let jb = 0;
     for (let j = 1; j < sc.length; j++) if (sc[j] > sc[jb]) jb = j;
     const srt = [...sc].sort((u, v) => v - u);
     const h = pool.hyps[jb];
-    rr = Number.isFinite(h.rc32) ? h.rc32 : h.f * 60;
+    rr = pool.rates[jb];
     Object.assign(q, {
       sel_p: sc[jb], sel_margin: sc.length > 1 ? sc[jb] - srt[1] : sc[jb], n_hyp: sc.length, cam: a.cam,
       act_med: h.act_med, act_p90: h.act_p90, agree32: h.agree32, cv32: h.cv32, ac32: h.ac32, h32: h.h32,

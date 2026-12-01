@@ -24,7 +24,7 @@ function wcons(a: Analysis, idx: number[], wt: number[]): Float64Array {
   return out;
 }
 
-function localPeaks(a: Analysis, cons: Float64Array, n: number): { f: number[]; ci: Float64Array } {
+function localPeaks(a: Pick<Analysis, 'F' | 'fb' | 'inner'>, cons: Float64Array, n: number): { f: number[]; ci: Float64Array } {
   const { F, fb, inner } = a;
   const ci = Float64Array.from(cons, (v, k) => (inner[k] ? v : 0));
   const lm: number[] = [];
@@ -118,9 +118,10 @@ function meanCorr(cols: Float64Array[]): number {
   return tot / cnt;
 }
 
-export interface Pool { hyps: Hyp[]; waves: Float64Array[]; peaks: number[][] }
+export type CandidateSources = 'local' | 'deformation';
+export interface Pool { hyps: Hyp[]; waves: Float64Array[]; peaks: number[][]; rates: number[] }
 
-export function hypotheses(a: Analysis, w: Float64Array, fs: number): Pool {
+export function hypotheses(a: Analysis, w: Float64Array, fs: number, sources?: CandidateSources): Pool {
   const { S, T, fb, F, inner, feats } = a;
   for (const n of ['peak_hz', 'prom_pool', 'logamp', 'prom', 'imp', 'ych', 'xch']) {
     if (!feats[n]) throw new Error(`hypotheses: analysis feature '${n}' missing`);
@@ -158,7 +159,13 @@ export function hypotheses(a: Analysis, w: Float64Array, fs: number): Pool {
     wmax: maxOf(w), n_strong: nStrong, cons_sharp: top32 / (mean(inVals) + 1e-12),
   };
   const set32 = new Set(o32);
-  const hyps: Hyp[] = [], waves: Float64Array[] = [], peaks: number[][] = [];
+  const hyps: Hyp[] = [], waves: Float64Array[] = [], peaks: number[][] = [], rates: number[] = [];
+  const add = (h: Hyp, wave: Float64Array, marks: number[], rate: number) => {
+    hyps.push(h);
+    waves.push(wave);
+    peaks.push(marks);
+    rates.push(rate);
+  };
   for (const g of groups) {
     const f = g.f;
     const near: number[] = [];
@@ -180,12 +187,14 @@ export function hypotheses(a: Analysis, w: Float64Array, fs: number): Pool {
       rc32: cr32.rr, ac32: acAt(wv32, f, fs), cv32: ib32.length > 2 ? std(ib32) / mean(ib32) : 1.0,
       agree32: Number.isFinite(cr32.rr) ? Math.abs(cr32.rr - f * 60) / (f * 60) : 1.0,
     });
+    let local: { wave: Float64Array; peaks: number[]; rr: number } | undefined;
     if (near.length >= 3) {
       const idx = near.map((s) => [s, w[s] * PP[s]] as [number, number]).sort((u, v) => v[1] - u[1] || u[0] - v[0]).slice(0, 32).map((u) => u[0]);
       const cols = columns(a, idx);
       const wwh = idx.map((s) => Math.max(w[s], 0) + 1e-12), wsh = wwh.reduce((u, v) => u + v, 0);
       const { wave: wv, aligned } = fusedWaveAligned(cols, wwh, wsh, T, f, fs);
       const cr = countRate(wv, f * 60, fs);
+      if (Number.isFinite(cr.rr)) local = { wave: wv, ...cr };
       const ib = cr.peaks.slice(1).map((v, i) => (v - cr.peaks[i]) / fs);
       Object.assign(h, {
         w_med: median(idx.map((s) => w[s])), w_max: Math.max(...idx.map((s) => w[s])),
@@ -199,14 +208,74 @@ export function hypotheses(a: Analysis, w: Float64Array, fs: number): Pool {
       Object.assign(h, { w_med: 0, w_max: 0, la_rel: 0, prom_med: 0, imp_h: 0, sp_y: 0, sp_x: 0, coh: 0, ac_h: 0, ac_h2: 0,
         cv: 1, agree: 1, rc: NaN, contig: 0, win_min_h: 0, win_mean_h: 0, win_pk_h: 0 });
     }
-    hyps.push(h); waves.push(wv32); peaks.push(cr32.peaks);
+    add({ ...h, source_local: 0, source_deformation: 0, wave_ac: h.ac32, wave_cv: h.cv32,
+      wave_agree: h.agree32, deform_power: 0 }, wv32, cr32.peaks, Number.isFinite(cr32.rr) ? cr32.rr : f * 60);
+    if (sources && local) {
+      add({ ...h, source_local: 1, source_deformation: 0, wave_ac: h.ac_h, wave_cv: h.cv,
+        wave_agree: h.agree, deform_power: 0 }, local.wave, local.peaks, local.rr);
+    }
+  }
+  if (sources === 'deformation') {
+    for (const { f, wave, marks, rate, power } of deformationWaves(a, fs)) {
+      const ibi = marks.slice(1).map((v, i) => v - marks[i]);
+      add({ f, ratio0: f / f0, ...ctx, source_local: 0, source_deformation: 1, wave_ac: acAt(wave, f, fs),
+        wave_cv: ibi.length > 2 ? std(ibi) / mean(ibi) : 1,
+        wave_agree: marks.length >= 3 ? Math.abs(rate - 60 * f) / (60 * f) : 1, deform_power: power },
+      wave, marks, rate);
+    }
   }
   for (const c of RELC) {
     let mx = -Infinity;
     for (const h of hyps) if (!Number.isNaN(h[c]) && h[c] > mx) mx = h[c];
     for (const h of hyps) h[`${c}_d`] = h[c] - mx;
   }
-  return { hyps, waves, peaks };
+  return { hyps, waves, peaks, rates };
+}
+
+/** Centered flow derivatives cancel rigid image translation before regional spectra are computed. */
+export function deformationWaves(a: Pick<Analysis, 'T' | 'gh' | 'gw' | 'nch' | 'F' | 'fb' | 'inner' | 'X'>, fs: number) {
+  const { T, gh, gw, F, X, fb, inner } = a;
+  if (a.nch < 2 || gh < 3 || gw < 3) return [];
+  const nb = gh * gw, nfft = 2 ** Math.ceil(Math.log2(T * 4));
+  const transform = new RFFT(nfft), hann = hanning(T);
+  const bins = Array.from(fb, (f) => Math.round(f * nfft / fs));
+  const power = new Float64Array(nfft / 2 + 1);
+  const active: { motion: Float64Array; spectrum: Float64Array; region: number }[] = [];
+  for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+    const k = y * gw + x, vk = nb + k;
+    const motion = Float64Array.from({ length: T }, (_, t) => (
+      X[(k + 1) * T + t] - X[(k - 1) * T + t] + X[(vk + gw) * T + t] - X[(vk - gw) * T + t]
+    ) / 2);
+    const scale = std(motion);
+    if (scale <= 1e-8) continue;
+    const center = mean(motion);
+    for (let t = 0; t < T; t++) motion[t] = (motion[t] - center) / (scale + 1e-9);
+    transform.power(Float64Array.from(motion, (v, t) => v * hann[t]), power);
+    const spectrum = Float64Array.from(bins, (bin, k) => inner[k] ? power[bin] : 0);
+    const total = spectrum.reduce((sum, value) => sum + value, 0) + 1e-12;
+    for (let k = 0; k < F; k++) spectrum[k] /= total;
+    const region = 2 * +(y - 1 >= (gh - 2) / 2) + +(x - 1 >= (gw - 2) / 2);
+    active.push({ motion, spectrum, region });
+  }
+  const regions = [active, ...Array.from({ length: 4 }, (_, i) => active.filter((x) => x.region === i))];
+  const results: { f: number; wave: Float64Array; marks: number[]; rate: number; power: number }[] = [];
+  regions.forEach((region, i) => {
+    if (!region.length) return;
+    const spec = new Float64Array(F);
+    for (const { spectrum } of region) for (let k = 0; k < F; k++) spec[k] += spectrum[k] / region.length;
+    for (const f of localPeaks(a, spec, i === 0 ? 2 : 1).f) {
+      if (results.some((prior) => Math.abs(f - prior.f) < 0.04 * prior.f)) continue;
+      const k = bins.reduce((best, _, j) => Math.abs(fb[j] - f) < Math.abs(fb[best] - f) ? j : best, 0);
+      const best = [...region].sort((l, r) => r.spectrum[k] - l.spectrum[k]).slice(0, 12);
+      const weights = best.map(({ spectrum }) => spectrum[k]);
+      const total = weights.reduce((s, w) => s + w, 0);
+      if (weights[0] <= 1e-12) continue;
+      const { wave } = fusedWaveAligned(best.map(({ motion }) => motion), weights, total, T, f, fs);
+      const count = countRate(wave, f * 60, fs);
+      results.push({ f, wave, marks: count.peaks, rate: Number.isFinite(count.rr) ? count.rr : f * 60, power: mean(weights) });
+    }
+  });
+  return results;
 }
 
 /** fusedWave that also returns the band-passed, sign-aligned columns (for the coherence feature). */
@@ -225,7 +294,12 @@ function fusedWaveAligned(cols: Float64Array[], ww: number[], wsum: number, T: n
 /** Pairwise ranking: score_i = mean_j P(i beats j); returns scores aligned with hyps. */
 export function rankHypotheses(hyps: Hyp[], ranker: HGB): number[] {
   const feats = ranker.features;
-  const X = hyps.map((h) => feats.map((n) => h[n]));
+  const fields = feats.map((name) => {
+    const colon = name.indexOf(':');
+    return colon < 0 ? { op: 'd', key: name, f32: false } :
+      { op: name.slice(0, colon), key: name.slice(colon + 1), f32: true };
+  });
+  const X = hyps.map((h) => fields.map(({ key, f32 }) => f32 ? Math.fround(h[key] ?? NaN) : h[key] ?? NaN));
   const n = hyps.length;
   const sc = new Array(n).fill(0);
   if (n === 1) return [0];  // as Python: a lone hypothesis has no pairs and keeps score 0
@@ -234,7 +308,14 @@ export function rankHypotheses(hyps: Hyp[], ranker: HGB): number[] {
     let s = 0;
     for (let j = 0; j < n; j++) {
       if (i === j) continue;
-      for (let k = 0; k < feats.length; k++) d[k] = X[i][k] - X[j][k];
+      for (let k = 0; k < feats.length; k++) {
+        const op = fields[k].op;
+        if (op === 'd') {
+          const delta = X[i][k] - X[j][k];
+          d[k] = fields[k].f32 ? Math.fround(delta) : delta;
+        }
+        else d[k] = X[op === 'r' ? j : i][k];
+      }
       s += 1 / (1 + Math.exp(-hgbRaw(ranker, d)));
     }
     sc[i] = s / (n - 1);

@@ -1,0 +1,8 @@
+{
+  "cases": 36,
+  "max_probability_error_by_mode": {
+    "context_binary": 1.3877787807814457e-17,
+    "full_absolute": 1.1102230246251565e-16,
+    "full_deformation_clinical": 2.220446049250313e-16
+  }
+}

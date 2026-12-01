@@ -1,0 +1,853 @@
+{
+  "scope": "Development replay. v6 rate and interval from archived cross-fitting, camera gate from archived TypeScript, new rankers from the cached Python analysis. Negative calls retain the v6 disagreement guard.",
+  "results": {
+    "delta_binary": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.4792583554889758,
+          "coverage90": 0.9746835443037974
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.737911577907161,
+          "coverage90": 0.9170886075949367
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 7.128504409493242,
+          "coverage90": 0.9197080291970803
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 18.784898853244428,
+          "coverage90": 0.76
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -2.184441001386361,
+        "delta_ci": [
+          -4.415403151207804,
+          -0.08778583488048387
+        ],
+        "p_boot": 0.0375,
+        "wilcoxon_p": 0.19877440339244545,
+        "n_subjects": 137,
+        "subjects_a_better": 58
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 10,
+          "miss": 0,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 24,
+          "n": 95
+        },
+        "recount": 103,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 9,
+          "false_elevated": 0,
+          "unresolved": 128
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 268,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 16,
+            "below": 360,
+            "n": 1209
+          },
+          "recount": 936,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9574468085106383
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 10,
+            "below": 597,
+            "n": 1474
+          },
+          "recount": 924,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9835255354200988
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 695,
+            "n": 1534
+          },
+          "recount": 867,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971305595408895
+        }
+      }
+    },
+    "context_binary": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.481510256402507,
+          "coverage90": 0.9746835443037974
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.7463885493364177,
+          "coverage90": 0.9170886075949367
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 7.509844566767005,
+          "coverage90": 0.9124087591240876
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 21.213285881044662,
+          "coverage90": 0.76
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -1.8031008441125982,
+        "delta_ci": [
+          -4.112055090129526,
+          0.4701310604224972
+        ],
+        "p_boot": 0.115,
+        "wilcoxon_p": 0.17698991806682696,
+        "n_subjects": 137,
+        "subjects_a_better": 59
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 9,
+          "miss": 0,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 24,
+          "n": 95
+        },
+        "recount": 104,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 8,
+          "false_elevated": 0,
+          "unresolved": 129
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 268,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 16,
+            "below": 359,
+            "n": 1209
+          },
+          "recount": 937,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9573333333333334
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 10,
+            "below": 592,
+            "n": 1474
+          },
+          "recount": 929,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9833887043189369
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 689,
+            "n": 1534
+          },
+          "recount": 873,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971056439942113
+        }
+      }
+    },
+    "full_binary": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.4228587906984778,
+          "coverage90": 0.9746835443037974
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.818655531879613,
+          "coverage90": 0.910759493670886
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 7.670203878377425,
+          "coverage90": 0.9197080291970803
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 21.84128907120334,
+          "coverage90": 0.76
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -1.6427415325021784,
+        "delta_ci": [
+          -3.9886928948590925,
+          0.6005971708507405
+        ],
+        "p_boot": 0.1615,
+        "wilcoxon_p": 0.33995917632384753,
+        "n_subjects": 137,
+        "subjects_a_better": 57
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 8,
+          "miss": 0,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 28,
+          "n": 95
+        },
+        "recount": 101,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 7,
+          "false_elevated": 0,
+          "unresolved": 130
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 268,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 15,
+            "below": 360,
+            "n": 1209
+          },
+          "recount": 937,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.96
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 9,
+            "below": 607,
+            "n": 1474
+          },
+          "recount": 915,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9853896103896104
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 706,
+            "n": 1534
+          },
+          "recount": 856,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971751412429378
+        }
+      }
+    },
+    "full_absolute": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.4708289437329518,
+          "coverage90": 0.9772151898734177
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.8234890448204424,
+          "coverage90": 0.910759493670886
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 5.3001945103618295,
+          "coverage90": 0.927007299270073
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 13.283585241170854,
+          "coverage90": 0.8
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -4.012750900517774,
+        "delta_ci": [
+          -6.225609530852415,
+          -1.939422697315769
+        ],
+        "p_boot": 0.0,
+        "wilcoxon_p": 0.038617491467534446,
+        "n_subjects": 137,
+        "subjects_a_better": 62
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 9,
+          "miss": 1,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 28,
+          "n": 95
+        },
+        "recount": 99,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 8,
+          "false_elevated": 0,
+          "unresolved": 129
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 257,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 17,
+            "below": 361,
+            "n": 1209
+          },
+          "recount": 945,
+          "new_misses": 0,
+          "new_false_fast": 2,
+          "specificity_among_committed": 0.955026455026455
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 9,
+            "below": 608,
+            "n": 1474
+          },
+          "recount": 914,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9854132901134521
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 692,
+            "n": 1534
+          },
+          "recount": 870,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971181556195965
+        }
+      }
+    },
+    "full_clinical": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.4672689634566665,
+          "coverage90": 0.9772151898734177
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.8116476003121167,
+          "coverage90": 0.9113924050632911
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 5.79149622038534,
+          "coverage90": 0.9051094890510949
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 13.360767888907016,
+          "coverage90": 0.8
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -3.5214491904942635,
+        "delta_ci": [
+          -5.779976411013194,
+          -1.471963162373857
+        ],
+        "p_boot": 0.0005,
+        "wilcoxon_p": 0.18717582765586793,
+        "n_subjects": 137,
+        "subjects_a_better": 58
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 7,
+          "miss": 1,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 28,
+          "n": 95
+        },
+        "recount": 101,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 6,
+          "false_elevated": 0,
+          "unresolved": 131
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 257,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 16,
+            "below": 361,
+            "n": 1209
+          },
+          "recount": 946,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9575596816976127
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 9,
+            "below": 607,
+            "n": 1474
+          },
+          "recount": 915,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9853896103896104
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 692,
+            "n": 1534
+          },
+          "recount": 870,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971181556195965
+        }
+      }
+    },
+    "full_local": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.4961335666568365,
+          "coverage90": 0.9772151898734177
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.800381844549095,
+          "coverage90": 0.9113924050632911
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 5.303110268678327,
+          "coverage90": 0.9051094890510949
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 13.996188189139428,
+          "coverage90": 0.76
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -4.009835142201276,
+        "delta_ci": [
+          -6.203014002229703,
+          -2.0086666192959033
+        ],
+        "p_boot": 0.0,
+        "wilcoxon_p": 0.08534703355718408,
+        "n_subjects": 137,
+        "subjects_a_better": 59
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 4,
+          "miss": 1,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 28,
+          "n": 95
+        },
+        "recount": 104,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 3,
+          "false_elevated": 0,
+          "unresolved": 134
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 257,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 15,
+            "below": 359,
+            "n": 1209
+          },
+          "recount": 949,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9598930481283422
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 8,
+            "below": 608,
+            "n": 1474
+          },
+          "recount": 915,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.987012987012987
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 0,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 693,
+            "n": 1534
+          },
+          "recount": 869,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971223021582734
+        }
+      }
+    },
+    "full_deformation": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.5419508038438725,
+          "coverage90": 0.9746835443037974
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.859673012893866,
+          "coverage90": 0.9094936708860759
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 5.705865077840671,
+          "coverage90": 0.948905109489051
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 13.24710314572453,
+          "coverage90": 0.84
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -3.6070803330389323,
+        "delta_ci": [
+          -5.852832382818789,
+          -1.529532843731275
+        ],
+        "p_boot": 0.0005,
+        "wilcoxon_p": 0.0457649489104452,
+        "n_subjects": 137,
+        "subjects_a_better": 62
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 7,
+          "miss": 0,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 23,
+          "n": 95
+        },
+        "recount": 107,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 6,
+          "false_elevated": 0,
+          "unresolved": 131
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 257,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 16,
+            "below": 358,
+            "n": 1209
+          },
+          "recount": 949,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9572192513368984
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 9,
+            "below": 608,
+            "n": 1474
+          },
+          "recount": 914,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9854132901134521
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 1,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 699,
+            "n": 1534
+          },
+          "recount": 862,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971469329529244
+        }
+      }
+    },
+    "full_deformation_clinical": {
+      "estimates": {
+        "air_1x": {
+          "n": 395,
+          "mae": 1.5587109765977387,
+          "coverage90": 0.9746835443037974
+        },
+        "air_all": {
+          "n": 1580,
+          "mae": 2.8644367064551917,
+          "coverage90": 0.910126582278481
+        },
+        "vep_dev": {
+          "n": 137,
+          "mae": 5.723231039152621,
+          "coverage90": 0.948905109489051
+        },
+        "vep_60plus": {
+          "n": 25,
+          "mae": 13.085223540968936,
+          "coverage90": 0.84
+        }
+      },
+      "paired_vep_vs_v6": {
+        "delta": -3.5897143717269824,
+        "delta_ci": [
+          -5.866123254975274,
+          -1.4974266410843762
+        ],
+        "p_boot": 0.0005,
+        "wilcoxon_p": 0.08033528038838014,
+        "n_subjects": 137,
+        "subjects_a_better": 61
+      },
+      "vep_decisions": {
+        "expert_fast": {
+          "fast": 7,
+          "miss": 0,
+          "n": 42
+        },
+        "expert_below": {
+          "false_fast": 0,
+          "below": 23,
+          "n": 95
+        },
+        "recount": 107,
+        "new_misses": 0,
+        "new_false_fast": 0,
+        "specificity_among_committed": 1.0,
+        "ui_without_tally": {
+          "correct_elevated": 6,
+          "false_elevated": 0,
+          "unresolved": 131
+        }
+      },
+      "air_decisions": {
+        "40": {
+          "expert_fast": {
+            "fast": 257,
+            "miss": 0,
+            "n": 371
+          },
+          "expert_below": {
+            "false_fast": 16,
+            "below": 358,
+            "n": 1209
+          },
+          "recount": 949,
+          "new_misses": 0,
+          "new_false_fast": 1,
+          "specificity_among_committed": 0.9572192513368984
+        },
+        "50": {
+          "expert_fast": {
+            "fast": 44,
+            "miss": 5,
+            "n": 106
+          },
+          "expert_below": {
+            "false_fast": 9,
+            "below": 610,
+            "n": 1474
+          },
+          "recount": 912,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9854604200323102
+        },
+        "60": {
+          "expert_fast": {
+            "fast": 16,
+            "miss": 1,
+            "n": 46
+          },
+          "expert_below": {
+            "false_fast": 2,
+            "below": 698,
+            "n": 1534
+          },
+          "recount": 863,
+          "new_misses": 0,
+          "new_false_fast": 0,
+          "specificity_among_committed": 0.9971428571428571
+        }
+      }
+    }
+  }
+}
