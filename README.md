@@ -39,23 +39,25 @@ steady breathing, clear fast breathing, faint chest motion, a rate close to the 
 camera shake. Each result shows the interval-based reference and the number of scheduled events in the first minute.
 The faint-motion and shake videos use the same authored breath times and chest amplitude.
 The [training clip generator](research/scripts/make_training_clip.py) and adjacent sample JSON files record the
-rendering parameters and the scheduled breath times for each case. On the shake clip, the current model counts the
-faster camera movement. The app marks the result as a false elevation for this known example.
+rendering parameters and the scheduled breath times for each case. **Camera shake** now triggers **Movement obscured
+the count**. The same signal check runs when you open the clip as a regular video file and when you use the camera.
 Select **Recount by hand** to play the analysed minute, slow it down, and mark breaths directly on
 the timeline. After the clip finishes, **Compare with estimate** shows your tally alongside the automated result.
+When movement obscures the count, **Save manual tally** keeps your tally while the rate, range and motion trace stay hidden.
 With a local recording, **Count by hand alongside Tally** plays the measured segment while the worker analyses its
 own copy of the same video stream. With a live camera, mark breaths during the same capture window. The estimate
 and trace stay hidden until the manual count is ready to compare. The live stream has no replay.
-Clips shorter than a minute show a rate estimate and leave the age-based result open.
+Shorter clips can show a rate estimate when the motion check passes. A full minute is required for the age-based result.
 Use **Breaths are hard to see** to record an unresolved manual review. A manual tally outside the automated range
 keeps a below-cut-off result unresolved, even if both estimates fall below the age cut-off.
 An elevated reading for an infant under 2 months prompts another full minute of new observation and manual counting.
 [WHO young-infant chart booklet](https://www.who.int/publications/i/item/9789241516365).
 
-On the 195 archived clinic results, the current display policy would hold all 60 automated below-cut-off calls for
+On the 195 archived clinic results, the manual-confirmation rule held all 60 automated below-cut-off calls for
 manual review. These include the three historical misses and 57 below-cut-off reference cases, bringing the
 unresolved total to 187/195 when no manual tally is available. Reproduce from `web` with
-`npx tsx scripts/audit_review_policy.ts`. This replay measures review workload before manual input.
+`npx tsx scripts/audit_review_policy.ts`. This replay measures review workload before manual input and predates the
+frame-based [motion check](results/motion_guard/README.md).
 
 ## How it works
 
@@ -223,6 +225,7 @@ The [threshold study](results/v7/threshold_study/README.md) separates estimation
 decisions. Its [protocol](research/v7/THRESHOLD_PROTOCOL.md) covers the frozen v7 block-weight replay, independent
 development split and new motion perturbations. Prediction, candidate and calibration tables allow the main results to
 be recomputed without the videos.
+The [raw-frame check](results/raw_frame_check/README.md) reruns the entire 202-row disjoint research split from images.
 
 ## Reproduce
 

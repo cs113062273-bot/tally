@@ -11,6 +11,30 @@ export function median(a: ArrayLike<number>): number {
   return n % 2 ? s[(n - 1) >> 1] : 0.5 * (s[n / 2 - 1] + s[n / 2]);
 }
 
+/** Median of a finite, refillable scratch buffer, without allocation or sorting the entire sample. */
+export function frameMedian(a: Float64Array): number {
+  const k = a.length >> 1;
+  let first = 0, last = a.length - 1;
+  while (first < last) {
+    const pivot = a[(first + last) >> 1];
+    let lo = first, hi = last;
+    while (lo <= hi) {
+      while (a[lo] < pivot) lo++;
+      while (a[hi] > pivot) hi--;
+      if (lo <= hi) {
+        const value = a[lo]; a[lo++] = a[hi]; a[hi--] = value;
+      }
+    }
+    if (k <= hi) last = hi;
+    else if (k >= lo) first = lo;
+    else break;
+  }
+  if (a.length % 2 || k === 0) return a[k];
+  let lower = a[0];
+  for (let i = 1; i < k; i++) lower = Math.max(lower, a[i]);
+  return .5 * (lower + a[k]);
+}
+
 export function mean(a: ArrayLike<number>): number {
   let s = 0;
   for (let i = 0; i < a.length; i++) s += a[i];

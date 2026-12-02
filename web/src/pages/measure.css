@@ -63,8 +63,6 @@
 .rate { display: flex; align-items: flex-end; gap: 12px; }
 .rate .big { font-size: 76px; line-height: .9; font-weight: 500; letter-spacing: -0.04em; }
 .rate .unit { color: var(--ink-2); font-size: 13px; line-height: 1.3; padding-bottom: 6px; }
-.rate.pending .big { color: var(--ink-3); }
-.rate .big.ghost { color: var(--line); }
 .range { color: var(--ink-2); font-size: 13px; margin-bottom: 4px; }
 .verdict { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; }
 .verdict b { font: 650 16px/1.25 var(--display); }

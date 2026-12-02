@@ -8,15 +8,21 @@ export const AGE_BANDS: { id: AgeBand; short: string; threshold: number }[] = [
 ];
 
 export type Verdict = {
-  kind: 'recount' | 'fast' | 'normal' | 'borderline' | 'repeat';
+  kind: 'recount' | 'fast' | 'normal' | 'borderline' | 'repeat' | 'motion';
   title: string;
   detail: string;
 };
 
 /** Hidden-fast safety evidence from the engine (v6): per cut-off score and its threshold. */
-export interface Safety { hFast?: Record<string, number>; tau?: number }
+export interface Safety { hFast?: Record<string, number>; tau?: number; motionObscured?: boolean }
+
+export const motionVerdict: Verdict = {
+  kind: 'motion', title: 'Movement obscured the count',
+  detail: 'Count again with the camera steady. Use a manual tally if you can clearly see the breaths.',
+};
 
 export function readCount(band: AgeBand, rr: number, hw90: number, ok: boolean, safety: Safety = {}): Verdict {
+  if (safety.motionObscured) return motionVerdict;
   if (!ok) {
     return {
       kind: 'recount', title: 'Count again',
@@ -48,6 +54,7 @@ export function verifyReading(
       detail: 'A count reached 60 breaths/min. For an infant under 2 months, count by hand for another full minute of new observation before classifying.',
     };
   }
+  if (automated.kind === 'motion') return automated;
   if (automated.kind !== 'normal' && automated.kind !== 'fast') {
     return hasManual
       ? { kind: 'recount', title: 'Manual tally available', detail: 'The automated result is uncertain. Review the independent tally below.' }

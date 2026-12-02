@@ -60,7 +60,7 @@ export function Evidence() {
         <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
         <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
         <div><span className="eyebrow">Fast breathing missed</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
-        <div><span className="eyebrow">Unresolved without a manual tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips replayed through the current app policy</small></div>
+        <div><span className="eyebrow">Unresolved without a manual tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
       </section>
 
       <section className="fig">
@@ -139,9 +139,9 @@ export function Evidence() {
 
       <section className="fig">
         <div className="text">
-          <h2>What the current app would show</h2>
+          <h2>What manual confirmation changed</h2>
           <p>
-            We replayed all {policy.children} archived v6 predictions through the app’s display rule. The historical rule
+            We replayed all {policy.children} archived v6 predictions through the display rule before the motion check. The historical rule
             requested {policy.archived_v6.recount} recounts ({pct(policy.archived_v6.recount / policy.children, 1)}).
             With no manual input, the app leaves {displayed.recount} unresolved ({pct(displayed.recount / policy.children, 1)})
             and shows {displayed.fast} elevated estimates. Among the {policy.fast_reference} children breathing fast by expert count,
@@ -379,10 +379,21 @@ export function Evidence() {
 
       <section className="fig">
         <div className="text">
+          <h2>Withholding counts when movement mimics breathing</h2>
+          <p>The app checks whether the estimated rhythm matches displacement around the frame margins. A strong match
+            withholds the automated rate, range and threshold result. People can still keep a manual tally or record a steadier minute.</p>
+          <p className="caption">In the fixed 48-clip AIR motion screen, false elevations fell from 18 to 1 at 50 breaths/min.
+            All eight clean clips passed. The 195-clinic archive predates this check.
+            {' '}<a href="https://github.com/cs113062273-bot/tally/tree/main/results/motion_guard">Motion check evaluation</a></p>
+        </div>
+      </section>
+
+      <section className="fig">
+        <div className="text">
           <h2>What this does not show yet</h2>
           <ul className="limits">
             <li>Very fast breathing in clinic video: above 60 breaths/min Tally still reads far too low, and relies on asking for a recount.</li>
-            <li>Periodic camera movement can look like breathing and produce an incorrect, narrow range. Rest the camera on a steady support.</li>
+            <li>Periodic camera and body motion can still resemble breathing. Keep the camera on a steady support.</li>
             <li>Manual and automated counts can agree on the same wrong movement. The effect on staff time and final accuracy has yet to be measured with readers.</li>
             <li>Two datasets, one country for the clinic video. Other skin tones, clothing, lighting and phones are not established.</li>
             <li>No prospective study. Tally has not been used by health workers on real patients, and it is not a medical device.</li>

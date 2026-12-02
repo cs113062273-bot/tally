@@ -1,4 +1,4 @@
-// Measurement session: camera or video file -> 10 Hz frames -> worker -> provisional + final results.
+// Measurement session: camera or video file -> 10 Hz frames -> worker -> quality-checked result.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Models } from '../engine/estimator';
 import type { FromWorker, Snapshot, ToWorker } from '../engine/worker';
@@ -12,7 +12,7 @@ const MIN_SECONDS = 15;
 /** Entry of public/samples/samples.json (and the optional, git-ignored samples.local.json). */
 export interface SampleEntry {
   id: string; file: string; title: string; blurb: string; ref: number; kind: 'synthetic' | 'recording';
-  truth: string; models?: string; eventCount?: number; cameraRate?: number; fixture?: boolean;
+  truth: string; models?: string; eventCount?: number; fixture?: boolean;
 }
 
 export async function loadSamples(): Promise<SampleEntry[]> {
@@ -23,12 +23,12 @@ export async function loadSamples(): Promise<SampleEntry[]> {
 
 export interface MeasureState {
   phase: Phase; source: Source | null; t: number; T: number;
-  provisional: Snapshot | null; result: Snapshot | null; error: string | null; fileName: string | null;
+  result: Snapshot | null; error: string | null; fileName: string | null;
   sample: SampleEntry | null;
   facing: Facing; cameras: number; hints: { dark: boolean; moving: boolean };
 }
 const initial: MeasureState = {
-  phase: 'idle', source: null, t: 0, T: COUNT_SECONDS * FS, provisional: null, result: null, error: null, fileName: null, sample: null,
+  phase: 'idle', source: null, t: 0, T: COUNT_SECONDS * FS, result: null, error: null, fileName: null, sample: null,
   facing: 'environment', cameras: 1, hints: { dark: false, moving: false },
 };
 
@@ -87,8 +87,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         if (worker.current !== w) return;
         const m = ev.data;
         if (m.type === 'progress') acked.current = m.t;
-        else if (m.type === 'provisional') setS((p) => ({ ...p, provisional: m.snap }));
-        else if (m.type === 'final') { stopRun(); setS((p) => ({ ...p, phase: 'done', result: m.snap, provisional: m.snap })); }
+        else if (m.type === 'final') { stopRun(); setS((p) => ({ ...p, phase: 'done', result: m.snap })); }
         else if (m.type === 'error') fail('The analysis failed: ' + m.message);
       };
       worker.current = w;
@@ -109,7 +108,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
 
   const cancel = useCallback(() => {
     stopWorker();
-    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, provisional: null, result: null }));
+    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null }));
   }, [stopWorker]);
 
   const beginInput = useCallback(() => {
@@ -195,7 +194,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     run.current = token;
     acked.current = 0;
     post({ type: 'start', H, W, T, models: sampleModels.current ?? undefined });
-    setS((p) => ({ ...p, phase: 'counting', t: 0, provisional: null, result: null, error: null }));
+    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null }));
     const send = (k: number, input = v) => {
       const gray = g.grab(input);
       qm.update(gray);
@@ -216,7 +215,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       let watchdog = 0;
       const fail = (error: string) => {
         stopWorker();
-        setS((p) => ({ ...p, phase: 'error', provisional: null, error }));
+        setS((p) => ({ ...p, phase: 'error', error }));
       };
       const timingError = () => fail('Camera frames arrived too slowly or were interrupted. Try a new minute with a steady camera.');
       const onVisibility = () => {
@@ -299,7 +298,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
   }, [beginInput, openFile]);
 
   const reset = useCallback(() => {
-    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, provisional: null, result: null, error: null }));
+    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null }));
     const v = videoRef.current;
     if (v && s.source === 'file') {
       v.pause();

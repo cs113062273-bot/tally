@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { FS, markBreath } from '../lib/capture';
 import { Trace } from './Trace';
 
-export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, canCompare = true }: {
+export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, canCompare = true, estimateWithheld = false }: {
   videoRef: RefObject<HTMLVideoElement | null>;
   seconds: number;
   manual: boolean;
@@ -11,6 +11,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
   peaks?: number[];
   onFinish: (count: number) => void;
   canCompare?: boolean;
+  estimateWithheld?: boolean;
 }) {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -83,10 +84,10 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
           {marks.map((mark) => <i key={mark} style={{ left: `${100 * mark / seconds}%` }} />)}
         </div>
       ) : <>
-        <div className="review-trace">
+        {!estimateWithheld && <div className="review-trace">
           <Trace wave={wave ?? null} peaks={peaks ?? []} T={seconds * FS} height={76} />
           <div className="review-cursor" aria-hidden="true" style={{ left: `${100 * time / seconds}%` }} />
-        </div>
+        </div>}
         <input className="review-scrub" type="range" aria-label="Seek in analysed video" min={0} max={seconds} step={0.1}
           value={time} onChange={(event) => { videoRef.current!.currentTime = event.currentTarget.valueAsNumber; setTime(event.currentTarget.valueAsNumber); }} />
       </>}
@@ -103,7 +104,9 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
         <div className="manual-tally" role="status">
           <b className="num">{marks.length}</b>
           <span>{marks.length === 1 ? 'breath' : 'breaths'} marked{finished ? ` in ${seconds} seconds` : ''}</span>
-          {finished && <button className="btn" disabled={!canCompare || !marks.length} onClick={() => onFinish(marks.length)}>Compare with estimate</button>}
+          {finished && <button className="btn" disabled={!canCompare || !marks.length} onClick={() => onFinish(marks.length)}>
+            {estimateWithheld ? 'Save manual tally' : 'Compare with estimate'}
+          </button>}
         </div>
       )}
       {error && <p role="alert">Playback could not start. Try playing again.</p>}

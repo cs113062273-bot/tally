@@ -28,6 +28,8 @@ STRESS = {
 }
 CONFIRM = {'clean': (0., 0.), 'shift_061': (.61, 3.), 'shift_124': (1.24, 2.8),
            'rotation_102': (1.02, 2.), 'zoom_118': (1.18, .025), 'local_112': (1.12, 2.8)}
+GUARD_HOLDOUT = {'clean': (0., 0.), 'shift_053': (.53, 2.1), 'shift_132': (1.32, 2.3),
+                 'rotation_096': (.96, 1.7), 'zoom_110': (1.10, .026), 'local_103': (1.03, 2.8)}
 DIAGNOSTICS = ('4703', '4807', '4980', '4818')
 
 
@@ -66,14 +68,29 @@ def roster():
 def run_shard(task):
     mode, name, jobs, models = task
     output = WORK / f'{name}.jsonl'
-    previous = [json.loads(row) for row in output.read_text(encoding='utf-8').splitlines()] if output.exists() else []
-    done = {j['id'] for j in previous}
+    scratch = output.with_suffix('.running.jsonl')
+    previous = {}
+    for path in (output, scratch):
+        if path.exists():
+            # An interrupted writer can leave a partial final line. Every complete record is reusable.
+            for row in path.read_text(encoding='utf-8').splitlines():
+                try:
+                    record = json.loads(row)
+                except json.JSONDecodeError:
+                    if path == scratch:
+                        continue
+                    raise
+                previous[record['id']] = record
+    if scratch.exists():
+        output.write_text(''.join(json.dumps(record) + '\n' for record in previous.values()), encoding='utf-8')
+        scratch.unlink()
+    done = previous.keys()
     remaining = [j for j in jobs if j['id'] not in done]
     if remaining:
         manifest = WORK / f'{name}.json'
-        scratch = output.with_suffix('.running.jsonl')
         manifest.write_text(json.dumps(remaining), encoding='utf-8')
-        command = ['node', 'node_modules/tsx/dist/cli.mjs', 'scripts/threshold_study.ts', mode,
+        entry = 'eval_motion_guard.ts' if mode == 'guard' else 'threshold_study.ts'
+        command = ['node', 'node_modules/tsx/dist/cli.mjs', f'scripts/{entry}', mode,
                    str(manifest), str(CACHE), str(models), str(scratch)]
         run = subprocess.run(command, cwd=ROOT / 'web', capture_output=True, text=True, encoding='utf-8', errors='replace')
         if scratch.exists():
@@ -85,15 +102,15 @@ def run_shard(task):
     print(name, len(jobs), flush=True)
 
 
-def stress_jobs(data, confirm=False):
+def stress_jobs(data, confirm=False, guard_holdout=False):
     cv2.setNumThreads(1)
     # Second ID for every subject (the old study used the first). The eight-subject screen is fixed by subject ID.
     one = data.query("domain == 'air' and scale == 1").sort_values('key')
-    selected = one[one.groupby('subject').cumcount().eq(1)].sort_values('subject').iloc[int(confirm)::2].head(8)
+    selected = one[one.groupby('subject').cumcount().eq(2 if guard_holdout else 1)].sort_values('subject').iloc[int(confirm)::2].head(8)
     if len(selected) != 8:
         raise ValueError('Expected eight distinct AIR subjects')
-    folder = WORK / ('confirm_frames' if confirm else 'stress_frames')
-    conditions = CONFIRM if confirm else STRESS
+    folder = WORK / ('guard_holdout_frames' if guard_holdout else 'confirm_frames' if confirm else 'stress_frames')
+    conditions = GUARD_HOLDOUT if guard_holdout else CONFIRM if confirm else STRESS
     folder.mkdir(exist_ok=True)
     for row in selected.itertuples():
         inp = np.load(CACHE / 'g320' / f'{row.key}.npy')
@@ -134,22 +151,28 @@ def independent_block(data, workers):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('scope', choices=('cached', 'clinic', 'stress', 'diagnostic', 'independent', 'confirm', 'peripheral', 'residual'))
+    parser.add_argument('scope', choices=('cached', 'clinic', 'air', 'stress', 'diagnostic', 'independent', 'independent_raw',
+                                         'confirm', 'peripheral', 'residual'))
     parser.add_argument('--workers', type=int, default=5)
     args = parser.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     data = roster()
     selected = data if args.scope == 'cached' else data[data.domain.eq('vep')]
+    if args.scope == 'air':
+        selected = data[data.domain.eq('air')].sort_values('scale', key=lambda s: s.ne(1), kind='stable')
     model_dir = MODELS
-    if args.scope == 'independent':
+    if args.scope in ('independent', 'independent_raw'):
         model_dir = independent_block(data, args.workers)
-        selected = data[data.fold.ge(2)].assign(fold=0)
+        selected = data[data.fold.ge(2) if args.scope == 'independent' else data.fold.eq(5)].assign(fold=0)
+        if args.scope == 'independent_raw':
+            selected = selected.sort_values(['domain', 'scale'], key=lambda s: s.ne('vep') if s.name == 'domain' else s.ne(1), kind='stable')
     if args.scope == 'diagnostic':
         selected = selected[selected.key.str.rsplit('-', n=1).str[-1].isin(DIAGNOSTICS)]
     stress_scope = args.scope in ('stress', 'confirm', 'peripheral', 'residual')
     jobs = (list(stress_jobs(data, confirm=args.scope != 'stress')) if stress_scope
             else selected[['id', 'key', 'fold', 'tag', 'scale']].to_dict('records'))
-    mode = {'cached': 'cached', 'clinic': 'raw', 'stress': 'raw', 'diagnostic': 'wide', 'independent': 'cached',
+    mode = {'cached': 'cached', 'clinic': 'raw', 'air': 'raw', 'stress': 'raw', 'diagnostic': 'wide',
+            'independent': 'cached', 'independent_raw': 'raw',
             'confirm': 'raw', 'peripheral': 'peripheral', 'residual': 'residual'}[args.scope]
     n = min(args.workers, len(jobs))
     prefix = 'residual_single' if args.scope == 'residual' else args.scope

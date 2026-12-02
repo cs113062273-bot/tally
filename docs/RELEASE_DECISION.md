@@ -105,8 +105,9 @@ Full accuracy/coverage/recount/accepted-error table and descriptive paired
 intervals: `results/robustness_ts/REPORT.md` and `summary.json`.
 
 The retained v6 estimator can confidently count periodic camera/body sway as
-breathing. Its movement warning is a positioning cue, not a guarantee that
-the count will be withheld. Fast shallow breathing can still be missed even
+breathing. The subsequently released [motion check](../results/motion_guard/README.md)
+withholds the reading when the emitted waveform matches periodic displacement around the frame margins.
+Fast shallow breathing can still be missed even
 when the reported range is narrow. These failure modes are disclosed in the
 Evidence page and model card. The paired synthetic perturbation study is in
 `results/robustness_ts/`; it is separate from real clinical validation.

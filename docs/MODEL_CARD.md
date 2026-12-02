@@ -57,7 +57,7 @@ Authoritative numbers: `results/final_numbers.json`.
 | VEP-test v6, 195 children | MAE 4.67/min (3.44–6.03) |
 | VEP-test fast children | 8 FAST / 3 NOT FAST / 31 RECOUNT, out of 42 |
 | VEP-test all children | 65.1% recount; 91.3% interval coverage |
-| Current app, archived VEP-test replay without a manual tally | 8 elevated estimates and 187 unresolved (95.9%) |
+| Archived VEP-test replay under the manual-confirmation rule, before the motion check | 8 elevated estimates and 187 unresolved (95.9%) |
 
 The 5% missed-fast-breathing target was not met (3/42 = 7.1%). A recount is
 not a correct positive diagnosis. Range coverage is empirical on these sets,
@@ -75,8 +75,9 @@ limit. See `RELEASE_DECISION.md`; no exploratory v7 test result is claimed.
 
 ## Known failures and use boundaries
 
-- Motion at respiratory frequencies can produce a wrong, narrow range.
-  Use a supported camera and visible chest/abdomen. The warning is imperfect.
+- Motion at respiratory frequencies can produce a wrong, narrow range. The
+  [motion check](../results/motion_guard/README.md) withholds rates and ranges when the estimated rhythm strongly
+  matches displacement around frame margins. Motion confined to the subject can still escape this check.
 - Fast, shallow breathing above 60/min on awake clinic video often yields a
   much lower rate. The current band also excludes fundamentals above 90/min.
 - Crying, talking, occlusion, dim lighting, compression, low frame rate and

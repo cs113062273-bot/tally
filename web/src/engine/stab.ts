@@ -2,7 +2,7 @@
 // track: per-frame global translation relative to the median of the first 10 s (inverse-compositional
 // Lucas-Kanade with gain/bias compensation, half resolution then full, warm-started from the previous frame).
 // shift: dst(x, y) = img(x + dx, y + dy), separable Keys cubic (a = -0.5), edge pixels replicated.
-import { median } from './dsp';
+import { frameMedian, median } from './dsp';
 
 type F64 = Float64Array;
 const K5 = [1 / 16, 4 / 16, 6 / 16, 4 / 16, 1 / 16];
@@ -47,6 +47,7 @@ function cubicW(t: number): number[] {
 }
 
 export function shift(a: Img, dx: number, dy: number): Img {
+  if (dx === 0 && dy === 0) return a;
   const { H, W } = a;
   const ix = Math.floor(dx), iy = Math.floor(dy);
   const wx = cubicW(dx - ix), wy = cubicW(dy - iy);
@@ -136,7 +137,7 @@ export class ShakeTracker {
     const n = refFrames.length, R = new Float64Array(H * W), col = new Float64Array(n);
     for (let i = 0; i < H * W; i++) {
       for (let t = 0; t < n; t++) col[t] = refFrames[t][i];
-      R[i] = Math.fround(median(col));  // numpy keeps the float32 median
+      R[i] = Math.fround(frameMedian(col));  // numpy keeps the float32 median
     }
     this.k = half ? 2 : 1;
     const Rs = half ? down2(smooth(R, H, W)) : smooth(R, H, W);

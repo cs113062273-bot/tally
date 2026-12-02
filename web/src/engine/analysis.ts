@@ -2,7 +2,7 @@
 // Mirrors research/tally_ref/core.py + pipeline.py (parity-tested on 395 clips).
 import { cameraSpread, trackCamera, warpFrame } from './stab';
 import {
-  bartlett, butterBandpass, gaussKernel, gaussianBlur, gradient2d, hanning, median, RFFT, searchsorted, sosfiltfilt,
+  bartlett, butterBandpass, frameMedian, gaussKernel, gaussianBlur, gradient2d, hanning, median, RFFT, searchsorted, sosfiltfilt,
 } from './dsp';
 
 export interface Params {
@@ -75,7 +75,7 @@ export function segmentLK(seg: Float32Array[], H: number, W: number, p: Params):
   const col = new Float64Array(L);
   for (let i = 0; i < N; i++) {
     for (let t = 0; t < L; t++) col[t] = seg[t][i];
-    R[i] = median(col);
+    R[i] = frameMedian(col);
   }
   const [gy, gx] = gradient2d(R, H, W);
   const c = p.cell, m = p.bcells;
@@ -349,11 +349,11 @@ export function analyzeSignals(Xraw: Float64Array, T: number, gh: number, gw: nu
 export function analyze(frames: Float32Array[], H: number, W: number, p: Params, cameraTrack?: [number, number][]): Analysis {
   const T = frames.length;
   const bl = frames.map((f) => prepareFrame(f, H, W, p));
-  let sh: [number, number][] = [], bs: Float32Array[] = [];
+  let sh: [number, number][] = [];
+  const bs = new Array<Float32Array | undefined>(T);
   if (p.stab) {
     sh = cameraTrack ?? trackCamera(frames, H, W, p.stab >= 2);
     if (sh.length !== T) throw new Error('The camera track must cover every frame.');
-    bs = frames.map((f, t) => prepareFrame(warpFrame(f, H, W, sh[t]), H, W, p));
   }
   const gm = new Float64Array(T - 1);
   for (let t = 1; t < T; t++) gm[t - 1] = meanAbsDiff(bl[t], bl[t - 1]);
@@ -364,7 +364,11 @@ export function analyze(frames: Float32Array[], H: number, W: number, p: Params,
   for (const a of starts) {
     const moved = p.stab && cameraSpread(sh.slice(a, a + L)) >= STAB_MIN_SPREAD;
     // GMC only where the camera moved (as research/tally_ref/core.py): on a still camera it can remove breathing
-    st.add(a, L, segmentLK((moved ? bs : bl).slice(a, a + L), H, W, moved || !p.stab ? p : { ...p, gmc: 0 }));
+    const segment = moved ? Array.from({ length: L }, (_, i) => {
+      const t = a + i;
+      return bs[t] ??= prepareFrame(warpFrame(frames[t], H, W, sh[t]), H, W, p);
+    }) : bl.slice(a, a + L);
+    st.add(a, L, segmentLK(segment, H, W, moved || !p.stab ? p : { ...p, gmc: 0 }));
   }
   const res = analyzeSignals(st.result(), T, gh, gw, J, p);
   res.cam = p.stab ? cameraSpread(sh) : 0;

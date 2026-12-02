@@ -12,6 +12,8 @@ Open the [public app](https://cs113062273-bot.github.io/tally/) and try the **sy
 mark visible breaths, or start with **Count by hand alongside Tally**. The estimate stays hidden while you mark.
 Compare steady and fast breathing with matched shallow-breathing clips recorded with and without synthetic camera
 shake. The app reports the authored interval-based frequency and the number of scheduled breaths in the first minute.
+On **Camera shake**, the frame-motion check withholds the automated reading. The same check runs on ordinary uploaded
+videos and camera recordings. A manual tally can still be saved.
 
 ## Method
 
@@ -36,6 +38,8 @@ from 17 to eight correct direct elevations came from wider intervals. Point-esti
 lost cases. The follow-up reached 21/42 correct direct elevations and 4.53/min MAE on the same 137 development clips,
 with 0/95 false direct elevations. The fixed motion screens still produced false alerts. The study publishes
 candidate ranks, threshold calls and calibration rows for independent analysis.
+The [disjoint raw-frame check](../results/raw_frame_check/README.md) reproduced 4/6 correct direct elevations on 22
+Dhaka clips. The routed candidate's paired MAE interval included zero, so the strength of the improvement remains uncertain.
 The app uses the evaluated v6 release. [Candidate-generation report](../results/v7/RANKER_ABLATION_REPORT.md).
 
 ## Evaluation
@@ -48,7 +52,8 @@ All clinical decision denominators include unresolved results.
 | AIR-400, 395 clips from 17 sleeping infants, six subject-disjoint nested folds | MAE 1.47 (95% CI 0.99–2.02) and 82.3% within ±2. A training-mean baseline gave pooled MAE 3.95 |
 | Frozen external VEP stage 1, all 332 children | MAE 6.59 (5.21–8.01). 12 of 84 fast-breathing children were called below the cut-off |
 | VEP stage 2, 195 children in two sites reserved from fitting and rule selection | MAE 4.67 (3.44–6.03) and 91.3% empirical coverage for the 90% range. Historical v6 called 8 of 42 fast-breathing children fast, missed 3 and held 31 for review |
-| Current app, replay of the same 195 predictions with no manual input | 8 elevated estimates, zero below-cut-off calls, 187 unresolved (95.9%). All three historical misses now require a tally |
+| Manual-confirmation policy replay before the motion check, same 195 predictions with no manual input | 8 elevated estimates, zero below-cut-off calls, 187 unresolved (95.9%). All three historical misses require a tally |
+| Motion check, 48 preselected AIR recordings with controlled perturbations or clean counterparts | At 50/min, false elevations fell from 18 to 1. All eight clean controls were retained. The guard also retained all four correct direct elevations in the 137 Dhaka development recordings. [Evaluation](../results/motion_guard/README.md) |
 
 Stage 1 preceded VEP development. Stage 2 used 137 children at the Dhaka site to choose and calibrate the rule. The two
 stage-2 sites had already been scored in stage 1, and three eventual test clips were inspected in exploratory failure

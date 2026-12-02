@@ -5,7 +5,7 @@ import { TallyMarks } from '../components/TallyMarks';
 import { ThresholdBar } from '../components/ThresholdBar';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
-import { AGE_BANDS, readCount, verifyReading, type AgeBand } from '../lib/clinical';
+import { AGE_BANDS, motionVerdict, readCount, verifyReading, type AgeBand } from '../lib/clinical';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
 
@@ -28,7 +28,6 @@ export function Measure() {
   const otherSamples = samples.filter((sample) => sample !== featuredSample && !sample.fixture);
   const v = videoRef.current;
   const size = v && v.videoWidth ? frameSize(v.videoWidth, v.videoHeight) : { W: 320, H: 180 };
-  const snap = s.result ?? s.provisional;
   const busy = s.phase === 'counting' || s.phase === 'analyzing';
   const res = s.result;
   const live = s.source === 'camera';
@@ -40,13 +39,15 @@ export function Measure() {
   const seconds = s.T / FS;
   const review = s.phase === 'done' && s.source === 'file';
   const short = seconds < COUNT_SECONDS;
+  const obscured = !!res?.motionObscured;
   const cutOff = AGE_BANDS.find((option) => option.id === band)?.threshold;
-  const automated = res && band && !short ? readCount(band, res.rr, res.halfWidth['90'], res.decision === 'ok', { hFast: res.hFast, tau: res.tau }) : null;
+  const automated = res && band && !short ? readCount(band, res.rr, res.halfWidth['90'], res.decision === 'ok',
+    { hFast: res.hFast, tau: res.tau, motionObscured: obscured }) : null;
   const verdict = automated && band && res ? verifyReading(automated, band, savedReview?.count, {
     low: Math.max(0, res.rr - res.halfWidth['90']), high: res.rr + res.halfWidth['90'],
-  }) : null;
+  }) : obscured ? motionVerdict : null;
   const repeat = verdict?.kind === 'repeat';
-  const recount = repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
+  const recount = obscured || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
   useEffect(() => {
     if (review && !manual) videoRef.current!.currentTime = 0;
   }, [review, manual]);
@@ -99,7 +100,7 @@ export function Measure() {
     // The operator can still press Play if the browser blocks playback from this click.
     video.play().catch(() => {});
   };
-  const breaths = snap ? snap.peaks.length : 0;
+  const breaths = res?.peaks.length ?? 0;
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setDrag(false);
@@ -107,29 +108,24 @@ export function Measure() {
     if (f && !busy) openFile(f);
   };
 
-  const reading = (
+  const reading = res && (
     <>
-      <div className={`rate ${res ? '' : 'pending'}`}>
-        <span className={`num big ${snap ? '' : 'ghost'}`}>{snap ? Math.round(snap.rr) : '—'}</span>
+      <div className="rate">
+        <span className="num big">{Math.round(res.rr)}</span>
         <span className="unit">estimated breaths<br />per minute</span>
       </div>
       <p className="range num">
-        {res
-          ? `90% range ${Math.max(0, res.rr - res.halfWidth['90']).toFixed(1)}–${(res.rr + res.halfWidth['90']).toFixed(1)}`
-          : snap ? 'Provisional, still counting' : 'Waiting for a count'}
+        {`90% range ${Math.max(0, res.rr - res.halfWidth['90']).toFixed(1)}–${(res.rr + res.halfWidth['90']).toFixed(1)}`}
       </p>
-      {!short && cutOff !== undefined && <ThresholdBar threshold={cutOff} rr={res ? res.rr : null} hw={res ? res.halfWidth['90'] : null} />}
+      {!short && cutOff !== undefined && <ThresholdBar threshold={cutOff} rr={res.rr} hw={res.halfWidth['90']} />}
     </>
   );
   const examples = s.sample;
-  const falseFastSample = examples?.cameraRate !== undefined && cutOff !== undefined
-    && examples.ref < cutOff && automated?.kind === 'fast';
   const sampleReference = res && examples && (
     <div className="truth">
       <p>{examples.truth.split('{ref}')[0]}<b className="num">{examples.ref.toFixed(1)}</b>{examples.truth.split('{ref}')[1] ?? ''}
         {examples.eventCount !== undefined && <> The first minute contains <b className="num">{examples.eventCount}</b> scheduled breaths.</>}
       </p>
-      {falseFastSample && <p><strong>False fast reading in this example.</strong> The camera moves at {examples.cameraRate?.toFixed(1)} cycles/min.</p>}
     </div>
   );
 
@@ -152,7 +148,7 @@ export function Measure() {
             onDrop={onDrop}
           >
             <video ref={videoRef} playsInline muted hidden={!s.source} />
-            {s.source && snap && !manual && !live && <HeatOverlay heat={snap.heat} gh={snap.gh} gw={snap.gw} W={size.W} H={size.H} />}
+            {s.source && res && !manual && !live && !obscured && <HeatOverlay heat={res.heat} gh={res.gh} gw={res.gw} W={size.W} H={size.H} />}
             {!s.source && <div className="sample-preview">
               <img src="samples/training-mannequin.webp" alt="A synthetic infant training mannequin wearing a striped cotton onesie" />
               <div className="sample-preview-copy">
@@ -174,7 +170,7 @@ export function Measure() {
                 {s.phase === 'ready' && (
                   <span className="chip">{s.source === 'camera' ? 'Camera on · frame the chest and belly' : s.fileName}</span>
                 )}
-                {review && !manual && <span className="chip">Highlighted squares show which regions drove the estimate</span>}
+                {review && !manual && !obscured && <span className="chip">Highlighted squares show which regions drove the estimate</span>}
               </div>
             )}
             {s.source === 'camera' && busy && (s.hints.dark || s.hints.moving) && (
@@ -200,14 +196,15 @@ export function Measure() {
           />
 
           {(review || parallelFile) && <ClipReview key={String(manual)} videoRef={videoRef} seconds={seconds} manual={manual}
-            wave={res?.wave} peaks={res?.peaks} onFinish={finishRecount} canCompare={res !== null} />}
+            wave={obscured ? undefined : res?.wave} peaks={obscured ? undefined : res?.peaks}
+            onFinish={finishRecount} canCompare={res !== null} estimateWithheld={obscured} />}
 
-          {s.source && !review && !liveTally && !liveDraft && !parallelFile && <div className="trace-card">
+          {res && !review && !liveTally && !liveDraft && !parallelFile && !obscured && <div className="trace-card">
             <div className="row">
               <span className="eyebrow">Breathing trace</span>
               <span className="legend"><i className="l-wave" />estimated breathing motion <i className="l-tick" />detected breath</span>
             </div>
-            <Trace wave={snap?.wave ?? null} peaks={snap?.peaks ?? []} T={s.T} />
+            <Trace wave={res.wave} peaks={res.peaks} T={s.T} />
           </div>}
         </section>
 
@@ -280,16 +277,16 @@ export function Measure() {
             {s.sample && s.phase === 'ready' && !band && <p className="hint">Choose an age group to test its cut-off on this synthetic clip.</p>}
           </div>}
 
-          {snap && !recount && <div className="block">
+          {res && !recount && <div className="block">
             <div className="row"><span className="eyebrow">Breaths detected</span><span className="num count">{breaths}</span></div>
-            {breaths > 0 ? <TallyMarks count={breaths} dim={!res} /> : <p className="hint">Each breath is tallied here as it is found, in groups of five.</p>}
+            {breaths > 0 && <TallyMarks count={breaths} />}
           </div>}
 
-          <div className="block reading">
+          {(res || s.error) && <div className="block reading">
             {!recount && reading}
             {res && short && <p className="verdict recount">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
             {verdict && (
-              <div className={`verdict ${repeat ? 'recount' : verdict.kind}`} role="status">
+              <div className={`verdict ${repeat || obscured ? 'recount' : verdict.kind}`} role="status">
                 <b>{verdict.title}</b>
                 <p>{verdict.detail}</p>
               </div>
@@ -298,13 +295,13 @@ export function Measure() {
               <b>Manual review</b>
               {savedReview.count === null ? <span>Unable to verify</span> : <span><strong className="num">{savedReview.count}</strong> marked in {seconds} s</span>}
             </p>}
-            {recount && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
+            {recount && !obscured && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
               open={savedReview !== null && savedReview.count !== null}>
               <summary>Show automated estimate</summary>{reading}{sampleReference}
             </details>}
-            {!recount && sampleReference}
+            {(!recount || obscured) && sampleReference}
             {s.error && <div className="verdict recount" role="alert"><b>Something went wrong</b><p>{s.error}</p></div>}
-          </div>
+          </div>}
 
           <div className="actions">
             {s.phase === 'ready' && (

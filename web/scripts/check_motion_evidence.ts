@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { analyzeSignals, type Params } from '../src/engine/analysis';
+import { frameMedian, median } from '../src/engine/dsp';
 import { callAt } from '../src/engine/estimator';
 import { motionEvidence, peripheralMotion } from '../src/engine/motionEvidence';
 import { stabilizeByMargins } from '../src/engine/peripheralStabilization';
@@ -8,6 +9,13 @@ import { removePeripheralPeriod } from '../src/engine/periodicResidual';
 import { credibleFastEvidence } from '../src/engine/thresholdEvidence';
 
 const T = 600, fs = 10, gh = 8, gw = 10;
+for (const size of [1, 2, 3, 15, 30, 99, 100]) {
+  for (let seed = 0; seed < 64; seed++) {
+    const base = Float64Array.from({ length: size }, (_, i) => ((seed * (i + 149) + 59 * i * i) % 127) / 3);
+    assert.equal(frameMedian(base.slice()), median(base));
+    assert.equal(frameMedian(base.map(() => seed)), seed);
+  }
+}
 const camera = Float64Array.from({ length: T }, (_, i) => Math.sin(2 * Math.PI * .9 * i / fs));
 const breathing = Float64Array.from({ length: T }, (_, i) => Math.sin(2 * Math.PI * 1.4 * i / fs));
 const X = new Float64Array(2 * gw * gh * T);

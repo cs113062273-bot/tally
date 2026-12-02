@@ -1,0 +1,51 @@
+{
+  "environment": "Desktop Windows, Intel Core i7-12700H, Chrome",
+  "scope": "Scripted verification with synthetic input; no human operator or phone timing.",
+  "uploads": {
+    "browser": "158.0.8127.89",
+    "inputs": "ordinary local files",
+    "timings_s": {
+      "shake": 44.05,
+      "fast": 42.38,
+      "shallow": 43.49
+    },
+    "passed": [
+      "camera-motion rejection without sample metadata",
+      "no misleading count or heat overlay",
+      "manual review remains available",
+      "fast positive control",
+      "paired shallow-breathing control"
+    ]
+  },
+  "camera": {
+    "input": "synthetic webcam",
+    "browser": "158.0.8127.89",
+    "elapsed_s": 66.41419839999999,
+    "outcome": "motion obscured, automated reading withheld"
+  },
+  "workflow_under_concurrent_benchmark_load": {
+    "chromium_version": "158.0.8127.89",
+    "fixture": "synthetic phantom-fast",
+    "rows": [
+      {
+        "route": "sequential",
+        "elapsed_s": 147.44,
+        "playback_ready_s": 87.4,
+        "engine": {
+          "rr": 56.38487490718014,
+          "hw90": 11.028946432257586
+        }
+      },
+      {
+        "route": "alongside",
+        "elapsed_s": 60.2,
+        "playback_ready_s": 0.54,
+        "engine": {
+          "rr": 56.38487490718014,
+          "hw90": 11.028946432257586
+        }
+      }
+    ],
+    "elapsed_difference_s": 87.24
+  }
+}
