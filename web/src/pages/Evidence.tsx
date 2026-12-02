@@ -55,7 +55,7 @@ export function Evidence() {
       <section className="stats" aria-label="Headline results">
         <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
         <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
-        <div><span className="eyebrow">Fast breathing missed</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
+        <div><span className="eyebrow">Historical v6 miss rate</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children with fast breathing, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
         <div><span className="eyebrow">Unresolved without tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
       </section>
 
@@ -141,9 +141,9 @@ export function Evidence() {
         <p className="caption">The table uses hypothetical tallies. A separate <a href="https://doi.org/10.1186/s12982-026-01513-0">Bangladesh field study</a>
           found 80 of 103 provider counts within 2 breaths/min of expert consensus.</p>
         <p className="caption">
-          In a scripted desktop run on one synthetic video, counting alongside Tally took
+          Scripted desktop timing on one synthetic video. Counting alongside Tally took
           {' '}{f1(ev.workflow_check.alongside_seconds)} s, compared with {f1(ev.workflow_check.sequential_seconds)} s sequentially.
-          Both routes returned the same estimate and range.
+          Both routes returned the same estimate and range. The script measured software waiting time.
         </p>
       </section>
 

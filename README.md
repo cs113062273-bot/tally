@@ -15,7 +15,7 @@ replay a recording. A below-cut-off result requires a full-minute manual tally i
 | Fast breathing missed, held-out clinics (195 children, rule frozen before scoring) | **7.1%** (3/42), down from 19.0% with the stage-1 rule |
 | 90% ranges that contained the expert count, held-out clinics | **91%** |
 | Recount requested by the archived v6 rule, held-out clinics | **65.1%** (127/195) |
-| Unresolved by the current app with no manual tally, replay of the same predictions | **95.9%** (187/195) |
+| Unresolved without a manual tally, replay of the same predictions before the motion check | **95.9%** (187/195) |
 
 Everything runs in the browser without uploads, accounts or per-count charges. The reproduction guide distinguishes metrics
 recomputed from prediction rows, archived statistical summaries, and the app policy replay.
@@ -33,7 +33,7 @@ npm ci
 npm run dev        # open the printed URL in a current desktop browser
 ```
 
-Open the [public app](https://cs113062273-bot.github.io/tally/), select **Try the sample**, choose **2–11 mo**, then start the count.
+Open the [public app](https://cs113062273-bot.github.io/tally/) and select **Try the sample**. The training clip plays and Tally starts analysing it using the example age of **2–11 mo**.
 The bundled videos animate the chest and belly of a generated training mannequin. The same body and camera angle show
 steady breathing, clear fast breathing, faint chest motion, a rate close to the cut-off, and shallow breathing with
 camera shake. Each result shows the interval-based reference and the number of scheduled events in the first minute.
@@ -159,8 +159,9 @@ failure review examined three eventual VEP-test clips. See the [dated protocol](
 The rate estimator is unchanged (mean error 4.67, 3.44–6.03, from the canonical v6 test rows). The pre-registered miss target of ≤ 5% was **not met**
 (7.1%).
 
-**Current app policy.** With no manual tally, 8 elevated estimates remain and 187 of 195 are unresolved. All 60 historical
-below-cut-off calls now require a manual tally, including the three misses. Shared visual errors remain possible. For example,
+**Manual-confirmation replay.** Before the frame-based motion check, replaying the 195 archived estimates without a manual
+tally yielded 8 elevated estimates and 187 unresolved cases. All 60 historical below-cut-off calls required a manual tally,
+including the three misses. Shared visual errors remain possible. For example,
 an expert rate of 69.5/min was missed historically, and a manual tally of 31–35 would still agree with that low automated
 range. The [policy replay](results/vep/review_policy.json) records all three cases and uses no human tallies.
 
@@ -262,9 +263,10 @@ certified medical device, and should support, not replace, the IMCI assessment.
 - Two datasets; the clinic video comes from one country. Other skin tones, clothing, lighting and phones are not established.
 - Above 60/min on clinic video the rate is usually far too low; the safety rule turns most of these into recounts, not
   correct calls.
-- The historical v6 rule requested a recount for 127 of 195 clinic clips. The current app leaves 187 unresolved without a manual tally.
+- The historical v6 rule requested a recount for 127 of 195 clinic clips. The pre-motion-check replay left 187 unresolved without a manual tally.
 - The clinical evaluation measures the automated decision. Operator time, completion and accuracy after manual review require a reader study.
-- Periodic camera sway can produce an incorrect rate with a narrow range; the movement warning does not guarantee abstention.
+- Motion can still produce an incorrect rate with a narrow range. The [motion check study](results/motion_guard/README.md)
+  observed one remaining false elevation in the fixed perturbation screen, caused by localized movement.
 - Automated camera checks use synthetic phantoms on a desktop browser. Physical device and reader performance remain unmeasured.
 
 ## Data, licences and attribution

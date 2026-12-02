@@ -26,6 +26,8 @@ export function Measure() {
   useEffect(() => { loadSamples().then(setSamples); }, []);
   const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
   const otherSamples = samples.filter((sample) => sample !== featuredSample && !sample.fixture);
+  const exampleAge = s.sample?.exampleAge;
+  const selectedBand = exampleAge ?? band;
   const v = videoRef.current;
   const size = v && v.videoWidth ? frameSize(v.videoWidth, v.videoHeight) : { W: 320, H: 180 };
   const busy = s.phase === 'counting' || s.phase === 'analyzing';
@@ -40,18 +42,18 @@ export function Measure() {
   const review = s.phase === 'done' && s.source === 'file';
   const short = seconds < COUNT_SECONDS;
   const obscured = !!res?.motionObscured;
-  const age = AGE_BANDS.find((option) => option.id === band);
+  const age = AGE_BANDS.find((option) => option.id === selectedBand);
   const cutOff = age?.threshold;
-  const automated = res && band && !short ? readCount(band, res.rr, res.halfWidth['90'], res.decision === 'ok',
+  const automated = res && selectedBand && !short ? readCount(selectedBand, res.rr, res.halfWidth['90'], res.decision === 'ok',
     { hFast: res.hFast, tau: res.tau, motionObscured: obscured }) : null;
-  const verdict = automated && band && res ? verifyReading(automated, band, savedReview?.count, {
+  const verdict = automated && selectedBand && res ? verifyReading(automated, selectedBand, savedReview?.count, {
     low: Math.max(0, res.rr - res.halfWidth['90']), high: res.rr + res.halfWidth['90'],
   }) : obscured ? motionVerdict : null;
   const repeat = verdict?.kind === 'repeat';
   const recount = obscured || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
   useEffect(() => {
-    if (review && !manual) videoRef.current!.currentTime = 0;
-  }, [review, manual]);
+    if (review && !manual && !exampleAge) videoRef.current!.currentTime = 0;
+  }, [review, manual, exampleAge]);
 
   const setReviewMode = (next: boolean) => {
     const video = videoRef.current!;
@@ -89,15 +91,15 @@ export function Measure() {
 
   const startCount = () => {
     clearTallies();
-    start();
+    start(!!exampleAge);
+    if (exampleAge) void videoRef.current?.play().catch(() => {});
   };
   const startFileAlongside = () => {
     clearTallies();
     const video = videoRef.current!;
-    video.currentTime = 0;
+    setReviewMode(true);
     setParallelFile(true);
-    setManual(true);
-    start(true);
+    if (!busy) start(true);
     // The operator can still press Play if the browser blocks playback from this click.
     video.play().catch(() => {});
   };
@@ -145,24 +147,30 @@ export function Measure() {
             onDragLeave={() => setDrag(false)}
             onDrop={onDrop}
           >
-            <video ref={videoRef} playsInline muted hidden={!s.source} />
-            {s.source && res && !manual && !live && !obscured && <HeatOverlay heat={res.heat} gh={res.gh} gw={res.gw} W={size.W} H={size.H} />}
+            <video ref={videoRef} playsInline muted hidden={!s.source} controls={!!exampleAge && !manual && !review} />
+            {s.source && res && !manual && !live && !obscured && <>
+              <HeatOverlay heat={res.heat} gh={res.gh} gw={res.gw} W={size.W} H={size.H} />
+              <details className="motion-map">
+                <summary>Motion map</summary>
+                <p>Highlights movement used in the breathing estimate.</p>
+              </details>
+            </>}
             {!s.source && <div className="sample-preview">
               <img src="samples/training-mannequin.webp" alt="Synthetic infant training mannequin" />
               <div className="sample-preview-copy">
                 <h2>Training mannequin</h2>
-                {featuredSample && <button className="btn" aria-label="Training mannequin sample" onClick={() => openSample(featuredSample)}>
+                {featuredSample && <button className="btn" disabled={s.phase === 'loading'} onClick={() => openSample(featuredSample)}>
                   <PlayIcon /> Try the sample
                 </button>}
               </div>
             </div>}
             {s.source && (
               <div className="hud">
-                {s.phase === 'counting' && !parallelFile && (
+                {s.phase === 'counting' && !parallelFile && !exampleAge && (
                   <span className="chip rec"><i />Counting <b className="num">{clock(s.t / FS)}</b><span className="num"> / {clock(s.T / FS)}</span></span>
                 )}
-                {s.phase === 'analyzing' && !parallelFile && <span className="chip">Finishing the count&hellip;</span>}
-                {s.phase === 'ready' && (
+                {s.phase === 'analyzing' && !parallelFile && !exampleAge && <span className="chip">Finishing the count&hellip;</span>}
+                {(s.phase === 'ready' || exampleAge) && (
                   <span className="chip">{s.source === 'camera' ? 'Frame the chest and belly' : s.fileName}</span>
                 )}
               </div>
@@ -180,7 +188,7 @@ export function Measure() {
                 </button>
               </div>
             )}
-            {s.source && busy && !parallelFile && (
+            {s.source && busy && !parallelFile && !exampleAge && (
               <div className="progress"><div style={{ width: `${(100 * s.t) / s.T}%` }} /></div>
             )}
           </div>
@@ -259,7 +267,7 @@ export function Measure() {
               {parallelFile && <button className="btn ghost" onClick={() => { cancel(); setReviewMode(false); }}>Stop both counts</button>}
             </div>
           ) : <>
-          {!short && s.phase === 'ready' && <div className="block">
+          {!short && s.phase === 'ready' && !exampleAge && <div className="block">
             <span className="eyebrow">Select the child’s age</span>
             <div className="seg" role="group" aria-label="Age group">
               {AGE_BANDS.map((b) => (
@@ -269,8 +277,12 @@ export function Measure() {
               ))}
             </div>
           </div>}
-          {!short && s.phase !== 'ready' && age && <div className="row age-summary">
-            <span>Age group <b>{age.short}</b></span><span className="num">Cut-off {age.threshold}/min</span>
+          {!short && (s.phase !== 'ready' || exampleAge) && age && <div className="row age-summary">
+            <span>{exampleAge ? 'Example age' : 'Age group'} <b>{age.short}</b></span><span className="num">Cut-off {age.threshold}/min</span>
+          </div>}
+          {busy && exampleAge && <div className="block sample-progress">
+            <label htmlFor="sample-progress">Analysing sample…</label>
+            <progress id="sample-progress" max={s.T} value={s.t} />
           </div>}
 
           {res && !recount && <div className="block">
@@ -303,18 +315,19 @@ export function Measure() {
             {s.phase === 'ready' && (
               <>
                 {live && <p className="live-instruction">Mark each breath during the count.</p>}
-                <button className="btn primary big" disabled={!short && !band} onClick={startCount}>
+                <button className="btn primary big" disabled={!short && !selectedBand} onClick={startCount}>
                   Start counting{short ? ` (${seconds} s)` : ' for 60 s'}
                 </button>
-                {!live && <button className="btn big" disabled={!short && !band} onClick={startFileAlongside}>Count by hand alongside Tally</button>}
+                {!live && <button className="btn big" disabled={!short && !selectedBand} onClick={startFileAlongside}>Count by hand alongside Tally</button>}
               </>
             )}
-            {busy && <button className="btn big" onClick={cancel}>Stop</button>}
+            {busy && exampleAge && <button className="btn big" onClick={startFileAlongside}>Count by hand alongside Tally</button>}
+            {busy && <button className="btn big" onClick={cancel}>{exampleAge ? 'Stop analysis' : 'Stop'}</button>}
             {review && repeat && <button className="btn primary big" onClick={() => fileRef.current?.click()}>Open a new recording</button>}
             {review && <button className={`btn big ${recount && !repeat ? 'primary' : ''}`} onClick={() => setReviewMode(true)}>{repeat ? 'Review this minute' : 'Recount by hand'}</button>}
             {s.phase === 'done' && <button className={`btn big ${recount && review ? '' : 'primary'}`} onClick={resetCount}>{live ? 'Start a new minute' : 'Start over'}</button>}
             {s.phase === 'error' && <button className="btn primary big" onClick={resetCount}>Try again</button>}
-            {!busy && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}
+            {(!busy || exampleAge) && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}
           </div>
           </>}
         </aside>

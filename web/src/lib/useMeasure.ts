@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Models } from '../engine/estimator';
 import type { FromWorker, Snapshot, ToWorker } from '../engine/worker';
 import { countCameras, FS, frameSize, Grabber, openCamera, QualityMeter, sampleVideo, type Facing } from './capture';
+import type { AgeBand } from './clinical';
 
 export type Source = 'camera' | 'file';
 export type Phase = 'idle' | 'loading' | 'ready' | 'counting' | 'analyzing' | 'done' | 'error';
@@ -12,7 +13,7 @@ const MIN_SECONDS = 15;
 /** Entry of public/samples/samples.json (and the optional, git-ignored samples.local.json). */
 export interface SampleEntry {
   id: string; file: string; title: string; blurb: string; ref: number; kind: 'synthetic' | 'recording';
-  truth: string; models?: string; eventCount?: number; fixture?: boolean;
+  truth: string; models?: string; eventCount?: number; fixture?: boolean; exampleAge?: AgeBand;
 }
 
 export async function loadSamples(): Promise<SampleEntry[]> {
@@ -95,7 +96,9 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     return worker.current;
   }, [stopRun]);
 
-  const post = (m: ToWorker, transfer?: Transferable[]) => getWorker().postMessage(m, transfer ?? []);
+  const post = useCallback((m: ToWorker, transfer?: Transferable[]) => {
+    getWorker().postMessage(m, transfer ?? []);
+  }, [getWorker]);
 
   const stopCamera = () => { stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null; };
   const clearFile = () => { if (objectUrl.current) URL.revokeObjectURL(objectUrl.current); objectUrl.current = null; };
@@ -172,8 +175,9 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       if (!Number.isFinite(v.duration) || v.videoWidth < 64 || v.videoHeight < 64) throw new Error('invalid');
       v.pause();
       v.currentTime = 0;
-      setS({ ...initial, phase: 'ready', source: 'file', fileName: file.name, sample,
-        T: Math.min(COUNT_SECONDS, Math.floor(v.duration)) * FS });
+      const frames = Math.min(COUNT_SECONDS, Math.floor(v.duration)) * FS;
+      setS({ ...initial, phase: 'ready', source: 'file', fileName: file.name, sample, T: frames });
+      return frames;
     } catch (e) {
       if (signal.aborted) return;
       clearFile();
@@ -188,11 +192,10 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
 
   const chooseFile = useCallback((file: File) => openFile(file, beginInput()), [openFile, beginInput]);
 
-  const start = useCallback(async (separateDecoder = false) => {
+  const runCount = useCallback(async (source: Source, T: number, separateDecoder: boolean) => {
     const v = videoRef.current;
-    if (!v || !s.source) return;
+    if (!v) return;
     const { W, H } = frameSize(v.videoWidth, v.videoHeight);
-    const T = s.T;
     const g = new Grabber(W, H);
     const qm = new QualityMeter();
     const token: Run = { cancelled: false };
@@ -204,11 +207,11 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       const gray = g.grab(input);
       qm.update(gray);
       post({ type: 'frame', gray }, [gray.buffer]);
-      const hints = { dark: qm.dark, moving: s.source === 'camera' && qm.moving };
+      const hints = { dark: qm.dark, moving: source === 'camera' && qm.moving };
       setS((p) => ({ ...p, t: k + 1, phase: k + 1 >= T ? 'analyzing' : p.phase,
         hints: p.hints.dark === hints.dark && p.hints.moving === hints.moving ? p.hints : hints }));
     };
-    if (s.source === 'camera') {
+    if (source === 'camera') {
       navigator.wakeLock?.request('screen').then((lock) => {
         if (token.cancelled) void lock.release().catch(() => {});
         else wake.current = lock;
@@ -262,8 +265,10 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       const decoder = separateDecoder ? document.createElement('video') : v;
       try {
         if (decoder !== v) {
+          const controller = new AbortController();
+          token.cleanup = () => controller.abort();
           decoder.preload = 'auto';
-          await loadVideo(decoder, v.currentSrc);
+          await loadVideo(decoder, v.currentSrc, controller.signal);
         }
         await sampleVideo(decoder, 0, T, async (k) => {
           while (k - acked.current > 20 && !token.cancelled) await new Promise((r) => setTimeout(r, 15));
@@ -283,8 +288,11 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         }
       }
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [s.source, s.T, videoRef]);
+  }, [post, stopWorker, videoRef]);
+
+  const start = (separateDecoder = false) => {
+    if (s.source) void runCount(s.source, s.T, separateDecoder);
+  };
 
   const chooseSample = useCallback(async (entry: SampleEntry) => {
     const signal = beginInput();
@@ -295,12 +303,15 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       ]);
       if (signal.aborted) return;
       sampleModels.current = mod as Models | null;
-      await openFile(new File([vid], `Sample · ${entry.title}`, { type: 'video/mp4' }), signal, entry);
+      const frames = await openFile(new File([vid], `Sample · ${entry.title}`, { type: 'video/mp4' }), signal, entry);
+      if (!frames || !entry.exampleAge || signal.aborted) return;
+      void videoRef.current?.play().catch(() => {});
+      void runCount('file', frames, true);
     } catch {
       if (signal.aborted) return;
       setS({ ...initial, phase: 'error', error: 'The sample video could not be loaded. Check the connection and try again.' });
     }
-  }, [beginInput, openFile]);
+  }, [beginInput, openFile, runCount, videoRef]);
 
   const reset = useCallback(() => {
     setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null }));
