@@ -26,7 +26,9 @@ export function Measure() {
   useEffect(() => { loadSamples().then(setSamples); }, []);
   const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
   const otherSamples = samples.filter((sample) => sample !== featuredSample && !sample.fixture);
-  const exampleAge = s.sample?.exampleAge;
+  const sample = s.sample;
+  const exampleAge = sample?.exampleAge;
+  const trainingSample = exampleAge && sample?.kind === 'synthetic' ? sample : null;
   const selectedBand = exampleAge ?? band;
   const v = videoRef.current;
   const size = v && v.videoWidth ? frameSize(v.videoWidth, v.videoHeight) : { W: 320, H: 180 };
@@ -51,6 +53,7 @@ export function Measure() {
   }) : obscured ? motionVerdict : null;
   const repeat = verdict?.kind === 'repeat';
   const recount = obscured || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
+  const verifySampleBelow = trainingSample && automated?.kind === 'normal' && verdict?.kind === 'recount' && savedReview?.count == null;
   useEffect(() => {
     if (review && !manual && !exampleAge) videoRef.current!.currentTime = 0;
   }, [review, manual, exampleAge]);
@@ -111,26 +114,27 @@ export function Measure() {
     if (f && !busy) openFile(f);
   };
 
+  const rangeText = res && `90% range ${Math.max(0, res.rr - res.halfWidth['90']).toFixed(1)}–${(res.rr + res.halfWidth['90']).toFixed(1)}`;
   const reading = res && (
     <>
       <div className="rate">
         <span className="num big">{Math.round(res.rr)}</span>
         <span className="unit">estimated breaths<br />per minute</span>
       </div>
-      <p className="range num">
-        {`90% range ${Math.max(0, res.rr - res.halfWidth['90']).toFixed(1)}–${(res.rr + res.halfWidth['90']).toFixed(1)}`}
-      </p>
+      <p className="range num">{rangeText}</p>
       {!short && cutOff !== undefined && <ThresholdBar threshold={cutOff} rr={res.rr} hw={res.halfWidth['90']} />}
     </>
   );
-  const examples = s.sample;
-  const sampleReference = res && examples && (
+  const sampleReference = res && sample && !trainingSample && (
     <div className="truth">
-      <p>{examples.truth.split('{ref}')[0]}<b className="num">{examples.ref.toFixed(1)}</b>{examples.truth.split('{ref}')[1] ?? ''}
-        {examples.eventCount !== undefined && <> <b className="num">{examples.eventCount}</b> scheduled breaths in the first minute.</>}
+      <p>{sample.truth.split('{ref}')[0]}<b className="num">{sample.ref.toFixed(1)}</b>{sample.truth.split('{ref}')[1] ?? ''}
+        {sample.eventCount !== undefined && <> <b className="num">{sample.eventCount}</b> scheduled breaths in the first minute.</>}
       </p>
     </div>
   );
+  const sampleError = trainingSample && res && !obscured
+    ? Math.abs(Math.round(res.rr * 10) - Math.round(trainingSample.ref * 10)) / 10
+    : null;
 
   return (
     <main className="shell measure">
@@ -141,7 +145,7 @@ export function Measure() {
       <div className="m-grid">
         <section className="m-left">
           <div
-            className={`viewer ${s.source ? 'live' : ''} ${drag ? 'drag' : ''}`}
+            className={`viewer ${s.source ? 'live' : ''} ${drag ? 'drag' : ''} ${trainingSample ? 'training-sample' : ''}`}
             style={{ aspectRatio: `${size.W} / ${size.H}` }}
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
@@ -285,25 +289,45 @@ export function Measure() {
             <progress id="sample-progress" max={s.T} value={s.t} />
           </div>}
 
-          {res && !recount && <div className="block">
+          {res && !recount && !trainingSample && <div className="block">
             <div className="row"><span className="eyebrow">Breaths detected</span><span className="num count">{breaths}</span></div>
             {breaths > 0 && <TallyMarks count={breaths} />}
           </div>}
 
-          {(res || s.error) && <div className="block reading">
-            {!recount && reading}
+          {(res || s.error) && <div className={`block reading${trainingSample ? ' sample-reading' : ''}`}>
+            {res && trainingSample && <section className="sample-result" aria-labelledby="sample-result-title">
+              <div className="row sample-result-title">
+                <h2 id="sample-result-title">Sample result</h2>
+                <span>breaths/min</span>
+              </div>
+              <dl className="sample-comparison">
+                <div>
+                  <dt>Tally estimate</dt>
+                  {obscured ? <dd className="withheld">Withheld</dd> : <dd className="num rate">{res.rr.toFixed(1)}</dd>}
+                </div>
+                <div>
+                  <dt>Sample reference</dt>
+                  <dd className="num">{trainingSample.ref.toFixed(1)}</dd>
+                </div>
+              </dl>
+              {sampleError !== null && <div className="sample-result-meta">
+                <p>Absolute error <b className="num">{sampleError.toFixed(1)}</b></p>
+                <p className="range num">{rangeText}</p>
+              </div>}
+            </section>}
+            {!trainingSample && !recount && reading}
             {res && short && <p className="verdict recount">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
             {verdict && (
               <div className={`verdict ${repeat || obscured ? 'recount' : verdict.kind}`} role="status">
-                <b>{verdict.title}</b>
-                <p>{verdict.detail}</p>
+                <b>{verifySampleBelow ? 'Below the cut-off · verify by hand' : verdict.title}</b>
+                <p>{verifySampleBelow ? `The estimated range stays below ${cutOff}/min. Count by hand for one minute to confirm.` : verdict.detail}</p>
               </div>
             )}
             {savedReview && <p className="review-summary" role="status">
               <b>Manual review</b>
               {savedReview.count === null ? <span>Unable to verify</span> : <span><strong className="num">{savedReview.count}</strong> marked in {seconds} s</span>}
             </p>}
-            {recount && !obscured && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
+            {recount && !obscured && !trainingSample && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
               open={savedReview !== null && savedReview.count !== null}>
               <summary>Show automated estimate</summary>{reading}{sampleReference}
             </details>}

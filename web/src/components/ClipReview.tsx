@@ -75,7 +75,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, c
   return (
     <section className="clip-review" aria-label={manual ? 'Manual recount' : 'Video playback'}>
       <div className="review-heading">
-        <h2>{manual ? 'Manual recount' : 'Review the recording'}</h2>
+        <h2>{manual ? 'Manual recount' : wave ? 'Breathing trace' : 'Review the recording'}</h2>
         <span className="num" aria-label="Playback time">{time.toFixed(1)} / {seconds} s</span>
       </div>
       {manual ? (

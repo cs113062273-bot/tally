@@ -31,14 +31,35 @@ try {
   }), true);
   await page.getByRole('button', { name: 'Recount by hand' }).waitFor({ timeout: 120000 });
   assert.ok(await video.evaluate((element) => element.currentTime > 0.5), 'The result must not rewind the playing video');
+  const result = page.getByRole('region', { name: 'Sample result' });
+  const shownComparison = async (expectedReference) => {
+    await result.locator('.rate').waitFor({ timeout: 120000 });
+    assert.equal(await page.locator('.estimate-details').count(), 0, 'The sample estimate must be visible without opening a disclosure');
+    const [estimate, reference] = (await result.locator('dd').allTextContents()).map(Number);
+    assert.equal(reference, expectedReference);
+    const error = Math.abs(estimate - reference).toFixed(1);
+    await result.getByText(`Absolute error ${error}`, { exact: true }).waitFor();
+    console.log(`Sample result: ${estimate.toFixed(1)} estimated, ${reference.toFixed(1)} reference, ${error} error (breaths/min).`);
+  };
+  await shownComparison(54.5);
+  assert.equal(await page.locator('.heat').isVisible(), false);
   await page.locator('.motion-map summary').click();
   await page.getByText('Highlights movement used in the breathing estimate.').waitFor();
+  assert.equal(await page.locator('.heat').isVisible(), true);
   console.log('Featured sample plays through analysis.');
+
+  await page.getByRole('button', { name: 'Change source' }).click();
+  await page.getByRole('button', { name: 'Steady breathing', exact: true }).click();
+  await shownComparison(30.3);
+  await page.getByText('Below the cut-off · verify by hand', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Breathing trace', exact: true }).waitFor();
 
   await page.getByRole('button', { name: 'Change source' }).click();
   await page.getByRole('button', { name: 'Camera shake', exact: true }).click();
   await page.waitForFunction(hasPlayingVideo);
   await page.getByText('Movement obscured the count', { exact: true }).waitFor({ timeout: 120000 });
+  await result.getByText('Withheld', { exact: true }).waitFor();
+  assert.equal(await result.getByText(/Absolute error|90% range/).count(), 0);
   assert.equal(await page.locator('.rate, .heat, .motion-map').count(), 0);
   console.log('Camera shake sample withholds the automated reading.');
 

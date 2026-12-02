@@ -10,6 +10,7 @@
 .viewer.drag { outline: 2px dashed var(--accent); outline-offset: -8px; }
 .viewer video, .viewer .heat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .viewer .heat { pointer-events: none; }
+.training-sample:not(:has(.motion-map[open])) .heat { visibility: hidden; }
 .motion-map { position: absolute; bottom: 12px; right: 12px; max-width: calc(100% - 24px); font-size: 13px; color: var(--ink); }
 .motion-map summary { width: fit-content; margin-left: auto; padding: 6px 10px; border-radius: 999px; background: var(--surface); cursor: pointer; }
 .motion-map p { margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: var(--surface); }
@@ -65,6 +66,18 @@
 .sample-progress progress { width: 100%; accent-color: var(--accent); }
 .panel .count { font-size: 14px; color: var(--ink-2); }
 .reading { border-top: 1px solid var(--line); padding-top: 20px; }
+.panel .sample-reading { padding-top: 14px; gap: 14px; }
+.sample-result { display: grid; gap: 10px; }
+.sample-result-title h2 { font-size: 22px; }
+.sample-result-title span { color: var(--ink-2); font-size: 13px; }
+.sample-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.sample-comparison div { background: var(--sunk); border-radius: 8px; padding: 9px 10px; }
+.sample-comparison dt { color: var(--ink-2); font-size: 13px; }
+.sample-comparison dd { margin: 3px 0 0; font-size: 30px; line-height: 1; }
+.sample-comparison dd.withheld { font-size: 20px; line-height: 30px; }
+.sample-result-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; color: var(--ink-2); font-size: 13px; }
+.sample-result-meta .range { margin: 0; }
+.sample-result-meta b { color: var(--ink); }
 .rate { display: flex; align-items: flex-end; gap: 12px; }
 .rate .big { font-size: 76px; line-height: .9; font-weight: 500; letter-spacing: -0.04em; }
 .rate .unit { color: var(--ink-2); font-size: 13px; line-height: 1.3; padding-bottom: 6px; }
