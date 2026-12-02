@@ -29,10 +29,10 @@ try {
   });
   await page.goto(url);
   await page.evaluate(() => { window.rejectCamera = true; });
-  await button(/Use this device/).click();
+  await button('Use camera').click();
   await page.getByText(/Camera access was blocked/).waitFor();
   await page.evaluate(() => { window.rejectCamera = false; });
-  await button(/Use this device/).click();
+  await button('Use camera').click();
   const start = button('Start counting for 60 s');
   await start.waitFor();
   assert.equal(await start.isEnabled(), false);

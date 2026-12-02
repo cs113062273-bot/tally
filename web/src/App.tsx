@@ -28,12 +28,11 @@ export default function App() {
       <header className="top">
         <div className="shell">
           <Logo />
-          <nav className="nav">
+          <nav className="nav" aria-label="Main navigation">
             {ROUTES.map((r) => (
               <a key={r.id} href={`#${r.id}`} aria-current={route === r.id ? 'page' : undefined}>{r.label}</a>
             ))}
           </nav>
-          <span className="note"><i />Runs on this device. Nothing is uploaded.</span>
         </div>
       </header>
       {route === 'measure' && <Measure />}
@@ -41,8 +40,8 @@ export default function App() {
       {route === 'method' && <Method />}
       <footer className="foot">
         <div className="shell">
-          <span>Tally · open-source research software, not a certified medical device</span>
-          <span>MIT licence</span>
+          <span>Research prototype</span>
+          <a href="https://github.com/cs113062273-bot/tally">Source code</a>
         </div>
       </footer>
     </>

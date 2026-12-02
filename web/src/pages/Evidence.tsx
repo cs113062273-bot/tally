@@ -45,14 +45,10 @@ export function Evidence() {
   return (
     <main className="shell evidence">
       <header className="e-head">
-        <span className="eyebrow">Evidence</span>
-        <h1>From sleeping infants to clinic video</h1>
+        <h1>Evaluation results</h1>
         <p className="lede">
-          Two tests. AIR-400 (WACV 2026): {ev.n_clips} one-minute videos of {ev.n_subjects} sleeping infants with every breath
-          marked, scored with strictly nested cross-validation so no infant ever informs its own result. Then VEP: {v.n} children
-          aged 0–59 months filmed in {v.facilities} Bangladeshi health facilities, counted by an expert panel. The first rule was
-          committed before any VEP scoring. We then used 137 children for development and reserved 195 at the other sites for the v6 test.
-          Stage 1 had already scored these children, and three of their clips were inspected in the failure review.
+          AIR-400 contains {ev.n_clips} annotated videos of {ev.n_subjects} sleeping infants. The VEP dataset covers {v.n} children
+          at {v.facilities} Bangladeshi health facilities, with breath counts from an expert panel.
         </p>
       </header>
 
@@ -60,40 +56,29 @@ export function Evidence() {
         <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
         <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
         <div><span className="eyebrow">Fast breathing missed</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
-        <div><span className="eyebrow">Unresolved without a manual tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
+        <div><span className="eyebrow">Unresolved without tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
       </section>
 
       <section className="fig">
         <div className="text">
-          <h2>What manual counting can achieve</h2>
-          <p>
-            In a separate Bangladesh field study, trained community providers counted breaths for 110 of 123 children. Among
-            103 children with both a provider count and expert consensus, 80 counts were within 2 breaths/min and providers identified
-            all 12 fast-breathing children. That study used live counts in community clinics. Tally's evaluation uses archived video.
-            {' '}<a href="https://doi.org/10.1186/s12982-026-01513-0">Bangladesh field study</a>
-          </p>
+          <h2>Motion check</h2>
+          <p>In 48 AIR clips with controlled motion or clean counterparts, false elevations fell from 18 to 1 at 50 breaths/min.
+            All eight clean clips passed. The 195-child clinic evaluation predates this check.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/tree/main/results/motion_guard">Motion check evaluation</a></p>
         </div>
       </section>
 
       <section className="fig">
         <div className="text">
-          <h2>Outside the lab: {v.n} children in three clinics</h2>
+          <h2>Clinic evaluation</h2>
           <p>
-            VEP (Khan et al., CC BY 4.0) holds one-minute videos of children under five, recorded on phones at a Dhaka teaching
-            hospital, a sub-district health complex and community clinics in Zakiganj, with breaths counted on video by an expert
-            panel. These children are awake, sometimes crying, held by a parent, and filmed by hand.
+            <b>Stage 1.</b> The rule was frozen before VEP scoring. Across all clips, mean absolute error was {f1(v.stage1.all.mae)} breaths/min
+            and median absolute error was {f1(v.stage1.all.medae)}. For the {vepAbove60.n} children at 60/min or above, the estimate was
+            {' '}{f1(Math.abs(vepAbove60.bias))} breaths/min low on average. The rule missed {s1all.pos.notfast} of {s1all.pos.n} fast-breathing children.
           </p>
           <p>
-            <b>Stage 1</b>, the rule frozen before VEP was opened: error {f1(v.stage1.all.mae)} breaths/min on every clip, median {f1(v.stage1.all.medae)}.
-            Below 40 breaths/min it works almost as well as on sleeping infants. Above 60 it fails: on {vepAbove60.n} children it reads
-            {' '}{f1(Math.abs(vepAbove60.bias))} breaths/min low on average, locking onto slow body sway instead of fast, shallow breathing.
-            {' '}{s1all.pos.notfast} of {s1all.pos.n} fast-breathing children were called &ldquo;not fast&rdquo;.
-          </p>
-          <p>
-            <b>Stage 2</b>. We split VEP by site before changing anything: the Dhaka hospital for development, the two Zakiganj sites
-            held out. A new rule refuses to rule out fast breathing while the consensus spectrum still shows a strong rhythm above
-            the cut-off, and its ranges are calibrated on clinic video. It was chosen by a criterion written down in advance,
-            committed, and then run once on the {v.test.n} held-out children.
+            <b>Stage 2.</b> We used 137 Dhaka children for development and held out {v.test.n} children at two Zakiganj sites. The new rule
+            asks for a recount when a strong rhythm reaches the age cut-off, even with a low estimate. We set the rule before stage 2 scoring.
           </p>
         </div>
         <div className="legend-row">
@@ -122,10 +107,8 @@ export function Evidence() {
           </table>
         </div>
         <p className="caption">
-          Paired on the same children (exact McNemar): misses {paired.miss.s1} → {paired.miss.s2} (p = {paired.miss.mcnemar_p.toFixed(2)});
-          fast calls {paired.strict.s1} → {paired.strict.s2} (p = {paired.strict.mcnemar_p.toFixed(3)}). The pre-registered target was a miss
-          rate of 5% or less; stage 2 reached {pct(v.test.s2.imci.miss, 1)}, so the target was not met. The price is more recounts: about two in three
-          clinic clips. Rate error is unchanged ({f2(v.test.all.mae)} breaths/min, 95% CI {ci(v.test.all.mae_ci)}), because only the range and the decision changed.
+          Exact McNemar p values were {paired.miss.mcnemar_p.toFixed(2)} for misses and {paired.strict.mcnemar_p.toFixed(3)} for correct fast calls.
+          The stage 2 miss rate was {pct(v.test.s2.imci.miss, 1)} against a target of at most 5%.
         </p>
         <div className="legend-row">
           <span><i className="sw ok" />Committed call (fast or not fast)</span>
@@ -141,16 +124,9 @@ export function Evidence() {
         <div className="text">
           <h2>What manual confirmation changed</h2>
           <p>
-            We replayed all {policy.children} archived v6 predictions through the display rule before the motion check. The historical rule
-            requested {policy.archived_v6.recount} recounts ({pct(policy.archived_v6.recount / policy.children, 1)}).
-            With no manual input, the app leaves {displayed.recount} unresolved ({pct(displayed.recount / policy.children, 1)})
-            and shows {displayed.fast} elevated estimates. Among the {policy.fast_reference} children breathing fast by expert count,
-            {' '}{policy.display_by_reference.fast.recount} remain unresolved. The {policy.below_held_for_review} historical below-cut-off calls
-            now need a manual check, including all {policy.archived_v6.missed_fast} historical misses.
-          </p>
-          <p>
-            A tally inside the automated range can still agree with a wrong estimate because both use the same visible motion.
-            For each historical miss, the table shows which manual tallies would still have let a below-cut-off result through.
+            Before the motion check, replaying {policy.children} archived predictions without a manual tally left {displayed.recount} unresolved,
+            up from {policy.archived_v6.recount}. All {policy.below_held_for_review} prior below-cut-off readings required a tally, including
+            {' '}{policy.archived_v6.missed_fast} missed fast cases.
           </p>
         </div>
         <div className="table-wrap">
@@ -162,11 +138,12 @@ export function Evidence() {
             ))}</tbody>
           </table>
         </div>
-        <p className="caption">These are hypothetical tallies. A reader study is needed to measure completion time, accuracy and overlapping errors.</p>
+        <p className="caption">The table uses hypothetical tallies. A separate <a href="https://doi.org/10.1186/s12982-026-01513-0">Bangladesh field study</a>
+          found 80 of 103 provider counts within 2 breaths/min of expert consensus.</p>
         <p className="caption">
           In a scripted desktop run on one synthetic video, counting alongside Tally took
           {' '}{f1(ev.workflow_check.alongside_seconds)} s, compared with {f1(ev.workflow_check.sequential_seconds)} s sequentially.
-          Both routes returned the same rate estimate and range. This measures software waiting time.
+          Both routes returned the same estimate and range.
         </p>
       </section>
 
@@ -200,7 +177,7 @@ export function Evidence() {
             setting does not fit a 6 GB laptop GPU.
             Against the common official FFT reference, Tally has MAE {f2(base!.methods.gt_fft.Tally.mae)} and EfficientPhys
             {' '}{f2(base!.methods.gt_fft.EfficientPhys.mae)}; the paired CI spans zero. Reference definitions and loader-reference
-            differences are documented in the repository. This is not a general claim of beating the state of the art.
+            differences are documented in the repository.
           </p>
         </section>
       )}
@@ -259,7 +236,7 @@ export function Evidence() {
 
       <section className="fig two">
         <div className="text">
-          <h2>It knows when it is unsure</h2>
+          <h2>Uncertainty and recounts</h2>
           <p>
             A second model reads the quality of the signal (how clean the breathing peak is, how regular the breaths are, how many
             image regions agree) and predicts how wrong this count could be. Conformal calibration on held-out infants and on the
@@ -311,7 +288,7 @@ export function Evidence() {
 
       <section className="fig">
         <div className="text">
-          <h2>How the numbers were made</h2>
+          <h2>Evaluation methods</h2>
           <ul className="limits">
             <li><b>One convention.</b> Mean absolute error pooled over clips, with a 95% confidence interval from resampling whole children
               (4,000 draws). The average over the six folds is reported alongside: {f2(ev.all.mae_fold)} on AIR-400.</li>
@@ -332,7 +309,7 @@ export function Evidence() {
 
       <section className="fig">
         <div className="text">
-          <h2>A better clinic result still failed our release test</h2>
+          <h2>v7 release test</h2>
           <p>
             The v7 candidate adds camera stabilisation, several possible breathing rhythms and a learned pairwise selector.
             In strictly nested development evaluation, clinic error fell from {f2(d7.vep_dev.v6.mae)} to {f2(d7.vep_dev.v7.mae)} breaths/min
@@ -379,24 +356,13 @@ export function Evidence() {
 
       <section className="fig">
         <div className="text">
-          <h2>Withholding counts when movement mimics breathing</h2>
-          <p>The app checks whether the estimated rhythm matches displacement around the frame margins. A strong match
-            withholds the automated rate, range and threshold result. People can still keep a manual tally or record a steadier minute.</p>
-          <p className="caption">In the fixed 48-clip AIR motion screen, false elevations fell from 18 to 1 at 50 breaths/min.
-            All eight clean clips passed. The 195-clinic archive predates this check.
-            {' '}<a href="https://github.com/cs113062273-bot/tally/tree/main/results/motion_guard">Motion check evaluation</a></p>
-        </div>
-      </section>
-
-      <section className="fig">
-        <div className="text">
-          <h2>What this does not show yet</h2>
+          <h2>Limitations</h2>
           <ul className="limits">
             <li>Very fast breathing in clinic video: above 60 breaths/min Tally still reads far too low, and relies on asking for a recount.</li>
             <li>Periodic camera and body motion can still resemble breathing. Keep the camera on a steady support.</li>
             <li>Manual and automated counts can agree on the same wrong movement. The effect on staff time and final accuracy has yet to be measured with readers.</li>
             <li>Two datasets, one country for the clinic video. Other skin tones, clothing, lighting and phones are not established.</li>
-            <li>No prospective study. Tally has not been used by health workers on real patients, and it is not a medical device.</li>
+            <li>Clinical evaluation used archived recordings. Prospective use by health workers remains untested.</li>
           </ul>
         </div>
       </section>

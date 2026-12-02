@@ -11,16 +11,13 @@
 .f-raw { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linejoin: round; opacity: .6; }
 .f-line { fill: none; stroke: var(--c1); stroke-width: 2.2; stroke-linecap: round; }
 .f-tick { fill: var(--ink); }
-.f-dim { opacity: .35; }
 .f-range { fill: var(--ink); opacity: .22; }
 .f-pin { fill: var(--ink); }
-.f-txt { fill: var(--ink-2); font: 500 13px var(--mono); }
-.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid var(--ink); padding-top: 28px; }
+.why { max-width: 68ch; border-top: 1px solid var(--line); padding-top: 24px; }
 .why h2 { font-size: 20px; margin-bottom: 10px; }
 .why p { color: var(--ink-2); font-size: 14.5px; }
 
 @media (max-width: 900px) {
   .steps { grid-template-columns: 1fr; gap: 28px; }
-  .why { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .steps { grid-template-columns: 1fr 1fr; } }

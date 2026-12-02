@@ -1,35 +1,34 @@
-import ev from '../data/evidence.json';
 import './method.css';
 
 const STEPS = [
   {
     title: 'Sample the video',
-    body: 'Ten frames a second, converted to gray and shrunk so the long side is 320 pixels. Breathing is slow, so this keeps every breath while making the analysis cheap enough for a laptop.',
+    body: 'Sample 10 frames per second in grayscale and resize the longer edge to 320 pixels.',
     figure: 'frames',
   },
   {
-    title: 'Measure motion everywhere',
-    body: 'The frame is cut into hundreds of overlapping 16-pixel squares. Each provides three signals: left–right motion, up–down motion and brightness change, about 2,500 signals at 320 × 180 pixels. Tally measures these against the median frame of each 10-second window (Lucas–Kanade optical flow). Windows overlap by half and are stitched together.',
+    title: 'Measure motion',
+    body: 'Track horizontal motion, vertical motion and brightness in overlapping 16-pixel squares. Lucas–Kanade optical flow measures displacement against the median frame of each 10-second window.',
     figure: 'grid',
   },
   {
     title: 'Clean the signals',
-    body: 'Video compression makes the whole picture jump at keyframes; those frames are found and removed. Signals dominated by a few sudden jumps are discarded. The rest are band-passed to breathing rates, their spectra are flattened so slow drift cannot win, and each square is pooled with its neighbours.',
+    body: 'Remove abrupt frame changes and discard signals dominated by jumps. Filter to breathing frequencies and pool neighbouring spectra.',
     figure: 'clean',
   },
   {
-    title: 'Decide which squares are breathing',
-    body: 'A gradient-boosted model scores every square from peak sharpness, agreement with neighbours, impulsiveness and harmonic structure. It uses no explicit breathing-rate or image-position feature. Four training speeds broaden the rate range; performance outside the evaluated conditions is still unknown.',
+    title: 'Rank the regions',
+    body: 'A gradient-boosted model scores regions using peak sharpness, agreement with neighbouring regions, abrupt changes and harmonics.',
     figure: 'heat',
   },
   {
     title: 'Count the breaths',
-    body: 'The 32 most reliable squares are combined into one breathing waveform. A second model checks half and double the detected rate against the waveform’s own rhythm, so that an inhale and an exhale are not counted as two separate breaths. Each breath is a peak; the rate is 60 × (breaths − 1) divided by the time from the first breath to the last, the same definition a careful human counter uses.',
+    body: 'Combine the 32 highest-scoring signals and check the half-rate and double-rate alternatives. Estimate breaths per minute from the spacing between the detected peaks.',
     figure: 'wave',
   },
   {
-    title: 'Say how sure it is',
-    body: 'A second model rates the difficulty of the clip. Conformal calibration uses that score to form a 90% range. After age selection, a result below the cut-off requires the entire range to be below it, no strong faster rhythm, and a completed manual tally inside the range. An elevated reading in an infant under 2 months prompts a new full-minute observation.',
+    title: 'Check the estimate',
+    body: 'Conformal calibration sets a 90% range from the signal quality. Tally withholds the estimate when its rhythm closely matches motion at the edge of the frame.',
     figure: 'range',
   },
 ];
@@ -43,7 +42,6 @@ function Fig({ kind }: { kind: string }) {
           {[0, 1, 2, 3].map((i) => (
             <rect key={i} x={20 + i * 14} y={18 + i * 8} width="110" height="66" rx="4" className="f-frame" style={{ opacity: 0.35 + i * 0.2 }} />
           ))}
-          <text x="190" y="112" textAnchor="end" className="f-txt">10 frames/s</text>
         </svg>
       );
     case 'grid':
@@ -88,7 +86,6 @@ function Fig({ kind }: { kind: string }) {
           <rect x="10" y="50" width="180" height="22" rx="5" className="f-cell" />
           <rect x="70" y="54" width="60" height="14" rx="3" className="f-range" />
           <rect x="98.5" y="44" width="3" height="34" rx="1.5" className="f-pin" />
-          <text x="100" y="100" textAnchor="middle" className="f-txt">42 ± 2</text>
         </svg>
       );
   }
@@ -98,20 +95,14 @@ export function Method() {
   return (
     <main className="shell method">
       <header className="e-head">
-        <span className="eyebrow">How it works</span>
-        <h1>From pixels to a breath count in six steps, all on this computer.</h1>
-        <p className="lede">
-          Nothing leaves the device: the camera picture is analysed in the browser, in a background thread, in about the
-          time it takes to finish the minute. The Evidence page reports this engine&rsquo;s accuracy and its evaluated alternatives.
-        </p>
+        <h1>How Tally counts breaths</h1>
       </header>
 
       <ol className="steps">
-        {STEPS.map((s, i) => (
+        {STEPS.map((s) => (
           <li key={s.title}>
             <div className="fig-cell"><Fig kind={s.figure} /></div>
             <div>
-              <span className="eyebrow">Step {i + 1}</span>
               <h2>{s.title}</h2>
               <p>{s.body}</p>
             </div>
@@ -120,31 +111,10 @@ export function Method() {
       </ol>
 
       <section className="why">
-        <div>
-          <h2>Why a camera, and why count</h2>
-          <p>
-            Community health workers use a one-minute breath count as part of the WHO IMCI assessment for children with cough
-            or difficult breathing. Motion makes a count harder to check by eye. Tally estimates the rate from video, with playback
-            and a manual tally for recorded clips.
-          </p>
-        </div>
-        <div>
-          <h2>Why it can say &ldquo;count again&rdquo;</h2>
-          <p>
-            Tally pauses the classification when the range is too wide, crosses the age cut-off, or a faster rhythm is visible.
-            Its historical v6 rule missed {ev.vep.test.paired.miss.s2} of {ev.vep.test.s2.imci.pos.n} fast-breathing children.
-            Replaying those predictions with the current display rule and no tally leaves
-            {' '}{ev.vep.review_policy.display_without_manual.recount} of {ev.vep.review_policy.children} results unresolved.
-          </p>
-        </div>
-        <div>
-          <h2>Open and reproducible</h2>
-          <p>
-            The signal-processing engine runs in TypeScript with no runtime dependencies. Its predictions are checked against a Python
-            reference, and reported accuracy always comes from the deployed TypeScript engine. Every experiment, from raw video to the figures on the Evidence page,
-            runs from scripts in the repository with free tools.
-          </p>
-        </div>
+        <h2>When to recount</h2>
+        <p>Tally asks for a recount when the range is wide, crosses the age cut-off, or when a faster rhythm is detected.
+          A below-cut-off result requires a full-minute manual tally inside the estimated range. For infants under two months,
+          an elevated reading calls for a new full-minute manual count.</p>
       </section>
     </main>
   );

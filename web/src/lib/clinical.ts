@@ -18,7 +18,7 @@ export interface Safety { hFast?: Record<string, number>; tau?: number; motionOb
 
 export const motionVerdict: Verdict = {
   kind: 'motion', title: 'Movement obscured the count',
-  detail: 'Count again with the camera steady. Use a manual tally if you can clearly see the breaths.',
+  detail: 'Steady the camera before trying again. Recount by hand if the breaths are visible.',
 };
 
 export function readCount(band: AgeBand, rr: number, hw90: number, ok: boolean, safety: Safety = {}): Verdict {
@@ -26,7 +26,7 @@ export function readCount(band: AgeBand, rr: number, hw90: number, ok: boolean, 
   if (!ok) {
     return {
       kind: 'recount', title: 'Count again',
-      detail: `The motion signal was too unclear to give a reliable count (the 90% range would be ±${hw90.toFixed(1)}). Keep the camera still, frame the chest and belly, and count again.`,
+      detail: 'The breathing signal is unclear. Steady the camera and frame the chest and belly.',
     };
   }
   const lo = rr - hw90, hi = rr + hw90;
@@ -35,7 +35,7 @@ export function readCount(band: AgeBand, rr: number, hw90: number, ok: boolean, 
   if (lo >= thr) return { kind: 'fast', title: 'Estimated fast breathing', detail: `The estimated range is at or above ${thr} breaths/min.` };
   const h = safety.hFast?.[String(thr)];
   if (hi < thr && safety.tau !== undefined && h !== undefined && h >= safety.tau) {
-    return { kind: 'borderline', title: 'Count again', detail: `The camera also detects a rhythm at or above ${thr} breaths/min. Fast, shallow breathing can hide behind slower movement.` };
+    return { kind: 'borderline', title: 'Count again', detail: 'A faster rhythm may be above the cut-off. Recount by hand.' };
   }
   if (hi < thr) return { kind: 'normal', title: 'Below the cut-off', detail: `The estimated range is below ${thr} breaths/min.` };
   return { kind: 'borderline', title: 'Close to the threshold', detail: `The 90% range crosses ${thr} breaths/min. Check the count by hand.` };
@@ -51,22 +51,22 @@ export function verifyReading(
   if (band === 'u2m' && (automated.kind === 'fast' || (hasManual && manual >= threshold))) {
     return {
       kind: 'repeat', title: 'Repeat with a new minute',
-      detail: 'A count reached 60 breaths/min. For an infant under 2 months, count by hand for another full minute of new observation before classifying.',
+      detail: 'For infants under 2 months, count by hand for a new full minute after a reading of 60 breaths/min or more.',
     };
   }
   if (automated.kind === 'motion') return automated;
   if (automated.kind !== 'normal' && automated.kind !== 'fast') {
     return hasManual
-      ? { kind: 'recount', title: 'Manual tally available', detail: 'The automated result is uncertain. Review the independent tally below.' }
+      ? { kind: 'recount', title: 'Manual tally available', detail: 'The automated estimate is still uncertain.' }
       : automated;
   }
   if (hasManual) {
     if ((manual >= threshold) !== (automated.kind === 'fast')) {
-      return { kind: 'recount', title: 'Counts disagree at the cut-off', detail: `The readings fall on different sides of ${threshold}/min. Check the breathing again.` };
+      return { kind: 'recount', title: 'Counts disagree at the cut-off', detail: `The counts fall on opposite sides of ${threshold}/min. Recount by hand.` };
     }
     if (automated.kind === 'normal') {
       if (manual < range.low || manual > range.high) {
-        return { kind: 'recount', title: 'Counts disagree', detail: 'The manual tally falls outside the automated range. Review the two counts.' };
+        return { kind: 'recount', title: 'Counts disagree', detail: 'The manual tally falls outside the estimated range.' };
       }
       return { kind: 'normal', title: 'Both counts below the cut-off', detail: `The manual tally and the automated range are below ${threshold}/min.` };
     }

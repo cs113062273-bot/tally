@@ -11,7 +11,7 @@
   --sunk: #e9eeed;
   --ink: #0f2328;
   --ink-2: #4b5e62;
-  --ink-3: #7d8e91;
+  --ink-3: #5c6e71;
   --line: #d9e1e0;
   --accent: #2a45c4;
   --accent-ink: #ffffff;
@@ -37,14 +37,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0b1416; --surface: #111e21; --sunk: #0e191b; --ink: #e4edeb; --ink-2: #9aaeb0; --ink-3: #6c8083;
+    --paper: #0b1416; --surface: #111e21; --sunk: #0e191b; --ink: #e4edeb; --ink-2: #9aaeb0; --ink-3: #7e9396;
     --line: #22363a; --accent: #8ea2ff; --accent-ink: #0b1416; --accent-soft: #1b2554;
     --ok: #4cc290; --ok-soft: #12322a; --warn: #e6a64c; --warn-soft: #3a2a12; --alert: #f17d65; --alert-soft: #3f1d16;
     --video: #050a0b; --c1: #6f86f2; --c2: #bd822e; --surface-chart: #111e21; color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #0b1416; --surface: #111e21; --sunk: #0e191b; --ink: #e4edeb; --ink-2: #9aaeb0; --ink-3: #6c8083;
+  --paper: #0b1416; --surface: #111e21; --sunk: #0e191b; --ink: #e4edeb; --ink-2: #9aaeb0; --ink-3: #7e9396;
   --line: #22363a; --accent: #8ea2ff; --accent-ink: #0b1416; --accent-soft: #1b2554;
   --ok: #4cc290; --ok-soft: #12322a; --warn: #e6a64c; --warn-soft: #3a2a12; --alert: #f17d65; --alert-soft: #3f1d16;
   --video: #050a0b; --c1: #6f86f2; --c2: #bd822e; --surface-chart: #111e21; color-scheme: dark;
@@ -75,11 +75,9 @@ button { font: inherit; color: inherit; }
 .nav a { color: var(--ink-2); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 500; font-size: 14px; }
 .nav a:hover { color: var(--ink); background: var(--sunk); }
 .nav a[aria-current='page'] { color: var(--ink); background: var(--sunk); }
-.top .note { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--ink-3); font-size: 13px; }
-.top .note i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
 .foot { border-top: 1px solid var(--line); margin-top: 72px; }
 .foot .shell { display: flex; gap: 24px; padding-block: 24px; color: var(--ink-3); font-size: 13px; }
-.foot .shell span:last-child { margin-left: auto; }
+.foot a { margin-left: auto; color: var(--ink-2); }
 
 /* ---------- buttons & controls */
 .btn {
@@ -106,11 +104,10 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .shell { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .top .shell { height: auto; min-height: 56px; gap: 12px; flex-wrap: wrap; padding-block: 8px; }
-  .top .note { display: none; }
   .nav { margin-left: auto; }
   .nav a { padding: 8px 10px; }
   .foot .shell { flex-direction: column; gap: 6px; }
-  .foot .shell span:last-child { margin-left: 0; }
+  .foot a { margin-left: 0; }
 }
 @media (max-width: 480px) {
   body { font-size: 14.5px; }

@@ -88,7 +88,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         const m = ev.data;
         if (m.type === 'progress') acked.current = m.t;
         else if (m.type === 'final') { stopRun(); setS((p) => ({ ...p, phase: 'done', result: m.snap })); }
-        else if (m.type === 'error') fail('The analysis failed: ' + m.message);
+        else if (m.type === 'error') fail('Analysis stopped. Try again.');
       };
       worker.current = w;
     }
@@ -128,6 +128,11 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     return controller.signal;
   }, [stopWorker, videoRef]);
 
+  const clearSource = useCallback(() => {
+    beginInput();
+    setS(initial);
+  }, [beginInput]);
+
   const chooseCamera = useCallback(async (facing: Facing = 'environment') => {
     const signal = beginInput();
     try {
@@ -147,11 +152,11 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       setS({
         ...initial, phase: 'error',
         error: name === 'NotAllowedError'
-          ? 'Camera access was blocked. Allow the camera for this page in the browser’s address bar, then try again.'
-          : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'No usable camera was found. Connect a camera or analyse a video file instead.'
-          : name === 'InsecureContext' ? 'The camera needs a secure (https) connection. Open Tally from its https address.'
+          ? 'Camera access was blocked. Allow camera access in your browser and try again.'
+          : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'No camera found. Connect a camera or open a video file.'
+          : name === 'InsecureContext' ? 'Open Tally over HTTPS to use the camera.'
           : name === 'NotReadableError' ? 'The camera is in use by another app. Close the other app and try again.'
-            : 'The camera could not be started (' + (name || String(e)) + ').',
+            : 'The camera could not start. Try again or open a video file.',
       });
     }
   }, [beginInput, videoRef]);
@@ -175,7 +180,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       setS({
         ...initial, phase: 'error',
         error: (e as Error).message === 'short'
-          ? `This video is shorter than ${MIN_SECONDS} seconds. Use a recording of at least ${MIN_SECONDS} seconds; 60 seconds is best.`
+          ? `Use a video at least ${MIN_SECONDS} seconds long. Age-based results require 60 seconds.`
           : 'This browser cannot play that file. Try an MP4 (H.264) or WebM video.',
       });
     }
@@ -309,5 +314,5 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
 
   useEffect(() => () => { input.current?.abort(); stopWorker(); stopCamera(); clearFile(); }, [stopWorker]);
 
-  return { s, chooseCamera, chooseFile, chooseSample, start, cancel, reset };
+  return { s, chooseCamera, chooseFile, chooseSample, clearSource, start, cancel, reset };
 }

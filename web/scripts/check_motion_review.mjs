@@ -21,7 +21,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, permissions: camera ? ['camera'] : [] });
   if (camera) {
     await page.goto(url);
-    await page.getByRole('button', { name: /Use this device/ }).click();
+    await page.getByRole('button', { name: 'Use camera', exact: true }).click();
     await page.getByRole('button', { name: /2.11 mo/ }).click();
     const begin = performance.now();
     await page.getByRole('button', { name: 'Start counting for 60 s', exact: true }).click();
