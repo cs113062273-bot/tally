@@ -17,7 +17,7 @@ const noEvents: number[] = [];
 
 export function Compare() {
   const [samples, setSamples] = useState<SampleEntry[]>([]);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(0);
   const [time, setTime] = useState(0);
   const [layer, setLayer] = useState<'motion' | 'edge' | 'original'>('motion');
   const first = useRef<HTMLVideoElement>(null);

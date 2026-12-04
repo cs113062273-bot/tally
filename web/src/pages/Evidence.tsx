@@ -55,16 +55,48 @@ export function Evidence() {
         </p>
       </header>
 
-      <section className="fig" aria-labelledby="rescue-results">
-        <div className="text">
-          <h2 id="rescue-results">Can focused review find counting errors?</h2>
-          <p>At a {rescue.budget}s review cap, shared omissions located rose from {rescue.previousShared} to <strong>{rescue.sharedLocated}</strong> of {rescue.sharedErrors}.
-            Across {rescue.trials} synthetic trials, total errors located rose from {rescue.previous} to {rescue.located} of {rescue.errors}.</p>
-          <p>On {inspection.recordings} annotated AIR recordings, {inspection.full_event_rescue} supported full Event Rescue.
-            Quality Rescue found inspectable motion in {inspection.recordings_with_local_windows} more.</p>
-          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/FINAL_VALIDATION.md">Local inspection and retake validation</a></p>
-        </div>
+      <section className="stats" aria-label="Headline results">
+        <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
+        <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
+        <div><span className="eyebrow">Historical v6 miss rate</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children with fast breathing, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
+        <div><span className="eyebrow">Unresolved without tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
       </section>
+
+
+      {bRef && (
+        <section className="fig">
+          <div className="text">
+            <h2>Against the benchmark&rsquo;s own networks</h2>
+            <p>
+              We re-ran the AIR-400 authors&rsquo; published code on the same six folds and scored every method on the same {base!.n_clips} clips
+              against the same annotated breaths inside Tally&rsquo;s analysed minute.
+            </p>
+          </div>
+          <div className="table-wrap">
+            <table className="vep-table">
+              <thead><tr><th>Method (AIR-400, same folds, same clips)</th><th>Mean error</th><th>95% CI</th><th>Within ±2</th><th>Tally − method</th><th>p</th></tr></thead>
+              <tbody>
+                {Object.entries(bRef).map(([name, m]) => (
+                  <tr key={name}>
+                    <td>{name === 'Tally' ? 'Tally (strictly nested)' : name}</td>
+                    <td className="num">{f2(m.mae)}</td><td className="num">{ci(m.mae_ci)}</td><td className="num">{pct(m.within2)}</td>
+                    <td className="num">{m.paired_vs_tally ? `${m.paired_vs_tally.delta > 0 ? '+' : ''}${f2(m.paired_vs_tally.delta)} (${ci(m.paired_vs_tally.delta_ci)})` : ''}</td>
+                    <td className="num">{m.paired_vs_tally?.wilcoxon_p != null ? m.paired_vs_tally.wilcoxon_p.toFixed(3) : ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="caption">
+            Negative differences favour Tally. CI: child-level cluster bootstrap; p: Wilcoxon signed-rank test over children.
+            The networks were trained at batch size 1 for 5 epochs (the published recipe uses 4 and 15), because the published
+            setting does not fit a 6 GB laptop GPU.
+            Against the common official FFT reference, Tally has MAE {f2(base!.methods.gt_fft.Tally.mae)} and EfficientPhys
+            {' '}{f2(base!.methods.gt_fft.EfficientPhys.mae)}; the paired CI spans zero. Reference definitions and loader-reference
+            differences are documented in the repository.
+          </p>
+        </section>
+      )}
 
       <section className="fig" aria-labelledby="release-results">
         <div className="text">
@@ -88,11 +120,16 @@ export function Evidence() {
         <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/docs/DESKTOP_RELEASE.md">Release protocol, results and failure cases</a></p>
       </section>
 
-      <section className="stats" aria-label="Headline results">
-        <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
-        <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
-        <div><span className="eyebrow">Historical v6 miss rate</span><b className="num">{pct(v.test.s2.imci.miss, 1)}</b><small>{t2.pos.notfast} of {t2.pos.n} children with fast breathing, held-out clinics<br />was {pct(v.test.s1.imci.miss)} before the safety rule</small></div>
-        <div><span className="eyebrow">Unresolved without tally</span><b className="num">{pct(displayed.recount / policy.children, 1)}</b><small>{displayed.recount} of {policy.children} archived clips under the manual-confirmation rule</small></div>
+      <section className="fig" aria-labelledby="rescue-results">
+        <div className="text">
+          <h2 id="rescue-results">Rescue finds the breaths both counts missed</h2>
+          <p>When the hand tally and the model skip the same breath, a plain event list cannot show it. Rescue points the reviewer to
+            the exact seconds. With {rescue.budget} seconds of review per recording, it located <strong>{rescue.sharedLocated}</strong> of {rescue.sharedErrors} shared
+            misses, up from {rescue.previousShared} with the first version. Across {rescue.trials} synthetic trials it located {rescue.located} of {rescue.errors} counting errors, up from {rescue.previous}.</p>
+          <p>On {inspection.recordings} annotated AIR recordings, {inspection.full_event_rescue} supported full Event Rescue.
+            Quality Rescue found inspectable motion in {inspection.recordings_with_local_windows} more.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/FINAL_VALIDATION.md">Local inspection and retake validation</a></p>
+        </div>
       </section>
 
       <section className="fig">
@@ -183,40 +220,6 @@ export function Evidence() {
         </p>
       </section>
 
-      {bRef && (
-        <section className="fig">
-          <div className="text">
-            <h2>Against the benchmark&rsquo;s own networks</h2>
-            <p>
-              We re-ran the AIR-400 authors&rsquo; published code on the same six folds and scored every method on the same {base!.n_clips} clips
-              against the same annotated breaths inside Tally&rsquo;s analysed minute.
-            </p>
-          </div>
-          <div className="table-wrap">
-            <table className="vep-table">
-              <thead><tr><th>Method (AIR-400, same folds, same clips)</th><th>Mean error</th><th>95% CI</th><th>Within ±2</th><th>Tally − method</th><th>p</th></tr></thead>
-              <tbody>
-                {Object.entries(bRef).map(([name, m]) => (
-                  <tr key={name}>
-                    <td>{name === 'Tally' ? 'Tally (strictly nested)' : name}</td>
-                    <td className="num">{f2(m.mae)}</td><td className="num">{ci(m.mae_ci)}</td><td className="num">{pct(m.within2)}</td>
-                    <td className="num">{m.paired_vs_tally ? `${m.paired_vs_tally.delta > 0 ? '+' : ''}${f2(m.paired_vs_tally.delta)} (${ci(m.paired_vs_tally.delta_ci)})` : ''}</td>
-                    <td className="num">{m.paired_vs_tally?.wilcoxon_p != null ? m.paired_vs_tally.wilcoxon_p.toFixed(3) : ''}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="caption">
-            Negative differences favour Tally. CI: child-level cluster bootstrap; p: Wilcoxon signed-rank test over children.
-            The networks were trained at batch size 1 for 5 epochs (the published recipe uses 4 and 15), because the published
-            setting does not fit a 6 GB laptop GPU.
-            Against the common official FFT reference, Tally has MAE {f2(base!.methods.gt_fft.Tally.mae)} and EfficientPhys
-            {' '}{f2(base!.methods.gt_fft.EfficientPhys.mae)}; the paired CI spans zero. Reference definitions and loader-reference
-            differences are documented in the repository.
-          </p>
-        </section>
-      )}
 
       <section className="fig">
         <div className="text">
