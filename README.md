@@ -54,6 +54,8 @@ brightness, frame jumps and edge motion. **Compare** runs the same worker on bot
 Under **Regional traces**, mark the chest and belly to compare local model-supported signals with the frame edge.
 
 [Desktop release results and acceptance evidence](docs/DESKTOP_RELEASE.md).
+
+For a saved blind tally and a usable one-minute recording, **Rescue** aligns AI and hand-marked breaths, prioritizes disputed time windows, and exports a trail of operator decisions. [Rescue method and controlled evaluation](docs/RESCUE.md).
 Clips of 20–59 seconds can show a rate when the motion and quality checks pass. A full minute is required to apply an age cut-off.
 The visibility check withholds the estimate when most frames are very dark or essentially flat.
 Use **Breaths are hard to see** to record an unresolved manual review. Agreement on a low reading from the same

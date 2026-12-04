@@ -3,14 +3,15 @@ import type { RefObject } from 'react';
 import { FS, markBreath } from '../lib/capture';
 import { Trace } from './Trace';
 
-export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, onTime, saveOnly = false, estimateWithheld = false }: {
+export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, onTime, stopAt, saveOnly = false, estimateWithheld = false }: {
   videoRef: RefObject<HTMLVideoElement | null>;
   seconds: number;
   manual: boolean;
   wave?: Float64Array;
   peaks?: number[];
-  onFinish: (count: number) => void;
+  onFinish: (marks: number[]) => void;
   onTime: (seconds: number) => void;
+  stopAt?: RefObject<number | null>;
   saveOnly?: boolean;
   estimateWithheld?: boolean;
 }) {
@@ -26,6 +27,12 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
     const video = videoRef.current!;
     let frame = 0;
     const sync = () => {
+      const limit = stopAt?.current ?? seconds;
+      if (limit < seconds && video.currentTime >= limit && stopAt) {
+        stopAt.current = null;
+        video.pause();
+        video.currentTime = limit;
+      }
       if (video.currentTime >= seconds) {
         setObserved(true);
         video.pause();
@@ -52,7 +59,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
       video.removeEventListener('pause', onPause);
       video.removeEventListener('seeked', sync);
     };
-  }, [videoRef, seconds, onTime]);
+  }, [videoRef, seconds, onTime, stopAt]);
 
   function restart() {
     const video = videoRef.current!;
@@ -106,6 +113,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
         <input className="review-scrub" type="range" aria-label="Seek in analysed video" min={0} max={seconds} step={0.1}
           value={time} onChange={(event) => {
             const time = event.currentTarget.valueAsNumber;
+            if (stopAt) stopAt.current = null;
             videoRef.current!.currentTime = time;
             setTime(time);
             onTime(time);
@@ -124,7 +132,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
         <div className="manual-tally" role="status">
           <b className="num">{marks.length}</b>
           <span>{marks.length === 1 ? 'breath' : 'breaths'} marked{observed ? ` in ${seconds} seconds` : ''}</span>
-          {observed && <button className="btn" disabled={!marks.length} onClick={() => onFinish(marks.length)}>
+          {observed && <button className="btn" disabled={!marks.length} onClick={() => onFinish(marks)}>
             {saveOnly ? 'Save manual tally' : 'Compare with estimate'}
           </button>}
         </div>

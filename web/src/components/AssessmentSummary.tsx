@@ -2,15 +2,17 @@ import type { Snapshot } from '../engine/worker';
 import { MOTION_AXES } from '../engine/reviewEvidence';
 import { AGE_BANDS, type AgeBand, type Verdict } from '../lib/clinical';
 import { ThresholdBar } from './ThresholdBar';
+import { rescueOutcome, type RescuePlan, type ReviewEdit } from '../lib/rescue';
 
 const labels = {
   available: 'Estimate available', motion: 'Matched frame-edge motion', insufficient: 'Insufficient motion evidence',
   quality: 'Unclear breathing signal', dark: 'Sustained low light', flat: 'Obscured or low-detail view',
 };
 
-export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, verdict }: {
+export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, verdict, rescue }: {
   result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: { count: number | null } | null;
   sample?: { ref: number; title: string; models?: string } | null; exampleAge?: boolean; verdict: Verdict | null;
+  rescue?: { plan: RescuePlan; edits: ReviewEdit[] };
 }) {
   const age = AGE_BANDS.find(option => option.id === band);
   const available = result?.gate === 'available';
@@ -20,6 +22,7 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
   const delta = result && available && seconds === 60 && manual?.count != null ? Math.abs(result.rr - manual.count) : null;
   const crosses = delta !== null && age && result && manual?.count != null && ((result.rr >= age.threshold) !== (manual.count >= age.threshold));
   const title = sample ? 'Sample result' : 'Assessment summary';
+  const reviewed = rescue ? rescueOutcome(rescue.plan, rescue.edits) : null;
   const exportSummary = () => {
     const lines = ['Tally · Respiratory assessment',
       `Age group: ${age?.short ?? 'Not selected'}`, `Observation: ${seconds} seconds`,
@@ -30,6 +33,11 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
       ...(delta === null ? [] : [`Difference: ${delta.toFixed(1)} breaths/min${age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}`]),
       `Signal: ${quality}`, `Decision: ${verdict?.title ?? (seconds < 60 ? 'Short observation' : 'Manual tally only')}`,
       ...(verdict ? [`Next step: ${verdict.detail}`] : []),
+      ...(reviewed && rescue ? [
+        `Rescue: ${rescue.plan.matched} paired, ${reviewed.pending} pending, ${reviewed.uncertain} unclear${rescue.plan.phaseAdjusted ? ' · alternate waveform phase' : ''}`,
+        ...(reviewed.pending || reviewed.uncertain || !rescue.edits.length ? [] : [`Reviewed tally: ${reviewed.count} marked in ${seconds} s`]),
+        ...rescue.edits.map(({ event, decision }, index) => `Review ${index + 1}: ${event.time.toFixed(2)} s · ${event.source === 'model' ? 'AI only' : 'manual only'} · ${decision}`),
+      ] : []),
       ...(sample ? [`Synthetic reference: ${sample.ref.toFixed(1)} breaths/min`] : []),
       `Engine: ${result ? sample?.models ?? 'Tally v6 with motion and visibility checks' : 'Manual only'}`,
     ];
@@ -61,6 +69,8 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
     {manual && <p className="review-summary" role="status"><b>Manual tally</b>{manual.count === null ? <span>Unable to verify</span> :
       <span><strong className="num">{manual.count}</strong> marked in {seconds} s</span>}</p>}
     {delta !== null && <p className="summary-note"><b className="num">{delta.toFixed(1)}/min</b> difference{age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}</p>}
+    {reviewed && rescue?.edits.length ? <p className="review-summary"><b>Rescue review</b><span>{reviewed.pending || reviewed.uncertain
+      ? `${reviewed.pending} pending · ${reviewed.uncertain} unclear` : `${reviewed.count} after review`}</span></p> : null}
     {seconds < 60 && <p className="summary-note">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
     {verdict && <div className={`verdict ${verdict.kind}`} role="status"><b>{verdict.title}</b><p>{verdict.detail}</p></div>}
     <button className="btn summary-download" type="button" onClick={exportSummary}>Download summary</button>

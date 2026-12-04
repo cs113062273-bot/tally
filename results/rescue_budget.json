@@ -1,0 +1,416 @@
+{
+  "budget_s": 12,
+  "cutoff": 50,
+  "source": "Authored inhalation maxima and actual frozen v6 events; oracle correction within inspected video.",
+  "fixtures": [
+    {
+      "fixture": "calm",
+      "gate": "available",
+      "truth_events": 30,
+      "v6_events": 30,
+      "event_precision": 0,
+      "event_recall": 0,
+      "event_f1": 0,
+      "timing_mae_s": null,
+      "opposite_phase_f1": 0.9830508474576272
+    },
+    {
+      "fixture": "fast",
+      "gate": "available",
+      "truth_events": 75,
+      "v6_events": 75,
+      "event_precision": 0,
+      "event_recall": 0,
+      "event_f1": 0,
+      "timing_mae_s": null,
+      "opposite_phase_f1": 1
+    },
+    {
+      "fixture": "mannequin",
+      "gate": "available",
+      "truth_events": 54,
+      "v6_events": 54,
+      "event_precision": 0,
+      "event_recall": 0,
+      "event_f1": 0,
+      "timing_mae_s": null,
+      "opposite_phase_f1": 1
+    },
+    {
+      "fixture": "shallow",
+      "gate": "available",
+      "truth_events": 30,
+      "v6_events": 29,
+      "event_precision": 1,
+      "event_recall": 0.9666666666666667,
+      "event_f1": 0.9830508474576272,
+      "timing_mae_s": 0.08243862068965489,
+      "opposite_phase_f1": 0
+    },
+    {
+      "fixture": "shake",
+      "gate": "motion",
+      "truth_events": 30,
+      "v6_events": 70,
+      "event_precision": 0.37142857142857144,
+      "event_recall": 0.8666666666666667,
+      "event_f1": 0.52,
+      "timing_mae_s": 0.19005846153846154,
+      "opposite_phase_f1": 0.49504950495049505
+    }
+  ],
+  "all": {
+    "trials": 150,
+    "injected_errors": 1074,
+    "before_wrong_side": 18,
+    "alternate_phase_selected": 36,
+    "strategies": {
+      "sequential": {
+        "corrected": 183,
+        "corrected_share": 0.17039106145251395,
+        "mean_review_s": 12,
+        "wrong_side": 17
+      },
+      "random": {
+        "corrected": 207,
+        "corrected_share": 0.19273743016759776,
+        "mean_review_s": 12,
+        "wrong_side": 17
+      },
+      "low-quality": {
+        "corrected": 165,
+        "corrected_share": 0.15363128491620112,
+        "mean_review_s": 12,
+        "wrong_side": 17
+      },
+      "rescue-unadjusted": {
+        "corrected": 483,
+        "corrected_share": 0.44972067039106145,
+        "mean_review_s": 8.23933333333333,
+        "wrong_side": 12
+      },
+      "rescue": {
+        "corrected": 563,
+        "corrected_share": 0.5242085661080075,
+        "mean_review_s": 7.443333333333331,
+        "wrong_side": 12
+      },
+      "complete": {
+        "corrected": 1074,
+        "corrected_share": 1,
+        "mean_review_s": 60,
+        "wrong_side": 0
+      }
+    }
+  },
+  "by_error": {
+    "misses": {
+      "trials": 24,
+      "injected_errors": 96,
+      "before_wrong_side": 0,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 22,
+          "corrected_share": 0.22916666666666666,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "random": {
+          "corrected": 21,
+          "corrected_share": 0.21875,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "low-quality": {
+          "corrected": 17,
+          "corrected_share": 0.17708333333333334,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "rescue-unadjusted": {
+          "corrected": 74,
+          "corrected_share": 0.7708333333333334,
+          "mean_review_s": 8.750000000000002,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 94,
+          "corrected_share": 0.9791666666666666,
+          "mean_review_s": 8.275,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "burst": {
+      "trials": 24,
+      "injected_errors": 96,
+      "before_wrong_side": 0,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 9,
+          "corrected_share": 0.09375,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "random": {
+          "corrected": 15,
+          "corrected_share": 0.15625,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "low-quality": {
+          "corrected": 10,
+          "corrected_share": 0.10416666666666667,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "rescue-unadjusted": {
+          "corrected": 73,
+          "corrected_share": 0.7604166666666666,
+          "mean_review_s": 8.045833333333334,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 7.395833333333335,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "duplicates": {
+      "trials": 24,
+      "injected_errors": 96,
+      "before_wrong_side": 0,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 22,
+          "corrected_share": 0.22916666666666666,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "random": {
+          "corrected": 21,
+          "corrected_share": 0.21875,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "low-quality": {
+          "corrected": 17,
+          "corrected_share": 0.17708333333333334,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "rescue-unadjusted": {
+          "corrected": 91,
+          "corrected_share": 0.9479166666666666,
+          "mean_review_s": 8.7375,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 8.262500000000001,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "half-rate": {
+      "trials": 24,
+      "injected_errors": 564,
+      "before_wrong_side": 12,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 96,
+          "corrected_share": 0.1702127659574468,
+          "mean_review_s": 12,
+          "wrong_side": 12
+        },
+        "random": {
+          "corrected": 111,
+          "corrected_share": 0.19680851063829788,
+          "mean_review_s": 12,
+          "wrong_side": 12
+        },
+        "low-quality": {
+          "corrected": 90,
+          "corrected_share": 0.1595744680851064,
+          "mean_review_s": 12,
+          "wrong_side": 12
+        },
+        "rescue-unadjusted": {
+          "corrected": 138,
+          "corrected_share": 0.24468085106382978,
+          "mean_review_s": 12,
+          "wrong_side": 12
+        },
+        "rescue": {
+          "corrected": 150,
+          "corrected_share": 0.26595744680851063,
+          "mean_review_s": 12,
+          "wrong_side": 12
+        },
+        "complete": {
+          "corrected": 564,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "shared-misses": {
+      "trials": 24,
+      "injected_errors": 96,
+      "before_wrong_side": 0,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 22,
+          "corrected_share": 0.22916666666666666,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "random": {
+          "corrected": 21,
+          "corrected_share": 0.21875,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "low-quality": {
+          "corrected": 17,
+          "corrected_share": 0.17708333333333334,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "rescue-unadjusted": {
+          "corrected": 5,
+          "corrected_share": 0.052083333333333336,
+          "mean_review_s": 4.395833333333331,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 1,
+          "corrected_share": 0.010416666666666666,
+          "mean_review_s": 1.6708333333333336,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "non-breath motion": {
+      "trials": 24,
+      "injected_errors": 96,
+      "before_wrong_side": 0,
+      "alternate_phase_selected": 6,
+      "strategies": {
+        "sequential": {
+          "corrected": 9,
+          "corrected_share": 0.09375,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "random": {
+          "corrected": 16,
+          "corrected_share": 0.16666666666666666,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "low-quality": {
+          "corrected": 10,
+          "corrected_share": 0.10416666666666667,
+          "mean_review_s": 12,
+          "wrong_side": 0
+        },
+        "rescue-unadjusted": {
+          "corrected": 72,
+          "corrected_share": 0.75,
+          "mean_review_s": 8.033333333333335,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 7.3833333333333355,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 96,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    },
+    "near-cut-off burst": {
+      "trials": 6,
+      "injected_errors": 30,
+      "before_wrong_side": 6,
+      "alternate_phase_selected": 0,
+      "strategies": {
+        "sequential": {
+          "corrected": 3,
+          "corrected_share": 0.1,
+          "mean_review_s": 12,
+          "wrong_side": 5
+        },
+        "random": {
+          "corrected": 2,
+          "corrected_share": 0.06666666666666667,
+          "mean_review_s": 12,
+          "wrong_side": 5
+        },
+        "low-quality": {
+          "corrected": 4,
+          "corrected_share": 0.13333333333333333,
+          "mean_review_s": 12,
+          "wrong_side": 5
+        },
+        "rescue-unadjusted": {
+          "corrected": 30,
+          "corrected_share": 1,
+          "mean_review_s": 6.133333333333334,
+          "wrong_side": 0
+        },
+        "rescue": {
+          "corrected": 30,
+          "corrected_share": 1,
+          "mean_review_s": 6.133333333333334,
+          "wrong_side": 0
+        },
+        "complete": {
+          "corrected": 30,
+          "corrected_share": 1,
+          "mean_review_s": 60,
+          "wrong_side": 0
+        }
+      }
+    }
+  }
+}

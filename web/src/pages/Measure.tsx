@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FrequencyEvidence, RegionalEvidence, WindowEvidence } from '../components/AnalysisPanel';
 import { MOTION_SCALE, MOTION_STEP, type RegionName, type RegionPoint } from '../engine/reviewEvidence';
 import { AssessmentSummary } from '../components/AssessmentSummary';
 import { assessmentVerdict } from '../lib/assessment';
 import { ClipReview } from '../components/ClipReview';
 import { HeatOverlay } from '../components/HeatOverlay';
+import { RescuePanel } from '../components/RescuePanel';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
 import { AGE_BANDS, type AgeBand } from '../lib/clinical';
+import { alternatePhase, planRescue, rescueOutcome, type ReviewEdit } from '../lib/rescue';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
 
@@ -27,7 +29,11 @@ export function Measure() {
   const [parallelFile, setParallelFile] = useState(false);
   const [liveMarks, setLiveMarks] = useState<number[] | null>([]);
   const [liveConfirmed, setLiveConfirmed] = useState(false);
-  const [manualResult, setManualResult] = useState<{ count: number | null } | null>(null);
+  const [manualResult, setManualResult] = useState<{ count: number | null; times?: number[] } | null>(null);
+  const [reviewEdits, setReviewEdits] = useState<ReviewEdit[]>([]);
+  const [rescueOpen, setRescueOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const previewStop = useRef<number | null>(null);
   const [time, setTime] = useState(0);
   const [layerChoice, setLayer] = useState<Layer | null>(null);
   const [regionMarks, setRegionMarks] = useState<Partial<Record<RegionName, RegionPoint>>>({});
@@ -63,7 +69,15 @@ export function Measure() {
   const displayEvidence = !!res && !manual && !liveDraft;
   const motionMap = res?.evidence.maps[Math.min(res.evidence.maps.length - 1, Math.floor(time / MOTION_STEP))];
   const cutOff = AGE_BANDS.find(option => option.id === selectedBand)?.threshold;
-  const verdict = res ? assessmentVerdict(res, selectedBand, seconds, savedReview?.count) : null;
+  const rescue = useMemo(() => displayEvidence && res?.gate === 'available' && review && !short && manualResult?.times && res.peaks.length >= 3
+    ? planRescue(manualResult.times, res.peaks.map(tick => tick / FS), seconds, cutOff, alternatePhase(res.wave, res.rr, FS)) : null,
+  [displayEvidence, res, review, short, manualResult, seconds, cutOff]);
+  const outcome = useMemo(() => rescue ? rescueOutcome(rescue, reviewEdits) : null, [rescue, reviewEdits]);
+  const reviewCrossed = outcome && !outcome.pending && cutOff !== undefined && rescue
+    && ((outcome.count >= cutOff) !== (rescue.manualCount >= cutOff));
+  const verdict = outcome && (outcome.uncertain || reviewCrossed) ? {
+    kind: 'repeat' as const, title: 'Repeat with a new minute', detail: 'The reviewed events leave the assessment uncertain. Count a fresh full minute.',
+  } : res ? assessmentVerdict(res, selectedBand, seconds, savedReview?.count) : null;
   const repeat = verdict?.kind === 'repeat';
   const recount = withheld || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
   useEffect(() => {
@@ -75,18 +89,26 @@ export function Measure() {
     video.pause();
     video.playbackRate = 1;
     video.currentTime = 0;
+    previewStop.current = null;
+    setRescueOpen(false);
+    setReportOpen(false);
     setManual(next);
     if (!next) setParallelFile(false);
   };
 
-  const finishRecount = (count: number | null) => {
-    setManualResult({ count });
+  const finishRecount = (times: number[] | null) => {
+    setManualResult(times ? { count: times.length, times } : { count: null });
+    setReviewEdits([]);
     setReviewMode(false);
   };
   const clearTallies = () => {
     setLiveMarks([]);
     setLiveConfirmed(false);
     setManualResult(null);
+    setReviewEdits([]);
+    setRescueOpen(false);
+    setReportOpen(false);
+    previewStop.current = null;
     setLayer(null);
     setRegionMarks({});
     setMarking(null);
@@ -128,6 +150,7 @@ export function Measure() {
     else setReviewMode(true);
   };
   const seek = (position: number) => {
+    previewStop.current = null;
     setTime(position);
     if (review && videoRef.current) videoRef.current.currentTime = position;
   };
@@ -146,9 +169,19 @@ export function Measure() {
     <main className="shell measure">
       <header className="m-head">
         <div><h1>Pediatric breathing assessment</h1>
-          <p>Measure breathing, spot camera motion, and verify the count.</p></div>
+          <p>Measure breathing, find disputed breaths, and verify the count.</p></div>
         <a className="btn compare-link" href="#compare">Compare recordings <span aria-hidden="true">↗</span></a>
       </header>
+
+      {s.source && <div className="assessment-stages layer-tabs" aria-label="Assessment workflow">
+        <span aria-current={!res ? 'step' : undefined}>Capture</span>
+        <button type="button" disabled={!displayEvidence} aria-pressed={displayEvidence && !rescueOpen && !reportOpen}
+          onClick={() => { setReportOpen(false); setRescueOpen(false); previewStop.current = null; }}>Analyze</button>
+        <button type="button" disabled={!rescue} aria-pressed={rescueOpen && !!rescue}
+          onClick={() => { setReportOpen(false); setRescueOpen(true); }}>Rescue</button>
+        <button type="button" disabled={manual || liveDraft || !(res || savedReview)} aria-pressed={reportOpen}
+          onClick={() => { setRescueOpen(false); previewStop.current = null; setReportOpen(true); }}>Report</button>
+      </div>}
 
       <div className="m-grid">
         <section className="m-left">
@@ -244,7 +277,7 @@ export function Measure() {
 
           {(review || parallelFile || manual) && <ClipReview key={String(manual)} videoRef={videoRef} seconds={seconds} manual={manual}
             wave={withheld ? undefined : res?.wave} peaks={withheld ? undefined : res?.peaks}
-            onFinish={finishRecount} onTime={setTime} saveOnly={!res || withheld} estimateWithheld={withheld} />}
+            onFinish={finishRecount} onTime={setTime} stopAt={previewStop} saveOnly={!res || withheld} estimateWithheld={withheld} />}
 
           {res && !review && !liveTally && !liveDraft && !parallelFile && !withheld && <div className="trace-card">
             <div className="row">
@@ -334,10 +367,26 @@ export function Measure() {
             <progress id="analysis-progress" max={s.T} value={s.t} />
           </div>}
           {(res || savedReview) && <AssessmentSummary result={res} band={selectedBand} seconds={seconds}
-            manual={savedReview} sample={sample?.kind === 'synthetic' ? sample : null} exampleAge={!!exampleAge} verdict={verdict} />}
+            manual={savedReview} sample={sample?.kind === 'synthetic' ? sample : null} exampleAge={!!exampleAge} verdict={verdict}
+            rescue={rescue && reviewEdits.length ? { plan: rescue, edits: reviewEdits } : undefined} />}
+          {rescue && rescueOpen && <RescuePanel plan={rescue} edits={reviewEdits} threshold={cutOff}
+            onEdit={(event, decision) => {
+              if (outcome?.current.get(event.id) !== decision) setReviewEdits(old => [...old, { event, decision }]);
+            }}
+            onSeek={position => { videoRef.current?.pause(); seek(position); }}
+            onPlay={window => {
+              const video = videoRef.current!;
+              video.pause();
+              video.currentTime = window.start;
+              previewStop.current = window.end;
+              void video.play().catch(() => {});
+            }} onClose={() => { setRescueOpen(false); previewStop.current = null; }} />}
           {s.error && <div className="verdict recount" role="alert"><p>{s.error}</p></div>}
 
           <div className="actions">
+            {rescue && !rescueOpen && <button type="button" className="btn primary" onClick={() => { setReportOpen(false); setRescueOpen(true); }}>
+              {rescue.events.length ? `Review ${rescue.events.length} event differences` : 'Compare breath events'}
+            </button>}
             {s.phase === 'ready' && (
               <>
                 {live && <p className="live-instruction">Mark each breath during the count.</p>}
@@ -359,13 +408,13 @@ export function Measure() {
             </>}
             {(!busy || exampleAge) && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}
           </div>
-          {displayEvidence && res && !withheld && <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />}
+          {displayEvidence && res && !withheld && !rescueOpen && !reportOpen && <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />}
           {displayEvidence && res?.gate === 'motion' && <details className="region-details diagnostic-details">
             <summary>Inspect rejected signal</summary>
             <Trace wave={res.wave} peaks={[]} T={s.T} height={64} label="Rejected waveform" />
             <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />
           </details>}
-          {displayEvidence && res && review && !withheld && <RegionalEvidence result={res} time={time}
+          {displayEvidence && res && review && !withheld && !rescueOpen && !reportOpen && <RegionalEvidence result={res} time={time}
             marks={regionMarks} marking={marking} chooseRegion={name => {
               videoRef.current?.pause();
               setMarking(name);
