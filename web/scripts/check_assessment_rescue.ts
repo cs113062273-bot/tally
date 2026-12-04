@@ -34,6 +34,13 @@ assert.match(beforeOpening.verdict?.detail ?? '', /half the actual rate/);
 assert.equal(halfRatePattern(halfMarks.map(time => time + 12), marks(54)), 'manual', 'Live video time origin does not affect cadence');
 assert.equal(halfRatePattern(marks(54), marks(54)), null);
 assert.equal(check([], { plan: null, reviewing: false, manual: halfMarks.length, liveHalfRate: true }).requiresNewObservation, true);
+const repeat = { plan: null, reviewing: false, followUp: true, result: snapshot(72, 4) };
+assert.equal(check([], { ...repeat, manual: null }).verdict?.title, 'Confirm the new minute by hand');
+assert.equal(check([], { ...repeat, manual: 72 }).verdict?.kind, 'fast');
+assert.equal(check([], { ...repeat, manual: 34 }).verdict?.kind, 'recount');
+assert.equal(check([], { ...repeat, manual: 72, band: 'u2m' }).requiresNewObservation, true);
+assert.equal(check([], { ...repeat, manual: 72, result: snapshot(72, 4, 'quality') }).source, 'withheld');
+assert.equal(check([], { ...repeat, followUp: false, manual: 72, sameRecordingRepeat: 'Suspected half-rate' }).requiresNewObservation, true);
 assert.equal(check([], { plan: halfPlan, manual: halfMarks.length, result: snapshot(54, 3, 'motion'),
   reviewing: false }).source, 'withheld');
 

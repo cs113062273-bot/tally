@@ -2,6 +2,7 @@ import { BlandAltman, CallBars, RateScatter, RiskCoverage, type CallRow, type Cl
 import ev from '../data/evidence.json';
 import release from '../data/release.json';
 import rescue from '../data/rescue-study.json';
+import inspection from '../data/final-inspection.json';
 import './evidence.css';
 
 const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;
@@ -59,8 +60,9 @@ export function Evidence() {
           <h2 id="rescue-results">Can focused review find counting errors?</h2>
           <p>At a {rescue.budget}s review cap, shared omissions located rose from {rescue.previousShared} to <strong>{rescue.sharedLocated}</strong> of {rescue.sharedErrors}.
             Across {rescue.trials} synthetic trials, total errors located rose from {rescue.previous} to {rescue.located} of {rescue.errors}.</p>
-          <p>On annotated AIR footage, the image-supported-only queue located {rescue.airLocated} of {rescue.airErrors} injected shared omissions. The full queue also considers timing gaps.</p>
-          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_CLINICAL_FOLLOWUP.md">Full-queue comparison and decision replay</a></p>
+          <p>On {inspection.recordings} annotated AIR recordings, {inspection.full_event_rescue} supported full Event Rescue.
+            Quality Rescue found inspectable motion in {inspection.recordings_with_local_windows} more.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/FINAL_VALIDATION.md">Local inspection and retake validation</a></p>
         </div>
       </section>
 

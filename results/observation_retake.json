@@ -1,0 +1,1285 @@
+{
+  "protocol": "Five distinct synthetic scenarios with two independently rendered minutes each. Timing marks and errors are scripted.",
+  "added_observation_seconds": {
+    "sameMinute": 0,
+    "unchangedRetake": 60,
+    "correctedCaptureOnly": 60,
+    "guidedRetake": 60
+  },
+  "all": {
+    "initial": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "sameMinute": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "unchangedRetake": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "correctedCaptureOnly": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 20
+    },
+    "guidedRetake": {
+      "correct": 8,
+      "wrong": 0,
+      "unresolved": 12,
+      "marked": 20,
+      "estimateAvailable": 20
+    }
+  },
+  "initiallyUnresolved": {
+    "initial": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "sameMinute": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "unchangedRetake": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 5
+    },
+    "correctedCaptureOnly": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 20,
+      "marked": 5,
+      "estimateAvailable": 20
+    },
+    "guidedRetake": {
+      "correct": 8,
+      "wrong": 0,
+      "unresolved": 12,
+      "marked": 20,
+      "estimateAvailable": 20
+    }
+  },
+  "rows": [
+    {
+      "id": "rapid-infant",
+      "band": "m2_12",
+      "condition": "dark",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.55,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.55,
+        "reason": "The estimated range is at or above 50 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-infant",
+      "band": "m2_12",
+      "condition": "covered",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.55,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.55,
+        "reason": "The estimated range is at or above 50 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-infant",
+      "band": "m2_12",
+      "condition": "camera-motion",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 76,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.55,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.55,
+        "reason": "The estimated range is at or above 50 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-infant",
+      "band": "m2_12",
+      "condition": "half-tally",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 76,
+        "marks": 38,
+        "rate": 75.76,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 76,
+        "marks": 73,
+        "rate": 75.76,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 38,
+        "rate": 75.55,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 38,
+        "rate": 75.55,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.55,
+        "reason": "The estimated range is at or above 50 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-child",
+      "band": "y1_5",
+      "condition": "dark",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": null,
+        "rate": 65.11,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": 63,
+        "rate": 65.11,
+        "reason": "The estimated range is at or above 40 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-child",
+      "band": "y1_5",
+      "condition": "covered",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": null,
+        "rate": 65.11,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": 63,
+        "rate": 65.11,
+        "reason": "The estimated range is at or above 40 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-child",
+      "band": "y1_5",
+      "condition": "camera-motion",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 65,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": null,
+        "rate": 65.11,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": 63,
+        "rate": 65.11,
+        "reason": "The estimated range is at or above 40 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-child",
+      "band": "y1_5",
+      "condition": "half-tally",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 65,
+        "marks": 33,
+        "rate": 65.44,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 65,
+        "marks": 63,
+        "rate": 65.44,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 65,
+        "marks": 33,
+        "rate": 65.11,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 65,
+        "marks": 33,
+        "rate": 65.11,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "correct",
+        "state": "Estimated fast breathing",
+        "repeat": false,
+        "gate": "available",
+        "truth": 65,
+        "marks": 63,
+        "rate": 65.11,
+        "reason": "The estimated range is at or above 40 breaths/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "near-threshold",
+      "band": "m2_12",
+      "condition": "dark",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": null,
+        "rate": 51.99,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Manual tally available",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": 49,
+        "rate": 51.99,
+        "reason": "The automated estimate is still uncertain.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "near-threshold",
+      "band": "m2_12",
+      "condition": "covered",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": null,
+        "rate": 51.99,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Manual tally available",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": 49,
+        "rate": 51.99,
+        "reason": "The automated estimate is still uncertain.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "near-threshold",
+      "band": "m2_12",
+      "condition": "camera-motion",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 51,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": null,
+        "rate": 51.99,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Manual tally available",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": 49,
+        "rate": 51.99,
+        "reason": "The automated estimate is still uncertain.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "near-threshold",
+      "band": "m2_12",
+      "condition": "half-tally",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 51,
+        "marks": 26,
+        "rate": 51.12,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 51,
+        "marks": 49,
+        "rate": 51.12,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 51,
+        "marks": 26,
+        "rate": 51.99,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 51,
+        "marks": 26,
+        "rate": 51.99,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Manual tally available",
+        "repeat": false,
+        "gate": "available",
+        "truth": 51,
+        "marks": 49,
+        "rate": 51.99,
+        "reason": "The automated estimate is still uncertain.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "below-threshold",
+      "band": "m2_12",
+      "condition": "dark",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 32,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": null,
+        "rate": 32.97,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Counts disagree",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": 31,
+        "rate": 32.97,
+        "reason": "The manual tally falls outside the estimated range.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "below-threshold",
+      "band": "m2_12",
+      "condition": "covered",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 32,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": null,
+        "rate": 32.97,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Counts disagree",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": 31,
+        "rate": 32.97,
+        "reason": "The manual tally falls outside the estimated range.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "below-threshold",
+      "band": "m2_12",
+      "condition": "camera-motion",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 33,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 32,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Confirm the new minute by hand",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": null,
+        "rate": 32.97,
+        "reason": "Save a full-minute hand tally from this observation.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Counts disagree",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": 31,
+        "rate": 32.97,
+        "reason": "The manual tally falls outside the estimated range.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "below-threshold",
+      "band": "m2_12",
+      "condition": "half-tally",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 33,
+        "marks": 17,
+        "rate": 33.11,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 33,
+        "marks": 32,
+        "rate": 33.11,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 32,
+        "marks": 16,
+        "rate": 32.97,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 32,
+        "marks": 16,
+        "rate": 32.97,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Counts disagree",
+        "repeat": false,
+        "gate": "available",
+        "truth": 32,
+        "marks": 31,
+        "rate": 32.97,
+        "reason": "The manual tally falls outside the estimated range.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-young-infant",
+      "band": "u2m",
+      "condition": "dark",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "dark",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Add more light or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.54,
+        "reason": "For infants under 2 months, count by hand for a new full minute after a reading of 60 breaths/min or more.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.54,
+        "reason": "The original tally in an infant under two months reached 60/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-young-infant",
+      "band": "u2m",
+      "condition": "covered",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Estimate withheld",
+        "repeat": true,
+        "gate": "flat",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Clear the camera view or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.54,
+        "reason": "For infants under 2 months, count by hand for a new full minute after a reading of 60 breaths/min or more.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.54,
+        "reason": "The original tally in an infant under two months reached 60/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-young-infant",
+      "band": "u2m",
+      "condition": "camera-motion",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Movement obscured the count",
+        "repeat": true,
+        "gate": "motion",
+        "truth": 75,
+        "marks": null,
+        "rate": null,
+        "reason": "Frame-edge motion matched the estimate. Steady the camera or count by hand.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": null,
+        "rate": 75.54,
+        "reason": "For infants under 2 months, count by hand for a new full minute after a reading of 60 breaths/min or more.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.54,
+        "reason": "The original tally in an infant under two months reached 60/min.",
+        "inspectable": 0
+      }
+    },
+    {
+      "id": "rapid-young-infant",
+      "band": "u2m",
+      "condition": "half-tally",
+      "initial": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 38,
+        "rate": 74.88,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "sameMinute": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 74.88,
+        "reason": "The original tally in an infant under two months reached 60/min.",
+        "inspectable": 0
+      },
+      "unchangedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 38,
+        "rate": 75.54,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "correctedCaptureOnly": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 38,
+        "rate": 75.54,
+        "reason": "The event pattern may be half the actual rate.",
+        "inspectable": 0
+      },
+      "guidedRetake": {
+        "outcome": "unresolved",
+        "state": "Repeat with a new minute",
+        "repeat": true,
+        "gate": "available",
+        "truth": 75,
+        "marks": 72,
+        "rate": 75.54,
+        "reason": "The original tally in an infant under two months reached 60/min.",
+        "inspectable": 0
+      }
+    }
+  ]
+}

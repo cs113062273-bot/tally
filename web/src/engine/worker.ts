@@ -7,6 +7,7 @@ import { frameVisibility } from './visibility';
 import { evaluateReading } from './reading';
 import { previewField, type MotionField } from './motionPreview';
 import { independentReviewSignals, type ReviewSignals } from './reviewSignals';
+import { inspectableMotion, type InspectionWindow } from './inspection';
 import modelsJson from './models.json';
 
 const shipped = modelsJson as unknown as Models;
@@ -28,6 +29,7 @@ export interface Snapshot {
   evidence: ReturnType<typeof reviewEvidence>;
   preview: MotionField | null;
   reviewSignals?: ReviewSignals;
+  inspection?: InspectionWindow[];
 }
 export type FromWorker =
   | { type: 'progress'; t: number }
@@ -47,12 +49,14 @@ function snapshot(): Snapshot | null {
   const heat = new Float32Array(nb);
   for (let s = 0; s < a.S; s++) heat[s % nb] = Math.max(heat[s % nb], e.weights[s]);
   const preview = gate === 'available' || gate === 'motion' ? previewField(a, heat, models.params, gate === 'available') : null;
+  const inspection = inspectableMotion(a, e, models.params, gate, evidence.windows);
   return {
     rr: e.rr, rrPeak: e.rrPeak, rrCount: e.rrCount, halfWidth: e.halfWidth, decision: e.decision,
     hFast: e.hFast, tau: models.safety?.tau,
     wave: e.wave, peaks: e.peaks, heat, gh: a.gh, gw: a.gw, covered: a.T, T: sa.T, nJumps: a.nJumps,
     ms: performance.now() - t0, motionObscured: gate === 'motion', gate, motion, evidence, preview,
     reviewSignals: gate === 'available' ? independentReviewSignals(a, e, models.params) : undefined,
+    inspection,
   };
 }
 

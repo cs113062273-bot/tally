@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FrequencyEvidence, RegionalEvidence, WindowEvidence } from '../components/AnalysisPanel';
 import { MOTION_SCALE, MOTION_STEP, type RegionName, type RegionPoint } from '../engine/reviewEvidence';
 import { AssessmentSummary } from '../components/AssessmentSummary';
-import { assessmentState } from '../lib/assessment';
+import { assessmentState, type PreviousObservation } from '../lib/assessment';
 import { ClipReview } from '../components/ClipReview';
 import { CaptureCoach } from '../components/CaptureCoach';
 import { HeatOverlay } from '../components/HeatOverlay';
@@ -49,7 +49,11 @@ export function Measure() {
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [removedCycles, setRemovedCycles] = useState<{ start: number; end: number }[]>([]);
   const [trainingError, setTrainingError] = useState(false);
-  const [previousQuality, setPreviousQuality] = useState<{ light: number; edge: number; gate: string } | null>(null);
+  const [previousObservation, setPreviousObservation] = useState<PreviousObservation | null>(null);
+  const [sameRecordingRepeat, setSameRecordingRepeat] = useState<string | null>(null);
+  const [followUpError, setFollowUpError] = useState(false);
+  const followUpFile = useRef<PreviousObservation | null>(null);
+  const openedFile = useRef<{ name: string; size: number; lastModified: number } | null>(null);
   const [enhanced, setEnhanced] = useState(false);
   const previewStop = useRef<number | null>(null);
   const [time, setTime] = useState(0);
@@ -57,6 +61,12 @@ export function Measure() {
   const [regionMarks, setRegionMarks] = useState<Partial<Record<RegionName, RegionPoint>>>({});
   const [marking, setMarking] = useState<RegionName | null>(null);
   const markerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const input = fileRef.current;
+    const clear = () => { followUpFile.current = null; };
+    input?.addEventListener('cancel', clear);
+    return () => input?.removeEventListener('cancel', clear);
+  }, []);
   useEffect(() => {
     if (marking) markerRef.current?.focus();
   }, [marking]);
@@ -120,11 +130,11 @@ export function Measure() {
   const liveHalfRate = displayEvidence && liveConfirmed && !!liveMarks && res.gate === 'available'
     && halfRatePattern(liveMarks, res.peaks.map(tick => tick / FS)) !== null;
   const assessment = useMemo(() => assessmentState({ result: res, band: selectedBand, seconds, manual: savedReview?.count,
-    plan: rescue, edits: reviewEdits, reviewing: rescueStarted, liveHalfRate }),
-  [res, selectedBand, seconds, savedReview?.count, rescue, reviewEdits, rescueStarted, liveHalfRate]);
+    plan: rescue, edits: reviewEdits, reviewing: rescueStarted, liveHalfRate, followUp: previousObservation !== null, sameRecordingRepeat }),
+  [res, selectedBand, seconds, savedReview?.count, rescue, reviewEdits, rescueStarted, liveHalfRate, previousObservation, sameRecordingRepeat]);
   const verdict = assessment.verdict;
   const interruptedAt = live && s.phase === 'error' && s.t > 0 ? s.t / FS : undefined;
-  const qualityRescue = (displayEvidence && withheld) || (interruptedAt !== undefined && !manual);
+  const qualityRescue = (displayEvidence && (withheld || review && short && !!res.inspection?.length)) || (interruptedAt !== undefined && !manual);
   const currentQuality = res && res.evidence.windows.length ? { gate: res.gate,
     light: res.evidence.windows.reduce((sum, window) => sum + window.luminance, 0) / res.evidence.windows.length,
     edge: Math.max(0, ...res.evidence.windows.flatMap(window => window.margins)) } : null;
@@ -135,6 +145,7 @@ export function Measure() {
   }, [review, manual, exampleAge]);
 
   const setReviewMode = (next: boolean) => {
+    if (next && s.source === 'file' && verdict?.kind === 'repeat') setSameRecordingRepeat(verdict.detail);
     const video = videoRef.current!;
     video.pause();
     video.playbackRate = 1;
@@ -175,14 +186,33 @@ export function Measure() {
     if (manual) setReviewMode(false);
     clearTallies();
     setBand(null);
-    setPreviousQuality(null);
+    setPreviousObservation(null);
+    setSameRecordingRepeat(null);
+    setFollowUpError(false);
+    followUpFile.current = null;
+    openedFile.current = null;
     select();
   };
 
   const openCamera = (facing?: Facing) => changeSource(() => chooseCamera(facing));
-  const openFile = (file: File) => changeSource(() => chooseFile(file));
+  const openFile = (file: File, previous: PreviousObservation | null = null) => {
+    const prior = openedFile.current;
+    if (previous && prior?.name === file.name && prior.size === file.size && prior.lastModified === file.lastModified) {
+      setFollowUpError(true);
+      return;
+    }
+    changeSource(() => chooseFile(file));
+    openedFile.current = { name: file.name, size: file.size, lastModified: file.lastModified };
+    if (previous) {
+      setBand(previous.band);
+      setPreviousObservation(previous);
+    }
+  };
   const openSample = (sample: SampleEntry) => changeSource(() => chooseSample(sample));
   const resetCount = () => {
+    if (live) setSameRecordingRepeat(null);
+    else if (verdict?.kind === 'repeat') setSameRecordingRepeat(verdict.detail);
+    setFollowUpError(false);
     clearTallies();
     reset();
   };
@@ -220,10 +250,18 @@ export function Measure() {
     void video.play().catch(() => {});
   };
   const freshObservation = () => {
+    setFollowUpError(false);
+    const previous = { band: selectedBand, seconds: res ? seconds : Math.floor(s.t / FS),
+      decision: verdict?.title ?? 'Interrupted observation', detail: verdict?.detail,
+      manual: assessment.usedCount ?? savedReview?.count ?? null,
+      quality: currentQuality };
     if (live) {
-      if (currentQuality) setPreviousQuality(currentQuality);
+      setPreviousObservation(previous);
       resetCount();
-    } else fileRef.current?.click();
+    } else {
+      followUpFile.current = previous;
+      fileRef.current?.click();
+    }
   };
   const startRescue = () => {
     setReportOpen(false);
@@ -244,7 +282,7 @@ export function Measure() {
     manual={savedReview} sample={sample?.kind === 'synthetic' && sample.id !== 'training-obscured' ? sample : null}
     exampleAge={!!exampleAge} assessment={assessment} simulation={scenario && `Synthetic case ${scenario.id} · ${scenario.title}${scenario.id === 'B'
       ? ' · omissions injected in both review lists' : ['A', 'C'].includes(scenario.id) ? ' · simulated hand tally' : ''}` || undefined}
-    rescue={rescue ? { plan: rescue, edits: reviewEdits } : undefined} />;
+    rescue={rescue ? { plan: rescue, edits: reviewEdits } : undefined} previous={previousObservation} />;
 
   return (
     <main className="shell measure">
@@ -355,7 +393,12 @@ export function Measure() {
           </div>
           <input
             ref={fileRef} type="file" accept="video/*" hidden id="file-input"
-            onChange={(e) => { const f = e.target.files?.[0]; if (f && !busy) openFile(f); e.target.value = ''; }}
+            onChange={(e) => {
+              const f = e.target.files?.[0], previous = followUpFile.current;
+              followUpFile.current = null;
+              if (f && !busy) openFile(f, previous);
+              e.target.value = '';
+            }}
           />
 
           {(review || parallelFile || manual) && <ClipReview key={String(manual)} videoRef={videoRef} seconds={seconds} manual={manual}
@@ -464,13 +507,13 @@ export function Measure() {
           </div>}
           {!rescueOpen && summary}
           {trainingError && <p role="alert">The training event labels could not be loaded.</p>}
-          {live && previousQuality && currentQuality && <div className="quality-comparison" aria-label="Retake quality comparison">
+          {previousObservation?.quality && currentQuality && <div className="quality-comparison" aria-label="Retake quality comparison">
             <h3>Retake quality</h3>
-            <span>Brightness <b className="num">{previousQuality.light.toFixed(0)} → {currentQuality.light.toFixed(0)}</b></span>
-            <span>Peak edge motion <b className="num">{previousQuality.edge.toFixed(2)} → {currentQuality.edge.toFixed(2)} px RMS</b></span>
+            <span>Brightness <b className="num">{previousObservation.quality.light.toFixed(0)} → {currentQuality.light.toFixed(0)}</b></span>
+            <span>Peak edge motion <b className="num">{previousObservation.quality.edge.toFixed(2)} → {currentQuality.edge.toFixed(2)} px RMS</b></span>
             <span>{currentQuality.gate === 'available' ? 'Estimate now available' : 'Estimate still withheld'}</span>
           </div>}
-          {qualityRescue && rescueOpen && <QualityRescue result={res} recorded={review} interruptedAt={interruptedAt}
+          {qualityRescue && rescueOpen && <QualityRescue result={res} recorded={review} short={short} interruptedAt={interruptedAt}
             onPlay={playRange} onEnhance={() => setEnhanced(true)} onFresh={freshObservation}
             onManual={review ? () => setReviewMode(true) : undefined} />}
           {rescue && rescueOpen && <RescuePanel plan={rescue} outcome={assessment.outcome!} time={time} seconds={seconds}
@@ -481,6 +524,7 @@ export function Measure() {
             onSeek={position => { videoRef.current?.pause(); seek(position); }}
             onPlay={playRange} onClose={() => { setRescueOpen(false); previewStop.current = null; }} />}
           {rescueOpen && summary}
+          {followUpError && <p role="alert">Choose a different recording for the follow-up minute.</p>}
           {s.error && <div className="verdict recount" role="alert"><p>{s.error}</p></div>}
 
           <div className="actions">
@@ -500,11 +544,12 @@ export function Measure() {
             )}
             {busy && exampleAge && <button className="btn big" onClick={startFileAlongside}>Count by hand alongside Tally</button>}
             {busy && <button className="btn big" onClick={cancel}>{exampleAge ? 'Stop analysis' : 'Stop'}</button>}
-            {review && repeat && <button className="btn primary big" onClick={() => fileRef.current?.click()}>Open a new recording</button>}
+            {review && repeat && <button className="btn primary big" onClick={freshObservation}>Open a new recording</button>}
             {review && <button className={`btn big ${recount && !repeat ? 'primary' : ''}`} onClick={() => setReviewMode(true)}>{repeat ? 'Review this minute' : 'Recount by hand'}</button>}
-            {s.phase === 'done' && <button className={`btn big ${recount && review ? '' : 'primary'}`} onClick={resetCount}>{live ? 'Start a new minute' : 'Start over'}</button>}
+            {s.phase === 'done' && <button className={`btn big ${recount && review ? '' : 'primary'}`}
+              onClick={live && assessment.requiresNewObservation ? freshObservation : resetCount}>{live ? 'Start a new minute' : 'Start over'}</button>}
             {s.phase === 'error' && <>
-              <button className="btn primary big" onClick={resetCount}>Try again</button>
+              <button className="btn primary big" onClick={interruptedAt !== undefined ? freshObservation : resetCount}>Try again</button>
               <button className="btn ghost" onClick={startManual}>Count by hand only</button>
             </>}
             {(!busy || exampleAge) && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}

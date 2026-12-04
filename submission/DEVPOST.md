@@ -59,7 +59,9 @@ All clinical decision denominators include unresolved results.
 | VEP stage 2, 195 children in two sites reserved from fitting and rule selection | MAE 4.67 (3.44–6.03) and 91.3% empirical coverage for the 90% range. Historical v6 called 8 of 42 fast-breathing children fast, missed 3 and held 31 for review |
 | Manual-confirmation policy replay before the motion check, same 195 predictions with no manual input | 8 elevated estimates, zero below-cut-off calls, 187 unresolved (95.9%). All three historical misses require a tally |
 | Motion check, 48 preselected AIR recordings with controlled perturbations or clean counterparts | At 50/min, false elevations fell from 18 to 1. All eight clean controls were retained. The guard also retained all four correct direct elevations in the 137 Dhaka development recordings. [Evaluation](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/motion_guard/README.md) |
-| Rescue, identical 12-second cap on 150 controlled injections | Shared omissions located rose from 1/96 to 93/96. Overall localization rose from 563/1,074 to 691/1,074. Separate annotated AIR diagnostic replay found 12/39 shared omissions against 0/39 with the previous Rescue. [Evaluation](https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_UPGRADE.md) |
+| Rescue, identical 12-second cap on annotated AIR | Full-queue localization rose from 150/287 to 179/287 shared omissions among eligible videos. On later videos examined after fixing the queue it rose from 47/95 to 59/95. Full-minute Event Rescue was eligible on 39/119 recordings. [Evaluation](https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_CLINICAL_FOLLOWUP.md) |
+| Local inspection on the remaining AIR footage | Quality Rescue identified an inspectable segment in 14/80 recordings outside full Event Rescue. In these recordings, 25/26 suggested windows agreed within 6/min of the local annotations. Whole-minute decisions retain their original quality gate. [Final validation](https://github.com/cs113062273-bot/tally/blob/main/results/FINAL_VALIDATION.md) |
+| Guided repeat observation, 20 trajectories over five synthetic pairs | An unchanged retake yielded 0 correct completions. Correcting capture and entering a new scripted hand tally yielded 8 correct, 0 wrong and 12 unresolved. Each retake added one capture minute. [Final validation](https://github.com/cs113062273-bot/tally/blob/main/results/FINAL_VALIDATION.md) |
 
 Stage 1 preceded VEP development. Stage 2 used 137 children at the Dhaka site to choose and calibrate the rule. The two
 stage-2 sites had already been scored in stage 1, and three eventual test clips were inspected in exploratory failure
@@ -75,9 +77,9 @@ In a scripted Chrome run on the same synthetic recording, the sequential workflo
 workflow took 60.17 s. The full-precision worker estimate and range matched. This measures software waiting time.
 [Desktop browser workflow checks](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/browser_review_policy/desktop.json).
 
-Rescue localization credits a known error when it falls inside the footage selected for review. The study tests
-which footage Tally selects. The annotated AIR replay covers six eligible recordings and may include model-training
-subjects. Participant accuracy and actual time savings require a reader study.
+Rescue localization credits a known error when it falls inside the footage selected for review. The annotated AIR
+replay may include model-training subjects. The paired retake evaluation uses synthetic observations and scripted
+hand tallies. Participant accuracy and actual time savings remain unmeasured.
 
 ## Who benefits, and who could be harmed
 

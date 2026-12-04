@@ -1,7 +1,7 @@
 import type { Snapshot } from '../engine/worker';
 import { MOTION_AXES } from '../engine/reviewEvidence';
 import { AGE_BANDS, type AgeBand } from '../lib/clinical';
-import type { assessmentState } from '../lib/assessment';
+import type { assessmentState, PreviousObservation } from '../lib/assessment';
 import { FS } from '../lib/capture';
 import { ThresholdBar } from './ThresholdBar';
 import type { RescuePlan, ReviewEdit } from '../lib/rescue';
@@ -11,11 +11,12 @@ const labels = {
   quality: 'Unclear breathing signal', dark: 'Sustained low light', flat: 'Obscured or low-detail view',
 };
 
-export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, assessment, rescue, simulation }: {
+export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, assessment, rescue, simulation, previous }: {
   result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: { count: number | null; times?: number[] } | null;
   sample?: { ref: number; title: string; models?: string } | null; exampleAge?: boolean;
   assessment: ReturnType<typeof assessmentState>; simulation?: string;
   rescue?: { plan: RescuePlan; edits: ReviewEdit[] };
+  previous?: PreviousObservation | null;
 }) {
   const age = AGE_BANDS.find(option => option.id === band);
   const available = result?.gate === 'available';
@@ -34,6 +35,11 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
       `AI estimate: ${result ? available ? `${result.rr.toFixed(1)} breaths/min` : 'Withheld' : 'Not run'}`,
       ...(range ? [`90% prediction interval: ${range} breaths/min`] : []),
       `Manual tally: ${manual ? manual.count === null ? 'Unable to verify' : `${manual.count} marked in ${seconds} s` : 'Not recorded'}`,
+      ...(previous ? [`Prior observation: ${previous.seconds} s · ${previous.decision}`,
+        ...(previous.detail ? [`Prior assessment note: ${previous.detail}`] : []),
+        ...(previous.quality ? [`Prior mean brightness: ${previous.quality.light.toFixed(0)}/255`,
+          `Prior peak edge motion: ${previous.quality.edge.toFixed(2)} px RMS`] : []),
+        `Prior manual tally: ${previous.manual ?? 'Unavailable'}`, 'The current assessment uses the follow-up observation.'] : []),
       ...(simulation ? [`Training scenario: ${simulation}`] : []),
       ...(manual?.times ? [`Original hand marks (s): ${eventTimes(manual.times)}`] : []),
       ...(result && available ? [`Original AI events (s): ${eventTimes(result.peaks.map(tick => tick / FS))}`] : []),
@@ -61,6 +67,7 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
 
   return <section className="assessment-summary reading" aria-label={title}>
     <div className="analysis-heading"><h2>{title}</h2><span className="num">{seconds} s</span></div>
+    {previous && <p className="summary-note">Follow-up observation · prior result {previous.decision.toLowerCase()}</p>}
     {simulation && <p className="summary-note">{simulation}</p>}
     {age && <div className="row age-summary"><span>{exampleAge ? 'Example age' : 'Age group'} <b>{age.short}</b></span>
       {seconds === 60 && <span className="num">Cut-off {age.threshold}/min</span>}</div>}

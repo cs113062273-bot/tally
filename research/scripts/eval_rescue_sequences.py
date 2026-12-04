@@ -28,7 +28,8 @@ def roster(cohort, data, cache, skip=0, count=3):
     with (ROOT / 'results/clips.csv').open(newline='', encoding='utf-8') as handle:
         rows = sorted(csv.DictReader(handle), key=lambda row: row['key'])
     subjects = {}
-    per_subject = skip + count if cohort == 'air-signals' else 1
+    expanded = cohort in ('air-signals', 'air-inspection')
+    per_subject = skip + count if expanded else 1
     jobs = []
     for row in rows:
         key = row['key']
@@ -51,9 +52,9 @@ def roster(cohort, data, cache, skip=0, count=3):
             continue
         index = subjects.get(row['subject'], 0)
         subjects[row['subject']] = index + 1
-        if index < skip and cohort == 'air-signals':
+        if index < skip and expanded:
             continue
-        alias = f'{row["subject"]}/{index + 1}' if cohort == 'air-signals' else row['subject']
+        alias = f'{row["subject"]}/{index + 1}' if expanded else row['subject']
         jobs.append(dict(key=key, id=alias, ref=60 / statistics.mean(np.diff(times)), times=times))
     return jobs
 
@@ -89,7 +90,7 @@ def score(cohort, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('cohort', choices=('clinical', 'air', 'air-signals'))
+    parser.add_argument('cohort', choices=('clinical', 'air', 'air-signals', 'air-inspection'))
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--data', type=Path, default=ROOT.parent / 'data')
     parser.add_argument('--workers', type=int, default=5)
@@ -112,7 +113,7 @@ def main():
     rows = [json.loads(line) for out in outputs for line in out.read_text().splitlines()]
     rows.sort(key=lambda row: row['id'])
     assert len(rows) == len(jobs)
-    if args.cohort == 'air-signals':
+    if args.cohort in ('air-signals', 'air-inspection'):
         (args.scratch / 'signals.json').write_text(json.dumps(rows, allow_nan=False) + '\n', encoding='utf-8')
         return
     result = score(args.cohort, rows)

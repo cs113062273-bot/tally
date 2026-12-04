@@ -5,6 +5,7 @@ import { analyze } from '../src/engine/analysis';
 import { reviewEvidence } from '../src/engine/reviewEvidence';
 import { independentReviewSignals } from '../src/engine/reviewSignals';
 import { eventResearch } from '../src/engine/eventSequence';
+import { inspectableMotion } from '../src/engine/inspection';
 import { countRate, type Models } from '../src/engine/estimator';
 import { previewField, warpPreview } from '../src/engine/motionPreview';
 import { evaluateReading } from '../src/engine/reading';
@@ -15,7 +16,7 @@ import { framesFromNpy } from './npy';
 const models = JSON.parse(readFileSync('src/engine/models.json', 'utf8')) as Models;
 const fs = models.params.fs;
 const [mode, output, jobsFile, cache, first = '0', stride = '1'] = process.argv.slice(2);
-if (!output || !['synthetic', 'clinical', 'air', 'air-signals'].includes(mode)) throw new Error('Usage: eval_event_research.ts mode output [jobs cache first stride]');
+if (!output || !['synthetic', 'clinical', 'air', 'air-signals', 'air-inspection'].includes(mode)) throw new Error('Usage: eval_event_research.ts mode output [jobs cache first stride]');
 
 function analyzeFrames(frames: Float32Array[], H: number, W: number) {
   const a = analyze(frames, H, W, models.params);
@@ -149,6 +150,20 @@ if (mode === 'synthetic') {
     const { key, id, ref, cutoff, times } = jobs[i];
     const { frames, H, W } = framesFromNpy(join(cache, `${key}.npy`));
     const period = frames.slice(0, 60 * fs);
+    if (mode === 'air-inspection') {
+      const { a, estimation: base, gate } = analyzeFrames(period, H, W);
+      const visibility = period.map(frame => frameVisibility(frame, W));
+      const windows = reviewEvidence(a, base, models.params, false, visibility.map(frame => frame.brightness), false,
+        visibility.map(frame => frame.contrast)).windows;
+      const inspection = inspectableMotion(a, base, models.params, gate, windows).map(window => {
+        const marks = times.filter(time => window.start <= time && time < window.end);
+        const pause = medianGap(marks);
+        const reference = marks.length >= 3 ? 60 / pause : null;
+        return { ...window, marks: marks.length, reference, within6: reference !== null && Math.abs(reference - window.rate) <= 6 };
+      });
+      appendFileSync(output, JSON.stringify({ id, gate, seconds: a.T / fs, inspection }) + '\n');
+      continue;
+    }
     if (mode === 'air-signals') {
       const { a, estimation: base, gate } = analyzeFrames(period, H, W);
       const visibility = period.map(frame => frameVisibility(frame, W));

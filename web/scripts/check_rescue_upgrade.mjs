@@ -81,11 +81,41 @@ try {
       if (process.env.TALLY_SCREENSHOT_DIR) await wide.screenshot({ path: resolve(process.env.TALLY_SCREENSHOT_DIR, 'quality-rescue-desktop.png') });
       const shaken = await exportText(wide);
       assert.match(shaken, /AI estimate: Withheld/);
+      assert.equal(await panel.getByLabel('Inspect local movement').count(), 0);
       panel = await assessment(wide, 'Obscured view', 'Quality Rescue');
       await panel.getByText('Clear the view and bring the chest and abdomen into focus.').waitFor();
       const blocked = await exportText(wide);
       assert.match(blocked, /Obscured or low-detail view/);
       assert.doesNotMatch(blocked, /Original AI events|prediction interval|Synthetic reference/);
+      assert.equal(await panel.getByLabel('Inspect local movement').count(), 0);
+
+      const file = wide.waitForEvent('filechooser');
+      await panel.getByRole('button', { name: 'Start a fresh observation' }).click();
+      await (await file).setFiles(resolve('public/samples/training-fast.mp4'));
+      const start = wide.getByRole('button', { name: 'Start counting for 60 s' });
+      await start.click();
+      const summary = wide.getByRole('region', { name: 'Assessment summary' });
+      await summary.getByText('Confirm the new minute by hand', { exact: true }).waitFor({ timeout: 120_000 });
+      assert.equal(await summary.getByText('Estimated fast breathing', { exact: true }).count(), 0);
+      await wide.getByRole('button', { name: 'Recount by hand', exact: true }).click();
+      const manual = wide.getByRole('region', { name: 'Manual recount' });
+      await manual.getByRole('button', { name: 'Mark a breath' }).waitFor();
+      const clip = wide.locator('video');
+      for (let count = 0; count < 75; count++) {
+        await clip.evaluate((video, time) => new Promise(resolve => {
+          video.addEventListener('seeked', resolve, { once: true });
+          video.currentTime = time;
+        }), .45 + .79 * count);
+        await manual.getByRole('button', { name: 'Mark a breath' }).click();
+      }
+      await clip.evaluate(video => { video.currentTime = 60; });
+      await manual.getByRole('button', { name: 'Compare with estimate' }).click();
+      await summary.getByText('Estimated fast breathing', { exact: true }).waitFor();
+      const retake = await exportText(wide);
+      assert.match(retake, /Prior observation: 60 s .* Estimate withheld/);
+      assert.match(retake, /Hand tally used for the decision: 75/);
+      assert.match(retake, /Fresh observation required: No/);
+
       panel = await assessment(wide, 'Manual miss', 'Rescue');
       const windows = panel.getByRole('group', { name: 'Review segments' }).getByRole('button');
       const aiOnly = panel.getByRole('button', { name: /AI only/ });
@@ -93,7 +123,7 @@ try {
       assert.ok(await aiOnly.count(), await panel.innerText());
     })(),
   ]);
-  console.log('PASS all five training cases, reported event edits and undo, age cut-off crossing, quality refusal, and both desktop layouts');
+  console.log('PASS all five training cases, reported event edits and undo, age cut-off crossing, quality refusal, linked retake, and both desktop layouts');
 } finally {
   await browser.close();
 }

@@ -1,0 +1,1287 @@
+{
+  "scope": "Annotated AIR recordings. Later clips may share subjects with training. A match tests annotated local rhythm agreement within 6/min with at least three reference marks. This is local review evidence only.",
+  "initial": {
+    "recordings": 119,
+    "full_event_rescue": 39,
+    "outside_full_event_rescue": 80,
+    "unavailable_by_reason": {
+      "quality": 76,
+      "short": 4
+    },
+    "recordings_with_local_windows": 14,
+    "recordings_with_at_least_one_matching_window": 14,
+    "recordings_with_first_window_matching": 14,
+    "windows": 26,
+    "windows_with_reference": 26,
+    "windows_agreeing_with_local_annotation_cadence": 25,
+    "by_reason": {
+      "quality": {
+        "recordings": 76,
+        "suggested": 14,
+        "with_matching_window": 14
+      },
+      "short": {
+        "recordings": 4,
+        "suggested": 0,
+        "with_matching_window": 0
+      }
+    }
+  },
+  "additional": {
+    "recordings": 34,
+    "full_event_rescue": 14,
+    "outside_full_event_rescue": 20,
+    "unavailable_by_reason": {
+      "quality": 20
+    },
+    "recordings_with_local_windows": 2,
+    "recordings_with_at_least_one_matching_window": 2,
+    "recordings_with_first_window_matching": 2,
+    "windows": 4,
+    "windows_with_reference": 4,
+    "windows_agreeing_with_local_annotation_cadence": 4,
+    "by_reason": {
+      "quality": {
+        "recordings": 20,
+        "suggested": 2,
+        "with_matching_window": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "AIR_125_S01/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/2",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 24,
+          "end": 36,
+          "regions": 2,
+          "rate": 19.921875,
+          "strength": 0.6626500857864358,
+          "marks": 4,
+          "reference": 20.930232558139533,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S01/5",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/2",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/5",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/1",
+      "gate": "quality",
+      "seconds": 54,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/2",
+      "gate": "available",
+      "seconds": 54,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/3",
+      "gate": "available",
+      "seconds": 54,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/4",
+      "gate": "available",
+      "seconds": 54,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/5",
+      "gate": "available",
+      "seconds": 54,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/4",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/6",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S05/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S05/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 18,
+          "end": 30,
+          "regions": 4,
+          "rate": 25.78125,
+          "strength": 3.9658890222847534,
+          "marks": 5,
+          "reference": 24.32432432432434,
+          "within6": true
+        },
+        {
+          "start": 48,
+          "end": 60,
+          "regions": 4,
+          "rate": 24.609375,
+          "strength": 3.952066007732112,
+          "marks": 5,
+          "reference": 24.99999999999994,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S05/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 6,
+          "rate": 24.609375,
+          "strength": 5.072215102867035,
+          "marks": 5,
+          "reference": 24.324324324324323,
+          "within6": true
+        },
+        {
+          "start": 12,
+          "end": 24,
+          "regions": 6,
+          "rate": 24.609375,
+          "strength": 4.960301990421732,
+          "marks": 5,
+          "reference": 23.68421052631581,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S05/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 48,
+          "end": 60,
+          "regions": 5,
+          "rate": 25.78125,
+          "strength": 4.441842443695674,
+          "marks": 5,
+          "reference": 24.324324324324376,
+          "within6": true
+        },
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 5,
+          "rate": 24.609375,
+          "strength": 4.209905436784559,
+          "marks": 5,
+          "reference": 24.324324324324305,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S05/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 18,
+          "end": 30,
+          "regions": 4,
+          "rate": 23.4375,
+          "strength": 3.8684828149048367,
+          "marks": 5,
+          "reference": 23.076923076923066,
+          "within6": true
+        },
+        {
+          "start": 6,
+          "end": 18,
+          "regions": 4,
+          "rate": 26.953125,
+          "strength": 3.651004460952242,
+          "marks": 5,
+          "reference": 25.71428571428572,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S05/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S05/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/5",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/6",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S07/1",
+      "gate": "quality",
+      "seconds": 57,
+      "inspection": [
+        {
+          "start": 6,
+          "end": 18,
+          "regions": 5,
+          "rate": 25.78125,
+          "strength": 2.599161910639091,
+          "marks": 6,
+          "reference": 30,
+          "within6": true
+        },
+        {
+          "start": 30,
+          "end": 42,
+          "regions": 4,
+          "rate": 21.09375,
+          "strength": 2.616606492126366,
+          "marks": 4,
+          "reference": 24,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/2",
+      "gate": "quality",
+      "seconds": 56,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 5,
+          "rate": 23.4375,
+          "strength": 3.2384522929654755,
+          "marks": 5,
+          "reference": 23.076923076923126,
+          "within6": true
+        },
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 4,
+          "rate": 26.953125,
+          "strength": 2.7130723884309105,
+          "marks": 5,
+          "reference": 27.27272727272727,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/3",
+      "gate": "quality",
+      "seconds": 56.5,
+      "inspection": [
+        {
+          "start": 42,
+          "end": 54,
+          "regions": 6,
+          "rate": 25.78125,
+          "strength": 2.0446644107192697,
+          "marks": 5,
+          "reference": 23.076923076923126,
+          "within6": true
+        },
+        {
+          "start": 30,
+          "end": 42,
+          "regions": 3,
+          "rate": 22.265625,
+          "strength": 2.553758872144347,
+          "marks": 4,
+          "reference": 24,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/4",
+      "gate": "quality",
+      "seconds": 56.1,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 6,
+          "rate": 26.953125,
+          "strength": 3.1354259363699812,
+          "marks": 5,
+          "reference": 24,
+          "within6": true
+        },
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 4,
+          "rate": 28.125,
+          "strength": 3.1054959295539692,
+          "marks": 5,
+          "reference": 27.27272727272727,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/5",
+      "gate": "quality",
+      "seconds": 56.1,
+      "inspection": [
+        {
+          "start": 30,
+          "end": 42,
+          "regions": 5,
+          "rate": 21.09375,
+          "strength": 3.0305897647924587,
+          "marks": 5,
+          "reference": 22.2222222222222,
+          "within6": true
+        },
+        {
+          "start": 6,
+          "end": 18,
+          "regions": 4,
+          "rate": 25.78125,
+          "strength": 1.53325637326085,
+          "marks": 5,
+          "reference": 26.086956521739133,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/6",
+      "gate": "quality",
+      "seconds": 56.2,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 6,
+          "rate": 25.78125,
+          "strength": 3.524529824854258,
+          "marks": 5,
+          "reference": 22.222222222222257,
+          "within6": true
+        },
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 5,
+          "rate": 26.953125,
+          "strength": 2.838716513951131,
+          "marks": 5,
+          "reference": 27.27272727272727,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/7",
+      "gate": "quality",
+      "seconds": 56.4,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 6,
+          "rate": 28.125,
+          "strength": 2.0642204791706775,
+          "marks": 5,
+          "reference": 23.076923076923066,
+          "within6": true
+        },
+        {
+          "start": 6,
+          "end": 18,
+          "regions": 5,
+          "rate": 25.78125,
+          "strength": 2.28897959029357,
+          "marks": 5,
+          "reference": 25.352112676056333,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_400_S01/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/5",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/6",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/2",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/4",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/5",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/6",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": [
+        {
+          "start": 12,
+          "end": 24,
+          "regions": 4,
+          "rate": 22.265625,
+          "strength": 2.8489574495472056,
+          "marks": 5,
+          "reference": 23.68421052631579,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_400_S07/5",
+      "gate": "quality",
+      "seconds": 59.8,
+      "inspection": [
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 4,
+          "rate": 23.4375,
+          "strength": 2.481185244990823,
+          "marks": 4,
+          "reference": 23.684210526315784,
+          "within6": true
+        },
+        {
+          "start": 12,
+          "end": 24,
+          "regions": 3,
+          "rate": 16.40625,
+          "strength": 0.9713350123682877,
+          "marks": 4,
+          "reference": 22.50000000000002,
+          "within6": false
+        }
+      ]
+    },
+    {
+      "id": "AIR_400_S07/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/2",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/4",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/6",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/7",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/1",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/3",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/4",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/1",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/2",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/3",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/4",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/5",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/6",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/7",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S01/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S02/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S03/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S04/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S05/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S05/9",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S06/9",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_125_S07/8",
+      "gate": "quality",
+      "seconds": 56.8,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 6,
+          "rate": 23.4375,
+          "strength": 3.098645706814575,
+          "marks": 5,
+          "reference": 22.2222222222222,
+          "within6": true
+        },
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 5,
+          "rate": 26.953125,
+          "strength": 3.2848729669499765,
+          "marks": 5,
+          "reference": 27.27272727272727,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_125_S07/9",
+      "gate": "quality",
+      "seconds": 55.3,
+      "inspection": [
+        {
+          "start": 36,
+          "end": 48,
+          "regions": 6,
+          "rate": 22.265625,
+          "strength": 2.588875129384495,
+          "marks": 5,
+          "reference": 23.076923076923066,
+          "within6": true
+        },
+        {
+          "start": 0,
+          "end": 12,
+          "regions": 5,
+          "rate": 26.953125,
+          "strength": 3.4777043991797703,
+          "marks": 6,
+          "reference": 27.27272727272727,
+          "within6": true
+        }
+      ]
+    },
+    {
+      "id": "AIR_400_S01/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S01/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S02/9",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S03/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S04/9",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/8",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S05/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S06/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S07/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S08/9",
+      "gate": "available",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S09/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/8",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    },
+    {
+      "id": "AIR_400_S10/9",
+      "gate": "quality",
+      "seconds": 60,
+      "inspection": []
+    }
+  ]
+}
