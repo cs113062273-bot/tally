@@ -27,6 +27,9 @@ try {
   await page.getByRole('figure', { name: 'Enhanced motion' }).getByRole('combobox').selectOption('1');
   assert.notEqual(await canvas.evaluate(node => node.toDataURL()), raw, 'Changing gain must render a different frame');
   assert.ok(await clip.isVisible(), 'The original recording stays visible');
+  await button('Frame edge').click();
+  assert.equal(await canvas.count(), 0);
+  await button('Enhance').click();
   await button('Recount by hand').click();
   assert.equal(await canvas.count(), 0, 'Independent tally hides enhanced and model evidence');
   await clip.evaluate(video => { video.currentTime = 2; });

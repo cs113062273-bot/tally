@@ -194,7 +194,10 @@ export function Measure() {
             <h2>Video</h2>
             <div className="layer-tabs" role="group" aria-label="Video overlay">
               {LAYERS.filter(([id]) => id !== 'reliability' || !withheld).map(([id, label]) => (
-                <button key={id} type="button" aria-pressed={layer === id} onClick={() => setLayer(id)}>{label}</button>
+                <button key={id} type="button" aria-pressed={!enhancedField && layer === id} onClick={() => {
+                  setEnhanced(false);
+                  setLayer(id);
+                }}>{label}</button>
               ))}
               {res?.preview && <button type="button" className="enhance-toggle" aria-pressed={enhanced} onClick={() => setEnhanced(!enhanced)}>Enhance</button>}
             </div>
