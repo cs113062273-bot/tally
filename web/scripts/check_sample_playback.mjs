@@ -154,6 +154,13 @@ try {
     assert.equal(overlays.length, 2);
     assert.notEqual(overlays[0], overlays[1]);
     if (pair.includes('shake') && process.env.TALLY_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.TALLY_SCREENSHOT_DIR, 'tally-compare.png'), fullPage: true });
+    if (pair.includes('shake')) {
+      await slider.fill('59.5');
+      await page.waitForFunction(() => [...document.querySelectorAll('video')].every(v => !v.seeking));
+      await page.getByRole('button', { name: 'Play both' }).click();
+      await page.waitForFunction(() => [...document.querySelectorAll('video')].every(v => v.paused && v.currentTime === 60));
+      assert.equal(await slider.inputValue(), '60');
+    }
   }
 
   await page.getByRole('link', { name: 'Count', exact: true }).click();

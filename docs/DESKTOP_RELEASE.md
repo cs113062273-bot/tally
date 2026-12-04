@@ -25,6 +25,8 @@ The 195-recording replay used the frozen v6 point model and the motion, visibili
 
 No manual observations were included in the replay. There were **zero completed manual assessments** in these data. The scripted browser checks exercise the interface and its same-minute workflow. Actual operator errors, time savings and comprehension were not measured.
 
+In a scripted run on one synthetic recording, the sequential software workflow took 110.39 s and the alongside workflow took 60.45 s, with identical full-precision worker results. The test script supplied the marks. This measures overlapping analysis and playback time in the software.
+
 ## Motion separation and fast candidates
 
 The deployed guard compares the emitted waveform to horizontal, vertical, radial and tangential margin references. It uses phase consistency, narrow-band motion amplitude and residual prediction error across overlapping windows. The release UI shows those measurements alongside the time-aligned trace. It also shows the shipped arbiter's candidates, relative spectral power, weighted spatial support and model score. Anatomical region markers are placed by the operator. Their traces use independent display scales.

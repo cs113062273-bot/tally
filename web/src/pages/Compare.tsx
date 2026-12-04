@@ -27,6 +27,16 @@ export function Compare() {
     for (const video of [first.current, second.current]) if (video) video.currentTime = position;
     setTime(position);
   };
+  const syncTime = (position: number) => {
+    if (position >= COUNT_SECONDS) {
+      for (const video of [first.current, second.current]) {
+        if (!video) continue;
+        video.pause();
+        if (video.currentTime !== COUNT_SECONDS) video.currentTime = COUNT_SECONDS;
+      }
+    }
+    setTime(Math.min(position, COUNT_SECONDS));
+  };
   const pair = selected === null ? null : pairs[selected];
   const entries = pair?.ids.map(id => samples.find(sample => sample.id === id));
   return <main className="shell measure comparison">
@@ -55,7 +65,7 @@ export function Compare() {
         <input type="range" aria-label="Seek both recordings" min="0" max={COUNT_SECONDS} step="0.1" value={time}
           onChange={event => seek(event.currentTarget.valueAsNumber)} /></label>
       <div className="compare-grid" key={selected}>
-        <CompareRecording sample={entries[0]} videoRef={first} time={time} layer={layer} seek={seek} onTime={setTime} />
+        <CompareRecording sample={entries[0]} videoRef={first} time={time} layer={layer} seek={seek} onTime={syncTime} />
         <CompareRecording sample={entries[1]} videoRef={second} time={time} layer={layer} seek={seek} />
       </div>
     </>}
@@ -76,7 +86,7 @@ function CompareRecording({ sample, videoRef, time, layer, seek, onTime }: {
     <h2>{sample.title}</h2>
     <div className="compare-top">
       <div className="viewer live" style={{ aspectRatio: `${size.W} / ${size.H}` }}>
-        <video ref={videoRef} playsInline muted onTimeUpdate={onTime ? event => onTime(Math.min(COUNT_SECONDS, event.currentTarget.currentTime)) : undefined} />
+        <video ref={videoRef} playsInline muted onTimeUpdate={onTime ? event => onTime(event.currentTarget.currentTime) : undefined} />
         {result && map && layer !== 'original' && <>
           <HeatOverlay heat={map.motion} gh={result.gh} gw={result.gw} W={size.W} H={size.H}
             cell={result.evidence.cell} bcells={result.evidence.blockCells} mode={layer} scale={MOTION_SCALE} />
