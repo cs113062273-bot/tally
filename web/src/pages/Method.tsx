@@ -113,7 +113,7 @@ export function Method() {
       <section className="why">
         <h2>When to recount</h2>
         <p>Tally asks for a recount when the range is wide, crosses the age cut-off, or when a faster rhythm is detected.
-          A below-cut-off result requires a full-minute manual tally inside the estimated range. For infants under two months,
+          When both counts are below the cut-off, check a fresh minute before relying on that result. For infants under two months,
           an elevated reading calls for a new full-minute manual count.</p>
       </section>
     </main>

@@ -2,13 +2,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Models } from '../engine/estimator';
 import type { FromWorker, Snapshot, ToWorker } from '../engine/worker';
-import { countCameras, FS, frameSize, Grabber, openCamera, QualityMeter, sampleVideo, type Facing } from './capture';
+import { countCameras, FS, frameSize, Grabber, openCamera, QualityMeter, sampleVideo, VIDEO_PIXELS_UNAVAILABLE, type Facing } from './capture';
+import { CameraSampling } from './cameraSampling';
+import type { CameraInput, CameraMessage } from './camera.worker';
 import type { AgeBand } from './clinical';
 
 export type Source = 'camera' | 'file';
 export type Phase = 'idle' | 'loading' | 'ready' | 'counting' | 'analyzing' | 'done' | 'error';
 export const COUNT_SECONDS = 60;
 const MIN_SECONDS = 15;
+const WORKER_TIMEOUT_MS = 25_000;
+type TrackProcessor = new (options: { track: MediaStreamTrack; maxBufferSize: number }) => { readable: ReadableStream<VideoFrame> };
 
 /** Entry of public/samples/samples.json (and the optional, git-ignored samples.local.json). */
 export interface SampleEntry {
@@ -49,11 +53,12 @@ function loadVideo(video: HTMLVideoElement, src: string, signal?: AbortSignal) {
     video.addEventListener('loadeddata', loaded);
     video.addEventListener('error', failed);
     signal?.addEventListener('abort', failed, { once: true });
+    video.preload = 'auto';
     video.src = src;
   });
 }
 
-type Run = { cancelled: boolean; cleanup?: () => void };
+type Run = { cancelled: boolean; cleanup?: () => void; workerTimer?: number };
 
 export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
   const [s, setS] = useState<MeasureState>(initial);
@@ -68,6 +73,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
   const releaseWake = () => { wake.current?.release().catch(() => {}); wake.current = null; };
   const stopRun = useCallback(() => {
     run.current.cancelled = true;
+    window.clearTimeout(run.current.workerTimer);
     run.current.cleanup?.();
     releaseWake();
   }, []);
@@ -82,16 +88,26 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         worker.current = null;
         setS((p) => ({ ...p, phase: 'error', error: message }));
       };
+      const watch = () => {
+        window.clearTimeout(run.current.workerTimer);
+        run.current.workerTimer = window.setTimeout(() => fail('Analysis timed out. Retry or count by hand.'), WORKER_TIMEOUT_MS);
+      };
       w.onerror = (ev) => { ev.preventDefault(); fail('The analysis worker stopped. Try counting again or reload this page.'); };
       w.onmessageerror = () => fail('The analysis result could not be read. Try counting again.');
       w.onmessage = (ev: MessageEvent<FromWorker>) => {
         if (worker.current !== w) return;
         const m = ev.data;
-        if (m.type === 'progress') acked.current = m.t;
-        else if (m.type === 'final') { stopRun(); setS((p) => ({ ...p, phase: 'done', result: m.snap })); }
+        if (m.type === 'progress') { acked.current = m.t; watch(); }
+        else if (m.type === 'final') {
+          stopRun();
+          w.terminate();
+          worker.current = null;
+          setS((p) => ({ ...p, phase: 'done', result: m.snap }));
+        }
         else if (m.type === 'error') fail('Analysis stopped. Try again.');
       };
       worker.current = w;
+      watch();
     }
     return worker.current;
   }, [stopRun]);
@@ -164,19 +180,18 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     }
   }, [beginInput, videoRef]);
 
-  const openFile = useCallback(async (file: File, signal: AbortSignal, sample: MeasureState['sample'] = null) => {
+  const openVideo = useCallback(async (url: string, fileName: string, signal: AbortSignal, sample: MeasureState['sample'] = null) => {
     const v = videoRef.current!;
-    objectUrl.current = URL.createObjectURL(file);
     v.muted = true;
     try {
-      await loadVideo(v, objectUrl.current, signal);
+      await loadVideo(v, url, signal);
       if (signal.aborted) return;
       if (v.duration < MIN_SECONDS) throw new Error('short');
       if (!Number.isFinite(v.duration) || v.videoWidth < 64 || v.videoHeight < 64) throw new Error('invalid');
       v.pause();
       v.currentTime = 0;
       const frames = Math.min(COUNT_SECONDS, Math.floor(v.duration)) * FS;
-      setS({ ...initial, phase: 'ready', source: 'file', fileName: file.name, sample, T: frames });
+      setS({ ...initial, phase: 'ready', source: 'file', fileName, sample, T: frames });
       return frames;
     } catch (e) {
       if (signal.aborted) return;
@@ -190,7 +205,12 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     }
   }, [videoRef]);
 
-  const chooseFile = useCallback((file: File) => openFile(file, beginInput()), [openFile, beginInput]);
+  const chooseFile = useCallback((file: File) => {
+    const signal = beginInput();
+    const url = URL.createObjectURL(file);
+    objectUrl.current = url;
+    return openVideo(url, file.name, signal);
+  }, [openVideo, beginInput]);
 
   const runCount = useCallback(async (source: Source, T: number, separateDecoder: boolean) => {
     const v = videoRef.current;
@@ -201,10 +221,15 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     const token: Run = { cancelled: false };
     run.current = token;
     acked.current = 0;
-    post({ type: 'start', H, W, T, models: sampleModels.current ?? undefined });
-    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null }));
-    const send = (k: number, input = v) => {
-      const gray = g.grab(input);
+    try {
+      post({ type: 'start', H, W, T, models: sampleModels.current ?? undefined });
+    } catch {
+      stopWorker();
+      setS((p) => ({ ...p, phase: 'error', error: 'Analysis could not start. Retry or count by hand.' }));
+      return;
+    }
+    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null, hints: initial.hints }));
+    const send = (k: number, gray: Float32Array) => {
       qm.update(gray);
       post({ type: 'frame', gray }, [gray.buffer]);
       const hints = { dark: qm.dark, moving: source === 'camera' && qm.moving };
@@ -216,11 +241,8 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         if (token.cancelled) void lock.release().catch(() => {});
         else wake.current = lock;
       }).catch(() => {});
-      let origin: number | undefined;
-      let lastCallback: number | undefined;
-      let k = 0;
-      let frame = 0;
       let watchdog = 0;
+      let releaseCapture = () => {};
       const fail = (error: string) => {
         stopWorker();
         setS((p) => ({ ...p, phase: 'error', error }));
@@ -229,37 +251,97 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       const onVisibility = () => {
         if (document.hidden) fail('Counting stopped because the tab was hidden. Keep this tab in view for the whole minute.');
       };
+      const track = stream.current?.getVideoTracks()[0];
+      token.cleanup = () => {
+        releaseCapture();
+        window.clearTimeout(watchdog);
+        document.removeEventListener('visibilitychange', onVisibility);
+        track?.removeEventListener('ended', timingError);
+      };
+      const resetWatchdog = (finished = false) => {
+        window.clearTimeout(watchdog);
+        if (!finished) watchdog = window.setTimeout(timingError, 1000);
+      };
+      track?.addEventListener('ended', timingError, { once: true });
+      document.addEventListener('visibilitychange', onVisibility);
+      const Processor = (window as Window & { MediaStreamTrackProcessor?: TrackProcessor }).MediaStreamTrackProcessor;
+      if (track && Processor && typeof OffscreenCanvas !== 'undefined') {
+        const clone = track.clone();
+        let capture: Worker | undefined;
+        try {
+          // The bridge forwards native frames to the worker. Buffer a brief UI stall before dropping any.
+          const { readable } = new Processor({ track: clone, maxBufferSize: 24 });
+          const reader = readable.getReader();
+          releaseCapture = () => {
+            clone.stop();
+            void reader.cancel().catch(() => {});
+            capture?.terminate();
+          };
+          capture = new Worker(new URL('./camera.worker.ts', import.meta.url), { type: 'module' });
+          capture.onmessage = ({ data }: MessageEvent<CameraMessage>) => {
+            if (token.cancelled) return;
+            if (data.type === 'interrupted') {
+              if (data.reason === VIDEO_PIXELS_UNAVAILABLE) fail(data.reason);
+              else timingError();
+              return;
+            }
+            send(data.index, data.gray);
+            resetWatchdog(data.index + 1 === T);
+          };
+          capture.onerror = (event) => { event.preventDefault(); timingError(); };
+          capture.onmessageerror = timingError;
+          capture.postMessage({ type: 'start', width: W, height: H, frames: T } satisfies CameraInput);
+          const captureWorker = capture;
+          void (async () => {
+            try {
+              while (!token.cancelled) {
+                const { value: frame, done } = await reader.read();
+                if (done) {
+                  if (!token.cancelled) timingError();
+                  return;
+                }
+                if (token.cancelled) { frame.close(); return; }
+                try {
+                  captureWorker.postMessage({ type: 'frame', frame } satisfies CameraInput, [frame]);
+                } catch (error) {
+                  frame.close();
+                  throw error;
+                }
+              }
+            } catch {
+              if (!token.cancelled) timingError();
+            } finally {
+              reader.releaseLock();
+            }
+          })();
+          resetWatchdog();
+          return;
+        } catch {
+          releaseCapture();
+          clone.stop();
+        }
+      }
       if (!v.requestVideoFrameCallback) {
         fail('This browser cannot time live camera frames. Use a video file or a current browser.');
         return;
       }
-      token.cleanup = () => {
-        v.cancelVideoFrameCallback(frame);
-        window.clearTimeout(watchdog);
-        document.removeEventListener('visibilitychange', onVisibility);
-      };
+      const sampler = new CameraSampling(T);
+      let frame = 0;
+      releaseCapture = () => v.cancelVideoFrameCallback(frame);
       const tick: VideoFrameRequestCallback = (_now, { mediaTime }) => {
         if (token.cancelled) return;
-        const now = performance.now();
-        if (lastCallback !== undefined && now - lastCallback > 250) { timingError(); return; }
-        lastCallback = now;
-        origin ??= mediaTime;
-        const elapsed = mediaTime - origin;
-        const due = (k + 1) / FS;
-        if (elapsed + 1e-6 >= due) {
-          // The estimator assumes an evenly sampled series. Never fill a missed slot with a duplicate frame.
-          if (elapsed >= due + 1 / FS) { timingError(); return; }
-          try { send(k++); } catch { timingError(); return; }
+        try {
+          sampler.push(mediaTime, () => g.grab(v), send);
+        } catch (error) {
+          if (error instanceof Error && error.message === VIDEO_PIXELS_UNAVAILABLE) fail(error.message);
+          else timingError();
+          return;
         }
-        window.clearTimeout(watchdog);
-        if (k < T) {
-          watchdog = window.setTimeout(timingError, 1000);
-          frame = v.requestVideoFrameCallback(tick);
-        }
+        resetWatchdog(sampler.done);
+        if (!sampler.done) frame = v.requestVideoFrameCallback(tick);
       };
-      document.addEventListener('visibilitychange', onVisibility);
       frame = v.requestVideoFrameCallback(tick);
-      watchdog = window.setTimeout(timingError, 1000);
+      resetWatchdog();
     } else {
       // Give the worker a private seek cursor while the visible video runs at the operator's pace.
       const decoder = separateDecoder ? document.createElement('video') : v;
@@ -272,14 +354,14 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
         }
         await sampleVideo(decoder, 0, T, async (k) => {
           while (k - acked.current > 20 && !token.cancelled) await new Promise((r) => setTimeout(r, 15));
-          if (!token.cancelled) send(k, decoder);
+          if (!token.cancelled) send(k, g.grab(decoder));
         }, token);
-      } catch {
+      } catch (error) {
         if (!token.cancelled) {
-          token.cancelled = true;
-          releaseWake();
-          post({ type: 'cancel' });
-          setS((p) => ({ ...p, phase: 'error', error: 'The video stopped decoding. Try an MP4 (H.264) or WebM recording.' }));
+          stopWorker();
+          const message = error instanceof Error && error.message === VIDEO_PIXELS_UNAVAILABLE
+            ? error.message : 'The video stopped decoding. Try an MP4 (H.264) or WebM recording.';
+          setS((p) => ({ ...p, phase: 'error', error: message }));
         }
       } finally {
         if (decoder !== v) {
@@ -294,16 +376,43 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     if (s.source) void runCount(s.source, s.T, separateDecoder);
   };
 
+  const startManualCamera = () => {
+    const track = stream.current?.getVideoTracks()[0];
+    if (s.source !== 'camera' || !track || track.readyState !== 'live') return;
+    stopWorker();
+    const token: Run = { cancelled: false };
+    run.current = token;
+    const started = performance.now();
+    const fail = () => {
+      stopRun();
+      setS((p) => ({ ...p, phase: 'error', error: 'Observation interrupted. Start a new minute.' }));
+    };
+    const onVisibility = () => { if (document.hidden) fail(); };
+    const timer = window.setInterval(() => {
+      const t = Math.min(s.T, Math.floor((performance.now() - started) * FS / 1000));
+      if (t >= s.T) stopRun();
+      setS((p) => ({ ...p, t, phase: t >= s.T ? 'done' : 'counting' }));
+    }, 100);
+    token.cleanup = () => {
+      window.clearInterval(timer);
+      track.removeEventListener('ended', fail);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+    track.addEventListener('ended', fail, { once: true });
+    document.addEventListener('visibilitychange', onVisibility);
+    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null }));
+  };
+
   const chooseSample = useCallback(async (entry: SampleEntry) => {
     const signal = beginInput();
     try {
-      const [vid, mod] = await Promise.all([
-        fetch(`samples/${entry.file}`, { signal }).then((r) => { if (!r.ok) throw new Error('missing'); return r.blob(); }),
-        entry.models ? fetch(`samples/${entry.models}`, { signal }).then((r) => { if (!r.ok) throw new Error('missing'); return r.json(); }) : Promise.resolve(null),
-      ]);
+      const mod = entry.models ? await fetch(`samples/${entry.models}`, { signal }).then((r) => {
+        if (!r.ok) throw new Error('missing');
+        return r.json();
+      }) : null;
       if (signal.aborted) return;
       sampleModels.current = mod as Models | null;
-      const frames = await openFile(new File([vid], `Sample · ${entry.title}`, { type: 'video/mp4' }), signal, entry);
+      const frames = await openVideo(`samples/${entry.file}`, `Sample · ${entry.title}`, signal, entry);
       if (!frames || !entry.exampleAge || signal.aborted) return;
       void videoRef.current?.play().catch(() => {});
       void runCount('file', frames, true);
@@ -311,19 +420,23 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       if (signal.aborted) return;
       setS({ ...initial, phase: 'error', error: 'The sample video could not be loaded. Check the connection and try again.' });
     }
-  }, [beginInput, openFile, runCount, videoRef]);
+  }, [beginInput, openVideo, runCount, videoRef]);
 
   const reset = useCallback(() => {
-    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null }));
+    if (s.source === 'camera' && !stream.current?.getVideoTracks().some((track) => track.readyState === 'live')) {
+      void chooseCamera(s.facing);
+      return;
+    }
+    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null, hints: initial.hints }));
     const v = videoRef.current;
     if (v && s.source === 'file') {
       v.pause();
       v.playbackRate = 1;
       v.currentTime = 0;
     }
-  }, [s.source, videoRef]);
+  }, [chooseCamera, s.facing, s.source, videoRef]);
 
   useEffect(() => () => { input.current?.abort(); stopWorker(); stopCamera(); clearFile(); }, [stopWorker]);
 
-  return { s, chooseCamera, chooseFile, chooseSample, clearSource, start, cancel, reset };
+  return { s, chooseCamera, chooseFile, chooseSample, clearSource, start, startManualCamera, cancel, reset };
 }

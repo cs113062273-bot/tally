@@ -5,7 +5,7 @@
 The WHO IMCI assessment uses a one-minute breath count to check for fast breathing in children with cough or difficult
 breathing. Across studies, a median of 39% of manual counts by non-physician health workers fell within ±2 breaths/min
 of a reference (Khan et al. 2022). Tally estimates a rate on the device while an operator counts, or lets the operator
-replay a recording. A below-cut-off result requires a full-minute manual tally inside the automated range.
+replay a recording. Agreement below the cut-off on the same observation calls for a fresh minute.
 
 | | Result |
 |---|---|
@@ -47,9 +47,13 @@ When movement obscures the count, **Save manual tally** keeps your tally while t
 With a local recording, **Count by hand alongside Tally** plays the measured segment while the worker analyses its
 own copy of the same video stream. With a live camera, mark breaths during the same capture window. The estimate
 and trace stay hidden until the manual count is ready to compare. The live stream has no replay.
-Shorter clips can show a rate estimate when the motion check passes. A full minute is required for the age-based result.
-Use **Breaths are hard to see** to record an unresolved manual review. A manual tally outside the automated range
-keeps a below-cut-off result unresolved, even if both estimates fall below the age cut-off.
+Use **Count by hand only** to record a tally independently of the estimate. For video review, **Motion** and **Frame edge**
+show measured displacement in the current five-second window. **Reliability** shows whole-clip model weights.
+Under **Regional traces**, mark the chest and belly to compare local model-supported signals with the frame edge.
+Clips of 20–59 seconds can show a rate when the motion and quality checks pass. A full minute is required to apply an age cut-off.
+The visibility check withholds the estimate when most frames are very dark or essentially flat.
+Use **Breaths are hard to see** to record an unresolved manual review. Agreement on a low reading from the same
+recording prompts a fresh observation.
 An elevated reading for an infant under 2 months prompts another full minute of new observation and manual counting.
 [WHO young-infant chart booklet](https://www.who.int/publications/i/item/9789241516365).
 

@@ -63,8 +63,8 @@ The 5% missed-fast-breathing target was not met (3/42 = 7.1%). A recount is
 not a correct positive diagnosis. Range coverage is empirical on these sets,
 not a guarantee for new devices, sites, children or motion conditions.
 
-The current app requires a full-minute manual tally inside the automated range for a below-cut-off
-result. It prompts a fresh full-minute manual observation after an elevated reading in infants under
+Agreement below the cut-off on the same observation keeps the result open for a fresh observation.
+The app prompts a fresh full-minute manual observation after an elevated reading in infants under
 2 months. [WHO young-infant chart booklet](https://www.who.int/publications/i/item/9789241516365).
 The replay holds all three historical misses for review. For all three, a low integer tally could also
 agree with the incorrect estimate because both counts use the same visible motion. The

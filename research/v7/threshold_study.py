@@ -34,7 +34,7 @@ MODES = ('range_only', 'credible_veto', 'credible_threshold', 'retained_speciali
 
 def inputs(scope, data):
     files = sorted(WORK.glob(f'{scope}_*.jsonl'))
-    files = [fn for fn in files if not fn.name.endswith('.running.jsonl')]
+    files = [fn for fn in files if fn.stem.removeprefix(f'{scope}_').isdigit()]
     lines = [json.loads(line) for fn in files for line in fn.read_text(encoding='utf-8').splitlines()]
     if not lines:
         return None, None

@@ -15,6 +15,8 @@ shake. The app reports the authored interval-based frequency and the number of s
 On **Camera shake**, the frame-motion check withholds the automated reading. The same check runs on ordinary uploaded
 videos and camera recordings. A manual tally can still be saved.
 
+[Reviewed source and run instructions](https://github.com/cs113062273-bot/tally/tree/216c82f209f6eb37f8a5f89aaf63046a99538deb).
+
 ## Method
 
 The browser samples chest and abdominal motion at 10 Hz. Overlapping Lucas–Kanade blocks track displacement and intensity.
@@ -32,15 +34,15 @@ The same dominant motion can defeat a human and an automated estimate. By rerunn
 Seven lacked such a candidate. Local waveforms recover four of the seven missing candidates in the original TypeScript
 front end. A matched ranker ablation also improved Recall@1 from 76.6% to 80.3% on the Dhaka development videos by
 preserving candidate context and ranking actual count errors. Spatial flow derivatives rejected pure translation in
-an analytic check and still produced serious errors on perturbed infant clips. A follow-up [threshold study](../results/v7/threshold_study/README.md)
+an analytic check and still produced serious errors on perturbed infant clips. A follow-up [threshold study](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/v7/threshold_study/README.md)
 separates which waveform to count from whether a competing fast rhythm deserves attention. The earlier hybrid's loss
 from 17 to eight correct direct elevations came from wider intervals. Point-estimate swaps alone retained all ten
 lost cases. The follow-up reached 21/42 correct direct elevations and 4.53/min MAE on the same 137 development clips,
 with 0/95 false direct elevations. The fixed motion screens still produced false alerts. The study publishes
 candidate ranks, threshold calls and calibration rows for independent analysis.
-The [disjoint raw-frame check](../results/raw_frame_check/README.md) reproduced 4/6 correct direct elevations on 22
+The [disjoint raw-frame check](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/raw_frame_check/README.md) reproduced 4/6 correct direct elevations on 22
 Dhaka clips. The routed candidate's paired MAE interval included zero, so the strength of the improvement remains uncertain.
-The app uses the evaluated v6 release. [Candidate-generation report](../results/v7/RANKER_ABLATION_REPORT.md).
+The app uses the evaluated v6 release. [Candidate-generation report](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/v7/RANKER_ABLATION_REPORT.md).
 
 ## Evaluation
 
@@ -53,7 +55,7 @@ All clinical decision denominators include unresolved results.
 | Frozen external VEP stage 1, all 332 children | MAE 6.59 (5.21–8.01). 12 of 84 fast-breathing children were called below the cut-off |
 | VEP stage 2, 195 children in two sites reserved from fitting and rule selection | MAE 4.67 (3.44–6.03) and 91.3% empirical coverage for the 90% range. Historical v6 called 8 of 42 fast-breathing children fast, missed 3 and held 31 for review |
 | Manual-confirmation policy replay before the motion check, same 195 predictions with no manual input | 8 elevated estimates, zero below-cut-off calls, 187 unresolved (95.9%). All three historical misses require a tally |
-| Motion check, 48 preselected AIR recordings with controlled perturbations or clean counterparts | At 50/min, false elevations fell from 18 to 1. All eight clean controls were retained. The guard also retained all four correct direct elevations in the 137 Dhaka development recordings. [Evaluation](../results/motion_guard/README.md) |
+| Motion check, 48 preselected AIR recordings with controlled perturbations or clean counterparts | At 50/min, false elevations fell from 18 to 1. All eight clean controls were retained. The guard also retained all four correct direct elevations in the 137 Dhaka development recordings. [Evaluation](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/motion_guard/README.md) |
 
 Stage 1 preceded VEP development. Stage 2 used 137 children at the Dhaka site to choose and calibrate the rule. The two
 stage-2 sites had already been scored in stage 1, and three eventual test clips were inspected in exploratory failure
@@ -63,11 +65,11 @@ exact McNemar p-value of 0.0625.
 EfficientPhys was re-run on the same folds with a smaller batch and shorter schedule than the published baseline.
 On the 341 common clips, Tally had lower MAE using annotated breath counts. The paired interval included zero using
 the official FFT reference. We kept v6 after v7 improved VEP development MAE but exceeded the pre-specified AIR
-regression limit. [Evaluation and reproduction](../README.md#evaluation).
+regression limit. [Evaluation and reproduction](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/README.md#evaluation).
 
 In a scripted Chrome run on the same synthetic recording, the sequential workflow took 88.76 s and the alongside
 workflow took 60.17 s. The full-precision worker estimate and range matched. This measures software waiting time.
-[Desktop browser workflow checks](../results/browser_review_policy/desktop.json).
+[Desktop browser workflow checks](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/results/browser_review_policy/desktop.json).
 
 ## Who benefits, and who could be harmed
 
@@ -91,4 +93,4 @@ AIR-400 and the baseline code are from Song et al. (WACV 2026). VEP is from Khan
 Mendeley Data doi:10.17632/72dd3rkttf.2 (CC BY 4.0). The age cut-offs use WHO IMCI guidance.
 Claude (Anthropic) and Codex (OpenAI) assisted with code, debugging, evaluation tooling and writing. OpenAI ImageGen
 generated the synthetic mannequin still. The demonstration uses local Kokoro narration.
-Full attribution and model terms are in [Data and licences](../DATA_AND_LICENSES.md).
+Full attribution and model terms are in [Data and licences](https://github.com/cs113062273-bot/tally/blob/216c82f209f6eb37f8a5f89aaf63046a99538deb/DATA_AND_LICENSES.md).

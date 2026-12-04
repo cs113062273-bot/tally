@@ -18,7 +18,12 @@ export interface Safety { hFast?: Record<string, number>; tau?: number; motionOb
 
 export const motionVerdict: Verdict = {
   kind: 'motion', title: 'Movement obscured the count',
-  detail: 'Steady the camera before trying again. Recount by hand if the breaths are visible.',
+  detail: 'Frame-edge motion matched the estimate. Steady the camera or count by hand.',
+};
+
+export const insufficientMotionVerdict: Verdict = {
+  kind: 'recount', title: 'Estimate withheld',
+  detail: 'Too little footage to check for movement. Use a longer recording or count by hand.',
 };
 
 export function readCount(band: AgeBand, rr: number, hw90: number, ok: boolean, safety: Safety = {}): Verdict {
@@ -68,7 +73,10 @@ export function verifyReading(
       if (manual < range.low || manual > range.high) {
         return { kind: 'recount', title: 'Counts disagree', detail: 'The manual tally falls outside the estimated range.' };
       }
-      return { kind: 'normal', title: 'Both counts below the cut-off', detail: `The manual tally and the automated range are below ${threshold}/min.` };
+      return {
+        kind: 'repeat', title: 'Counts agree · observe again',
+        detail: 'Both counts used the same observation. Check a fresh minute before relying on a low result.',
+      };
     }
   }
   if (automated.kind === 'normal') {

@@ -17,68 +17,13 @@ const phantom = join(temp, 'pilot-motion.mp4');
 const files = ['public/samples/phantom-calm.mp4', 'public/samples/phantom-fast.mp4', phantom].map((file) => resolve(file));
 const modes = ['manual', 'sequential', 'alongside'];
 const instructions = {
-  manual: 'Watch the movement and mark each breath. Confirm your tally after the minute ends.',
+  manual: 'Choose “Count by hand only”, play the clip, and mark each breath. Save your tally when the minute ends.',
   sequential: 'Start the analysis, then choose “Recount by hand” and play the clip. Mark each breath and compare the tally at the end.',
   alongside: 'Choose “Count by hand alongside Tally”. Mark each breath and compare the tally at the end.',
 };
 const rows = [];
 const output = join(tmpdir(), `tally-reader-${slot}-${Date.now()}.json`);
 let browser;
-
-function manualPage() {
-  return `<!doctype html><html lang="en"><title>Tally reader pilot · Manual</title>
-    <style>
-      body { margin: 40px auto; max-width: 1120px; background: #f1f5f4; font: 16px system-ui; color: #0f2328 }
-      main { display: grid; grid-template-columns: 2fr 1fr; gap: 28px }
-      video { width: 100%; border-radius: 12px } button { padding: 10px; margin: 4px }
-    </style>
-    <h1>Count by hand</h1><main>
-    <video src="pilot-input.mp4" preload="auto" playsinline muted></video>
-    <div><p>Watch the movement and mark each breath. Confirm your tally after the minute ends.</p>
-    <p>Age band: 2–11 months · cut-off: 50/min</p>
-    <p id="tally" role="status">0 marked</p><p id="clock">0 / 60 s</p>
-    <button id="start" disabled>Play from start</button><button id="mark" disabled>Mark a breath</button>
-    <button id="undo" disabled>Undo mark</button><button id="done" disabled>Confirm tally</button>
-    <button id="unclear" disabled>Breaths are hard to see</button></div></main>
-    <script>
-      const video = document.querySelector('video');
-      const { start, mark, undo, done, unclear, tally, clock } = Object.fromEntries(
-        ['start', 'mark', 'undo', 'done', 'unclear', 'tally', 'clock'].map(id => [id, document.getElementById(id)]));
-      const marks = [];
-      let began;
-      video.addEventListener('loadeddata', () => { start.disabled = false; }, { once: true });
-      if (video.readyState >= 2) start.disabled = false;
-      function show() {
-        tally.textContent = marks.length + ' marked';
-        undo.disabled = !marks.length;
-      }
-      function tick() {
-        clock.textContent = Math.min(Math.floor(video.currentTime), 60) + ' / 60 s';
-        if (video.currentTime < 60) requestAnimationFrame(tick);
-        else { video.pause(); mark.disabled = true; done.disabled = !marks.length; }
-      }
-      start.onclick = async () => {
-        began = performance.now();
-        await video.play();
-        start.disabled = true;
-        mark.disabled = false;
-        unclear.disabled = false;
-        tick();
-      };
-      mark.onclick = () => {
-        if (video.currentTime >= 60 || video.currentTime <= 0) return;
-        if (!marks.length || video.currentTime - marks.at(-1) >= 0.25) marks.push(video.currentTime);
-        show();
-      };
-      undo.onclick = () => { marks.pop(); show(); if (video.currentTime >= 60) done.disabled = !marks.length; };
-      function finish(count) {
-        video.pause();
-        window.trial = { elapsed_s: (performance.now() - began) / 1000, marks: count };
-      }
-      done.onclick = () => finish(marks.length);
-      unclear.onclick = () => finish(null);
-    </script>`;
-}
 
 try {
   execFileSync('python', ['../research/scripts/make_phantom.py', phantom, '--size', '640x360', '--rate', '51',
@@ -95,50 +40,41 @@ try {
     const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' });
     const heading = `Reader pilot · Trial ${i + 1} of 3`;
     let observation;
-    await page.route('**/pilot-input.mp4', (route) => route.fulfill({ path: file, contentType: 'video/mp4' }));
     await page.goto(source);
-    if (mode === 'manual') {
-      await page.setContent(manualPage());
-      await page.waitForFunction(() => !document.querySelector('#start').disabled);
-      if (!setup) {
-        await page.waitForFunction(() => window.trial, undefined, { timeout: 300000 });
-        observation = await page.evaluate(() => window.trial);
+    await page.setInputFiles('#file-input', {
+      name: 'Pilot recording.mp4', mimeType: 'video/mp4', buffer: readFileSync(file),
+    });
+    await button(/2–11 mo/).click();
+    const startName = {
+      manual: 'Count by hand only', sequential: 'Start counting for 60 s', alongside: 'Count by hand alongside Tally',
+    }[mode];
+    await button(startName).waitFor();
+    await page.evaluate(({ heading, instruction, startName }) => {
+      const banner = document.createElement('p');
+      banner.textContent = `${heading}. ${instruction}`;
+      banner.style.cssText = 'text-align:center;padding:10px 20px;margin:0;background:#e4ebff;color:#0f2328';
+      document.body.prepend(banner);
+      for (const el of document.querySelectorAll('.actions button')) {
+        if (el.innerText !== startName) el.style.display = 'none';
       }
-    } else {
-      await page.setInputFiles('#file-input', {
-        name: 'Pilot recording.mp4', mimeType: 'video/mp4', buffer: readFileSync(file),
-      });
-      await button(/2–11 mo/).click();
-      const startName = mode === 'sequential' ? 'Start counting for 60 s' : 'Count by hand alongside Tally';
-      await button(startName).waitFor();
-      await page.evaluate(({ heading, instruction, startName }) => {
-        const banner = document.createElement('p');
-        banner.textContent = `${heading}. ${instruction}`;
-        banner.style.cssText = 'text-align:center;padding:10px 20px;margin:0;background:#e4ebff;color:#0f2328';
-        document.body.prepend(banner);
-        const other = [...document.querySelectorAll('button')].find((el) =>
-          /^(Start counting|Count by hand alongside)/.test(el.innerText) && el.innerText !== startName);
-        if (other) other.style.display = 'none';
-        document.addEventListener('click', (e) => {
-          if (e.target.closest('button')?.innerText === startName && window.pilotStarted === undefined) {
-            window.pilotStarted = performance.now();
-          }
-        }, true);
-      }, { heading, instruction: instructions[mode], startName });
-      if (!setup) {
-        await page.locator('.review-summary').waitFor({ timeout: 300000 });
-        await page.waitForFunction(() => document.querySelector('.reading .verdict[role="status"]'));
-        observation = await page.evaluate(() => {
-          const tally = document.querySelector('.review-summary strong');
-          const verdict = document.querySelector('.reading .verdict[role="status"]');
-          return {
-            elapsed_s: (performance.now() - window.pilotStarted) / 1000,
-            marks: tally ? Number(tally.textContent) : null,
-            app_decision: verdict.classList.contains('fast') ? 'at_or_above'
-              : verdict.classList.contains('normal') ? 'below' : 'unresolved',
-          };
-        });
-      }
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button')?.innerText === startName && window.pilotStarted === undefined) {
+          window.pilotStarted = performance.now();
+        }
+      }, true);
+    }, { heading, instruction: instructions[mode], startName });
+    if (!setup) {
+      await page.locator('.review-summary').waitFor({ timeout: 300000 });
+      observation = await page.evaluate((manual) => {
+        const tally = document.querySelector('.review-summary strong');
+        const verdict = document.querySelector('.reading .verdict[role="status"]');
+        return {
+          elapsed_s: (performance.now() - window.pilotStarted) / 1000,
+          marks: tally ? Number(tally.textContent) : null,
+          app_decision: manual ? null : verdict?.classList.contains('fast') ? 'at_or_above'
+            : verdict?.classList.contains('normal') ? 'below' : 'unresolved',
+        };
+      }, mode === 'manual');
     }
     if (setup) console.log(`Ready: ${mode}`);
     else {

@@ -47,7 +47,7 @@ for (const line of lines) {
     const low = Math.max(1, Math.ceil(range.low)), high = Math.min(threshold - 1, Math.floor(range.high));
     if (low <= high) {
       for (let marks = low; marks <= high; marks++) {
-        assert.equal(verifyReading(automated, band, marks, range).kind, 'normal');
+        assert.equal(verifyReading(automated, band, marks, range).kind, 'repeat');
       }
       sharedErrorScenarios.push({ threshold, expert_count: ref, lowest_agreeing_mark: low, highest_agreeing_mark: high });
     }
@@ -67,7 +67,7 @@ for (const band of AGE_BANDS) {
   const highRange = { low: t + 3, high: t + 7 };
   const uncertainRange = { low: t - 2, high: t + 2 };
   assert.equal(verifyReading(below, band.id, null, lowRange).title, 'Manual check needed');
-  assert.equal(verifyReading(below, band.id, t - 3, lowRange).title, 'Both counts below the cut-off');
+  assert.equal(verifyReading(below, band.id, t - 3, lowRange).title, 'Counts agree · observe again');
   assert.equal(verifyReading(below, band.id, t - 3, { ...lowRange, high: t - 3.1 }).title, 'Counts disagree');
   assert.equal(verifyReading(below, band.id, t, lowRange).title, band.id === 'u2m' ? 'Repeat with a new minute' : 'Counts disagree at the cut-off');
   assert.equal(verifyReading(above, band.id, t - 1, highRange).title, band.id === 'u2m' ? 'Repeat with a new minute' : 'Counts disagree at the cut-off');

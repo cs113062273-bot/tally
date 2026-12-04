@@ -5,7 +5,7 @@ Assign reader slots 1–6 in enrolment order before they view the clips. The scr
 so that each workflow is paired twice with each recording across six readers. Two recordings are the bundled phantoms.
 A third is generated from a fixed seed with added camera motion. Do not reveal the rates before the trials.
 
-- **Manual:** count the full minute using the same mark and undo actions, with a playback timer and no estimator.
+- **Manual:** choose **Count by hand only** and count the full minute in the app without starting the estimator.
 - **Sequential:** start the model, then replay the clip and confirm the tally.
 - **Alongside:** run the model while playing and marking the same minute. Confirm before revealing the estimate.
 

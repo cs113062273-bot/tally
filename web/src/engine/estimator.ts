@@ -96,6 +96,7 @@ export interface Estimate {
   wave: Float64Array;         // fused respiratory waveform (10 Hz) at the reported rate
   peaks: number[];            // detected breaths (sample indices)
   consensus: Float64Array;    // consensus spectrum on a.fb
+  rhythms: { rate: number; strength: number }[];
   hFast: Record<string, number>; // max consensus at f >= T/60 over its overall max (inner band), T in SAFETY_CUTOFFS
   candidateEvidence?: Record<string, ThresholdEvidence>;
 }
@@ -322,6 +323,7 @@ export function estimate(a: Analysis, models: Models, inspect?: (pool: Pool, sco
     rr, rrPeak, rrCount, octave, halfWidth, scale, q,
     decision: ok ? 'ok' : 'recount',
     weights: w, order, wave: outWave, peaks: outPeaks, consensus: cons, hFast,
+    rhythms: lm.slice(0, 4).map((k) => ({ rate: 60 * interpPeak(fb, ci, k), strength: ci[k] / top })),
     ...(candidateEvidence ? { candidateEvidence } : {}),
   };
 }

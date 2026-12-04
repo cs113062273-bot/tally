@@ -1,6 +1,7 @@
 import type { Analysis, Params } from './analysis';
 import { hanning, RFFT } from './dsp';
 import { motionEvidence, peripheralMotion } from './motionEvidence';
+import type { Visibility } from './visibility';
 
 export interface MotionMatch {
   axis: number;
@@ -9,6 +10,26 @@ export interface MotionMatch {
   concentration: number;
   coherence: number;
   residual: number;
+}
+
+export type MotionCheck = 'passed' | 'failed' | 'insufficient';
+export type ReadingGate = 'available' | 'motion' | 'insufficient' | 'quality' | 'dark' | 'flat';
+
+export function readingGate(motion: MotionCheck, frames: number, fs: number, estimateOK: boolean, visibility: Visibility): ReadingGate {
+  if (visibility !== 'visible') return visibility;
+  if (motion === 'failed') return 'motion';
+  if (motion === 'insufficient') return 'insufficient';
+  if (frames < 60 * fs && !estimateOK) return 'quality';
+  return 'available';
+}
+
+export function assessMotion(a: Analysis, wave: Float64Array, rate: number, p: Params) {
+  if (a.T < 20 * p.fs || a.gh < 4 || a.gw < 4 || a.nch < 2 || !Number.isFinite(rate) || rate <= 0) {
+    return { state: 'insufficient' as const, matches: [] as MotionMatch[] };
+  }
+  const matches = motionMatches(a, wave, rate, p);
+  const state: MotionCheck = motionObscuresEstimate(matches) ? 'failed' : 'passed';
+  return { state, matches };
 }
 
 /** Match the emitted waveform to frame-margin translation, expansion and rotation. */

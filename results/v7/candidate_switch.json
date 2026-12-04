@@ -1,0 +1,321 @@
+{
+  "scope": "AIR and Dhaka disjoint splits. The 195-child Zakiganj cohort was not used.",
+  "calibration": {
+    "cutoff": 0.7,
+    "clips": 227,
+    "subjects": 26,
+    "v6": {
+      "air_1x_n": 51,
+      "air_1x_mae": 1.5896162360044652,
+      "air_all_mae": 3.4166779796939672,
+      "clinic_n": 23,
+      "clinic_mae": 7.156933695877469,
+      "clinic_fast_60_n": 4,
+      "clinic_fast_60_mae": 26.54008947945671,
+      "clinic_point_false_high": 3,
+      "clinic_point_false_low": 2
+    },
+    "candidate": {
+      "air_1x_n": 51,
+      "air_1x_mae": 3.885697036268941,
+      "air_all_mae": 4.7195218126033325,
+      "clinic_n": 23,
+      "clinic_mae": 4.744401939716223,
+      "clinic_fast_60_n": 4,
+      "clinic_fast_60_mae": 17.409679216382195,
+      "clinic_point_false_high": 3,
+      "clinic_point_false_low": 1
+    },
+    "fixed_camera_route": {
+      "air_1x_n": 51,
+      "air_1x_mae": 1.5896162360044652,
+      "air_all_mae": 3.5219088993537273,
+      "clinic_n": 23,
+      "clinic_mae": 4.654473897328998,
+      "clinic_fast_60_n": 4,
+      "clinic_fast_60_mae": 17.1530078723115,
+      "clinic_point_false_high": 3,
+      "clinic_point_false_low": 1
+    },
+    "learned_switch": {
+      "air_1x_n": 51,
+      "air_1x_mae": 1.5896162360044652,
+      "air_all_mae": 3.4171823927639324,
+      "clinic_n": 23,
+      "clinic_mae": 5.524397764200042,
+      "clinic_fast_60_n": 4,
+      "clinic_fast_60_mae": 17.1530078723115,
+      "clinic_point_false_high": 3,
+      "clinic_point_false_low": 1
+    },
+    "switches": {
+      "air": 2,
+      "vep": 3
+    },
+    "symmetric_interval": {
+      "half_width": 29.422794383862126,
+      "clinic_coverage": 0.9565217391304348
+    }
+  },
+  "held_cached": {
+    "v6": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 3.9475820720291215,
+      "clinic_n": 22,
+      "clinic_mae": 5.055225076095822,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 11.655191323435986,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "candidate": {
+      "air_1x_n": 45,
+      "air_1x_mae": 7.39446658906672,
+      "air_all_mae": 6.154059888994535,
+      "clinic_n": 22,
+      "clinic_mae": 3.5194775377131773,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 5.512813020245832,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "fixed_camera_route": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 3.9463477724203755,
+      "clinic_n": 22,
+      "clinic_mae": 4.506090874536029,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 5.5110464569805,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "learned_switch": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 4.529184233473809,
+      "clinic_n": 22,
+      "clinic_mae": 4.994834892437053,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 11.389474515337405,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "switches": {
+      "air": 11,
+      "vep": 1
+    },
+    "symmetric_interval": {
+      "half_width": 29.422794383862126,
+      "clinic_coverage": 0.9545454545454546
+    }
+  },
+  "held_raw": {
+    "v6": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 3.9475820720291215,
+      "clinic_n": 22,
+      "clinic_mae": 5.055225076095822,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 11.655191323435986,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "candidate": {
+      "air_1x_n": 45,
+      "air_1x_mae": 7.758955584227916,
+      "air_all_mae": 5.754292691202727,
+      "clinic_n": 22,
+      "clinic_mae": 3.556444523021076,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 5.834329507304818,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "fixed_camera_route": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 3.94633822316186,
+      "clinic_n": 22,
+      "clinic_mae": 4.543098785588478,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 5.832743675582563,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "learned_switch": {
+      "air_1x_n": 45,
+      "air_1x_mae": 2.6017373218287836,
+      "air_all_mae": 4.5291870913593115,
+      "clinic_n": 22,
+      "clinic_mae": 4.957059673222461,
+      "clinic_fast_60_n": 5,
+      "clinic_fast_60_mae": 11.223263550793197,
+      "clinic_point_false_high": 2,
+      "clinic_point_false_low": 1
+    },
+    "switches": {
+      "air": 11,
+      "vep": 2
+    },
+    "symmetric_interval": {
+      "half_width": 29.422794383862126,
+      "clinic_coverage": 0.9545454545454546
+    }
+  },
+  "raw_ranker_ablation": {
+    "no_motion": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 7.758955584227916,
+        "air_all_mae": 5.754292691202727,
+        "clinic_n": 22,
+        "clinic_mae": 3.556444523021076,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.834329507304818,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.94633822316186,
+        "clinic_n": 22,
+        "clinic_mae": 4.543098785588478,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.832743675582563,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      }
+    },
+    "no_motion_pointwise": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 8.459616508344698,
+        "air_all_mae": 6.3759058127107195,
+        "clinic_n": 22,
+        "clinic_mae": 3.1931321927848484,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.175904738125285,
+        "clinic_point_false_high": 1,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.946561397170481,
+        "clinic_n": 22,
+        "clinic_mae": 4.166935584678646,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.17431890640303,
+        "clinic_point_false_high": 1,
+        "clinic_point_false_low": 1
+      }
+    },
+    "no_motion_blend": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 8.654749968406556,
+        "air_all_mae": 6.182020956258311,
+        "clinic_n": 22,
+        "clinic_mae": 3.3730241564062413,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.027279894199547,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.94633822316186,
+        "clinic_n": 22,
+        "clinic_mae": 4.359678418973644,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.025694062477292,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      }
+    },
+    "motion": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 7.051776066436849,
+        "air_all_mae": 5.966374400789497,
+        "clinic_n": 22,
+        "clinic_mae": 2.1269573672322504,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.027279894199547,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.94633822316186,
+        "clinic_n": 22,
+        "clinic_mae": 3.1136116297996534,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.025694062477292,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      }
+    },
+    "motion_pointwise": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 8.77200925062459,
+        "air_all_mae": 6.4328255062103965,
+        "clinic_n": 22,
+        "clinic_mae": 3.451177879631521,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.02501623357373,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.9463736632001245,
+        "clinic_n": 22,
+        "clinic_mae": 4.42390598535375,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.025694062477292,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      }
+    },
+    "motion_blend": {
+      "all_clips": {
+        "air_1x_n": 45,
+        "air_1x_mae": 8.469104389195962,
+        "air_all_mae": 6.309655792049793,
+        "clinic_n": 22,
+        "clinic_mae": 3.352829557457997,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.027279894199547,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      },
+      "camera_route": {
+        "air_1x_n": 45,
+        "air_1x_mae": 2.6017373218287836,
+        "air_all_mae": 3.94633822316186,
+        "clinic_n": 22,
+        "clinic_mae": 4.339483820025399,
+        "clinic_fast_60_n": 5,
+        "clinic_fast_60_mae": 5.025694062477292,
+        "clinic_point_false_high": 2,
+        "clinic_point_false_low": 1
+      }
+    }
+  },
+  "motion_route_stress": {
+    "clips": 48,
+    "perturbed_expert_below_50": 40,
+    "point_false_high_before_screen": 30,
+    "point_false_high_after_screen": 3,
+    "interpretation": "Fixed perturbations from the existing AIR confirmation screen. The recorded candidate attribution serves as a retrospective proxy, not a replacement for end-to-end motion validation."
+  }
+}

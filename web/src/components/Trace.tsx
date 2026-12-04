@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 
-const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
 /** Fused breathing waveform with detected breaths. wave covers the first wave.length samples of `T`. */
-export function Trace({ wave, peaks, T, fs = 10, height = 120 }: {
-  wave: Float64Array | null; peaks: number[]; T: number; fs?: number; height?: number;
+export function Trace({ wave, peaks, T, fs = 10, height = 120, label = 'Breathing trace' }: {
+  wave: Float64Array | null; peaks: number[]; T: number; fs?: number; height?: number; label?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!;
     const draw = () => {
+      const computed = getComputedStyle(c);
+      const css = (name: string) => computed.getPropertyValue(name).trim();
       const dpr = window.devicePixelRatio || 1;
       const w = c.clientWidth, h = height;
       c.width = w * dpr; c.height = h * dpr;
@@ -54,5 +54,5 @@ export function Trace({ wave, peaks, T, fs = 10, height = 120 }: {
     ro.observe(c);
     return () => ro.disconnect();
   }, [wave, peaks, T, fs, height]);
-  return <canvas ref={ref} style={{ width: '100%', height, display: 'block' }} aria-label="Breathing trace" />;
+  return <canvas ref={ref} style={{ width: '100%', height, display: 'block' }} aria-label={label} />;
 }

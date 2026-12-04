@@ -1,20 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { FrequencyEvidence, WindowEvidence } from '../components/AnalysisPanel';
+import type { RegionName, RegionPoint } from '../engine/reviewEvidence';
 import { ClipReview } from '../components/ClipReview';
 import { HeatOverlay } from '../components/HeatOverlay';
 import { TallyMarks } from '../components/TallyMarks';
 import { ThresholdBar } from '../components/ThresholdBar';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
-import { AGE_BANDS, motionVerdict, readCount, verifyReading, type AgeBand } from '../lib/clinical';
+import { AGE_BANDS, insufficientMotionVerdict, motionVerdict, readCount, verifyReading, type AgeBand } from '../lib/clinical';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const LAYERS = [
+  ['original', 'Original'], ['motion', 'Motion'], ['reliability', 'Reliability'], ['edge', 'Frame edge'],
+] as const;
+type Layer = typeof LAYERS[number][0];
 
 export function Measure() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const { s, chooseCamera, chooseFile, chooseSample, clearSource, start, cancel, reset } = useMeasure(videoRef);
+  const { s, chooseCamera, chooseFile, chooseSample, clearSource, start, startManualCamera, cancel, reset } = useMeasure(videoRef);
   const [band, setBand] = useState<AgeBand | null>(null);
   const [drag, setDrag] = useState(false);
   const [manual, setManual] = useState(false);
@@ -22,6 +28,14 @@ export function Measure() {
   const [liveMarks, setLiveMarks] = useState<number[] | null>([]);
   const [liveConfirmed, setLiveConfirmed] = useState(false);
   const [manualResult, setManualResult] = useState<{ count: number | null } | null>(null);
+  const [time, setTime] = useState(0);
+  const [layerChoice, setLayer] = useState<Layer | null>(null);
+  const [regionMarks, setRegionMarks] = useState<Partial<Record<RegionName, RegionPoint>>>({});
+  const [marking, setMarking] = useState<RegionName | null>(null);
+  const markerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (marking) markerRef.current?.focus();
+  }, [marking]);
   const [samples, setSamples] = useState<SampleEntry[]>([]);
   useEffect(() => { loadSamples().then(setSamples); }, []);
   const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
@@ -37,22 +51,40 @@ export function Measure() {
   const live = s.source === 'camera';
   const liveTally = live && busy;
   const liveCount = liveMarks?.length ?? null;
-  const liveDraft = live && res && liveCount !== null && liveCount > 0 && !liveConfirmed;
-  const liveReview = live && res && (liveCount === null || liveConfirmed) ? { count: liveCount } : null;
-  const savedReview = res ? liveReview ?? manualResult : null;
+  const liveComplete = live && !busy && s.t >= s.T;
+  const liveDraft = liveComplete && liveCount !== null && liveCount > 0 && !liveConfirmed;
+  const liveReview = liveComplete && (liveCount === null || liveConfirmed) ? { count: liveCount } : null;
+  const savedReview = liveReview ?? manualResult;
   const seconds = s.T / FS;
-  const review = s.phase === 'done' && s.source === 'file';
+  const review = !!res && s.source === 'file';
   const short = seconds < COUNT_SECONDS;
   const obscured = !!res?.motionObscured;
+  const checkMissing = res?.gate === 'insufficient';
+  const weakShort = res?.gate === 'quality';
+  const withheld = !!res && res.gate !== 'available';
+  const layer = layerChoice ?? (trainingSample ? withheld ? 'edge' : 'motion' : 'original');
+  const displayEvidence = !!res && !manual && !liveDraft;
+  const window = res?.evidence.windows[Math.min(res.evidence.windows.length - 1, Math.floor(time / 5))];
+  const motionScale = useMemo(() => {
+    const values = res?.evidence.windows.flatMap((w) => Array.from(w.motion)) ?? [];
+    values.sort((a, b) => a - b);
+    return values[Math.floor(values.length * .98)] ?? 1;
+  }, [res]);
   const age = AGE_BANDS.find((option) => option.id === selectedBand);
   const cutOff = age?.threshold;
   const automated = res && selectedBand && !short ? readCount(selectedBand, res.rr, res.halfWidth['90'], res.decision === 'ok',
     { hFast: res.hFast, tau: res.tau, motionObscured: obscured }) : null;
-  const verdict = automated && selectedBand && res ? verifyReading(automated, selectedBand, savedReview?.count, {
+  const visibilityVerdict = res?.gate === 'dark' || res?.gate === 'flat' ? {
+    kind: 'recount' as const, title: 'Estimate withheld',
+    detail: res.gate === 'dark' ? 'Add more light or count by hand.' : 'Check the camera view or count by hand.',
+  } : null;
+  const verdict = visibilityVerdict ?? (checkMissing ? insufficientMotionVerdict : weakShort && !obscured ? {
+    kind: 'recount' as const, title: 'Estimate withheld', detail: 'The breathing signal is unclear. Count by hand or use a clearer recording.',
+  } : automated && selectedBand && res ? verifyReading(automated, selectedBand, savedReview?.count, {
     low: Math.max(0, res.rr - res.halfWidth['90']), high: res.rr + res.halfWidth['90'],
-  }) : obscured ? motionVerdict : null;
+  }) : obscured ? motionVerdict : null);
   const repeat = verdict?.kind === 'repeat';
-  const recount = obscured || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
+  const recount = withheld || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
   const verifySampleBelow = trainingSample && automated?.kind === 'normal' && verdict?.kind === 'recount' && savedReview?.count == null;
   useEffect(() => {
     if (review && !manual && !exampleAge) videoRef.current!.currentTime = 0;
@@ -75,6 +107,10 @@ export function Measure() {
     setLiveMarks([]);
     setLiveConfirmed(false);
     setManualResult(null);
+    setLayer(null);
+    setRegionMarks({});
+    setMarking(null);
+    setTime(0);
   };
 
   const changeSource = (select: () => void) => {
@@ -93,7 +129,7 @@ export function Measure() {
   };
 
   const startCount = () => {
-    clearTallies();
+    if (live) clearTallies();
     start(!!exampleAge);
     if (exampleAge) void videoRef.current?.play().catch(() => {});
   };
@@ -105,6 +141,19 @@ export function Measure() {
     if (!busy) start(true);
     // The operator can still press Play if the browser blocks playback from this click.
     video.play().catch(() => {});
+  };
+  const startManual = () => {
+    clearTallies();
+    if (live) startManualCamera();
+    else setReviewMode(true);
+  };
+  const seek = (position: number) => {
+    setTime(position);
+    if (review && videoRef.current) videoRef.current.currentTime = position;
+  };
+  const placeRegion = (name: RegionName, x: number, y: number) => {
+    const limit = (v: number) => Math.min(.99, Math.max(.01, v));
+    setRegionMarks((old) => ({ ...old, [name]: { x: limit(x), y: limit(y) } }));
   };
   const breaths = res?.peaks.length ?? 0;
   const onDrop = (e: React.DragEvent) => {
@@ -132,33 +181,66 @@ export function Measure() {
       </p>
     </div>
   );
-  const sampleError = trainingSample && res && !obscured
-    ? Math.abs(Math.round(res.rr * 10) - Math.round(trainingSample.ref * 10)) / 10
+  const sampleError = trainingSample && res && !withheld
+    ? Math.abs(res.rr - trainingSample.ref)
     : null;
 
   return (
     <main className="shell measure">
       <header className="m-head">
-        <h1>Count breaths</h1>
+        <h1>Pediatric breathing assessment</h1>
       </header>
 
       <div className="m-grid">
         <section className="m-left">
+          {displayEvidence && !live && <div className="viewer-toolbar">
+            <h2>Video</h2>
+            <div className="layer-tabs" role="group" aria-label="Video overlay">
+              {LAYERS.filter(([id]) => id !== 'reliability' || !withheld).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={layer === id} onClick={() => setLayer(id)}>{label}</button>
+              ))}
+            </div>
+          </div>}
           <div
             className={`viewer ${s.source ? 'live' : ''} ${drag ? 'drag' : ''} ${trainingSample ? 'training-sample' : ''}`}
-            style={{ aspectRatio: `${size.W} / ${size.H}` }}
+            style={{ aspectRatio: `${size.W} / ${size.H}`, maxWidth: s.source ? 418 * size.W / size.H : undefined }}
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
             onDrop={onDrop}
           >
             <video ref={videoRef} playsInline muted hidden={!s.source} controls={!!exampleAge && !manual && !review} />
-            {s.source && res && !manual && !live && !obscured && <>
-              <HeatOverlay heat={res.heat} gh={res.gh} gw={res.gw} W={size.W} H={size.H} />
-              <details className="motion-map">
-                <summary>Motion map</summary>
-                <p>Highlights movement used in the breathing estimate.</p>
-              </details>
+            {displayEvidence && res && !live && layer !== 'original' && window && (layer !== 'reliability' || !withheld) && <>
+              <HeatOverlay heat={layer === 'reliability' ? res.heat : window.motion} gh={res.gh} gw={res.gw} W={size.W} H={size.H}
+                cell={res.evidence.cell} bcells={res.evidence.blockCells} mode={layer} scale={motionScale} />
+              <span className="overlay-key">{layer === 'reliability' ? 'Whole-clip model weights' :
+                `${layer === 'edge' ? 'Edge' : 'Local'} motion · ${window.start}–${window.end} s`}</span>
             </>}
+            {displayEvidence && !live && Object.entries(regionMarks).map(([name, point]) => (
+              <span key={name} className="region-marker" style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}>
+                <span>{name}</span>
+              </span>
+            ))}
+            {displayEvidence && marking && !live && <button ref={markerRef} className="region-target" type="button"
+              aria-label={`Place ${marking.toLowerCase()} marker. Use arrow keys to adjust.`}
+              onClick={(event) => {
+                const bounds = event.currentTarget.getBoundingClientRect();
+                const prior = regionMarks[marking] ?? { x: marking === 'Chest' ? .42 : .64, y: .5 };
+                const point = event.detail ? { x: (event.clientX - bounds.left) / bounds.width,
+                  y: (event.clientY - bounds.top) / bounds.height } : prior;
+                placeRegion(marking, point.x, point.y);
+                setMarking(null);
+              }}
+              onKeyDown={(event) => {
+                const moves: Record<string, [number, number]> = {
+                  ArrowLeft: [-.025, 0], ArrowRight: [.025, 0], ArrowUp: [0, -.025], ArrowDown: [0, .025],
+                };
+                if (event.key === 'Escape') { setMarking(null); return; }
+                const move = moves[event.key];
+                if (!move) return;
+                event.preventDefault();
+                const p = regionMarks[marking] ?? { x: marking === 'Chest' ? .42 : .64, y: .5 };
+                placeRegion(marking, p.x + move[0], p.y + move[1]);
+              }}><span>Mark the {marking.toLowerCase()}</span></button>}
             {!s.source && <div className="sample-preview">
               <img src="samples/training-mannequin.webp" alt="Synthetic infant training mannequin" />
               <div className="sample-preview-copy">
@@ -201,17 +283,22 @@ export function Measure() {
             onChange={(e) => { const f = e.target.files?.[0]; if (f && !busy) openFile(f); e.target.value = ''; }}
           />
 
-          {(review || parallelFile) && <ClipReview key={String(manual)} videoRef={videoRef} seconds={seconds} manual={manual}
-            wave={obscured ? undefined : res?.wave} peaks={obscured ? undefined : res?.peaks}
-            onFinish={finishRecount} canCompare={res !== null} estimateWithheld={obscured} />}
+          {(review || parallelFile || manual) && <ClipReview key={String(manual)} videoRef={videoRef} seconds={seconds} manual={manual}
+            wave={withheld ? undefined : res?.wave} peaks={withheld ? undefined : res?.peaks}
+            onFinish={finishRecount} onTime={setTime} saveOnly={!res || withheld} estimateWithheld={withheld} />}
 
-          {res && !review && !liveTally && !liveDraft && !parallelFile && !obscured && <div className="trace-card">
+          {res && !review && !liveTally && !liveDraft && !parallelFile && !withheld && <div className="trace-card">
             <div className="row">
               <span className="eyebrow">Breathing trace</span>
               <span className="legend"><i className="l-wave" />estimated breathing motion <i className="l-tick" />detected breath</span>
             </div>
             <Trace wave={res.wave} peaks={res.peaks} T={s.T} />
           </div>}
+          {displayEvidence && res && <WindowEvidence result={res} time={time} seek={seek}
+            marks={regionMarks} marking={marking} chooseRegion={review && !withheld ? (name) => {
+              videoRef.current?.pause();
+              setMarking(name);
+            } : undefined} />}
         </section>
 
         <aside className="panel">
@@ -267,7 +354,7 @@ export function Measure() {
               {parallelFile && busy && <p role="status">Analysing video…</p>}
               {parallelFile && s.error && <p role="alert">{s.error}</p>}
               <button className="btn big" onClick={() => finishRecount(null)}>Breaths are hard to see</button>
-              <button className="btn ghost" onClick={() => setReviewMode(false)}>{parallelFile ? 'Show automated analysis' : 'Back to automated result'}</button>
+              <button className="btn ghost" onClick={() => setReviewMode(false)}>{res ? 'Back to result' : 'Exit manual count'}</button>
               {parallelFile && <button className="btn ghost" onClick={() => { cancel(); setReviewMode(false); }}>Stop both counts</button>}
             </div>
           ) : <>
@@ -294,7 +381,7 @@ export function Measure() {
             {breaths > 0 && <TallyMarks count={breaths} />}
           </div>}
 
-          {(res || s.error) && <div className={`block reading${trainingSample ? ' sample-reading' : ''}`}>
+          {(res || s.error || savedReview) && <div className={`block reading${trainingSample ? ' sample-reading' : ''}`}>
             {res && trainingSample && <section className="sample-result" aria-labelledby="sample-result-title">
               <div className="row sample-result-title">
                 <h2 id="sample-result-title">Sample result</h2>
@@ -303,7 +390,7 @@ export function Measure() {
               <dl className="sample-comparison">
                 <div>
                   <dt>Tally estimate</dt>
-                  {obscured ? <dd className="withheld">Withheld</dd> : <dd className="num rate">{res.rr.toFixed(1)}</dd>}
+                  {withheld ? <dd className="withheld">Withheld</dd> : <dd className="num rate">{res.rr.toFixed(1)}</dd>}
                 </div>
                 <div>
                   <dt>Sample reference</dt>
@@ -312,8 +399,9 @@ export function Measure() {
               </dl>
               {sampleError !== null && <div className="sample-result-meta">
                 <p>Absolute error <b className="num">{sampleError.toFixed(1)}</b></p>
-                <p className="range num">{rangeText}</p>
+                <p className="range num" title="The range uses errors observed across calibration videos. The sample error is for this clip.">{rangeText}</p>
               </div>}
+              {!withheld && cutOff !== undefined && <ThresholdBar threshold={cutOff} rr={res.rr} hw={res.halfWidth['90']} />}
             </section>}
             {!trainingSample && !recount && reading}
             {res && short && <p className="verdict recount">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
@@ -327,7 +415,7 @@ export function Measure() {
               <b>Manual review</b>
               {savedReview.count === null ? <span>Unable to verify</span> : <span><strong className="num">{savedReview.count}</strong> marked in {seconds} s</span>}
             </p>}
-            {recount && !obscured && !trainingSample && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
+            {recount && !withheld && !trainingSample && <details className="estimate-details" key={savedReview === null ? 'initial' : 'reviewed'}
               open={savedReview !== null && savedReview.count !== null}>
               <summary>Show automated estimate</summary>{reading}{sampleReference}
             </details>}
@@ -343,6 +431,7 @@ export function Measure() {
                   Start counting{short ? ` (${seconds} s)` : ' for 60 s'}
                 </button>
                 {!live && <button className="btn big" disabled={!short && !selectedBand} onClick={startFileAlongside}>Count by hand alongside Tally</button>}
+                <button className="btn ghost" onClick={startManual}>Count by hand only</button>
               </>
             )}
             {busy && exampleAge && <button className="btn big" onClick={startFileAlongside}>Count by hand alongside Tally</button>}
@@ -350,9 +439,13 @@ export function Measure() {
             {review && repeat && <button className="btn primary big" onClick={() => fileRef.current?.click()}>Open a new recording</button>}
             {review && <button className={`btn big ${recount && !repeat ? 'primary' : ''}`} onClick={() => setReviewMode(true)}>{repeat ? 'Review this minute' : 'Recount by hand'}</button>}
             {s.phase === 'done' && <button className={`btn big ${recount && review ? '' : 'primary'}`} onClick={resetCount}>{live ? 'Start a new minute' : 'Start over'}</button>}
-            {s.phase === 'error' && <button className="btn primary big" onClick={resetCount}>Try again</button>}
+            {s.phase === 'error' && <>
+              <button className="btn primary big" onClick={resetCount}>Try again</button>
+              <button className="btn ghost" onClick={startManual}>Count by hand only</button>
+            </>}
             {(!busy || exampleAge) && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}
           </div>
+          {displayEvidence && res && !withheld && <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />}
           </>}
         </aside>
       </div>
