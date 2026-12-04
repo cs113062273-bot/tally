@@ -13,8 +13,6 @@ export function HeatOverlay({ heat, gh, gw, W, H, cell = 8, bcells = 2, mode = '
     g.setTransform(2, 0, 0, 2, 0, 0);
     g.clearRect(0, 0, W, H);
     const acc = mode === 'edge' ? '#ffc077' : '#73e9d5';
-    const order = Array.from(heat.keys()).sort((a, b) => heat[b] - heat[a]);
-    const top = new Set(order.slice(0, 32));
     // per-cell maximum over the overlapping blocks that cover it, drawn once (no alpha stacking)
     const ch = gh + bcells - 1, cw = gw + bcells - 1;
     const cellV = new Float32Array(ch * cw);
@@ -36,9 +34,12 @@ export function HeatOverlay({ heat, gh, gw, W, H, cell = 8, bcells = 2, mode = '
     }
     g.globalAlpha = 1;
     g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 0.6;
-    if (mode === 'reliability') for (const b of top) {
-      const by = Math.floor(b / gw), bx = b % gw;
-      g.strokeRect(bx * cell + 0.5, by * cell + 0.5, cell * bcells - 1, cell * bcells - 1);
+    if (mode === 'reliability') {
+      const top = Array.from(heat.keys()).sort((a, b) => heat[b] - heat[a]).slice(0, 32);
+      for (const b of top) {
+        const by = Math.floor(b / gw), bx = b % gw;
+        g.strokeRect(bx * cell + 0.5, by * cell + 0.5, cell * bcells - 1, cell * bcells - 1);
+      }
     }
   }, [heat, gh, gw, W, H, cell, bcells, mode, scale]);
   return <canvas ref={ref} className="heat" aria-hidden="true" />;

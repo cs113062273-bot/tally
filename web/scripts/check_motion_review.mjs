@@ -38,7 +38,7 @@ try {
       await page.getByRole('button', { name: 'Start counting for 60 s', exact: true }).click();
       assert.equal(await page.locator('.rate,.range').count(), 0, 'No provisional reading before the motion check');
       await page.getByText(expected, { exact: true }).waitFor({ timeout: 120000 });
-      assert.equal(await page.locator('.truth').count(), 0, 'Uploaded media has no sample reference data');
+      assert.equal(await page.locator('.sample-ref').count(), 0, 'Uploaded media has no sample reference data');
       return +((performance.now() - started) / 1000).toFixed(2);
     };
     const shake = await check('shake', 'Movement obscured the count');
@@ -54,10 +54,9 @@ try {
     assert.match(await page.locator('.review-summary').innerText(), /1 marked in 60 s/);
     assert.equal(await page.locator('.rate,.range,.estimate-details').count(), 0);
     const fast = await check('fast', 'Estimated fast breathing');
-    assert.equal(await page.locator('.rate .big').innerText(), '76');
+    assert.ok(Math.abs(Number(await page.locator('.rate .big').innerText()) - 75.6) < .2);
     const shallow = await check('shallow', 'Manual check needed');
-    await page.getByText('Show automated estimate').click();
-    assert.equal(await page.locator('.rate .big').innerText(), '30');
+    assert.ok(Math.abs(Number(await page.locator('.rate .big').innerText()) - 30.2) < .2);
     console.log(JSON.stringify({ browser: browser.version(), inputs: 'ordinary local files', timings_s: { shake, fast, shallow },
       passed: ['camera-motion rejection without sample metadata', 'no misleading count or heat overlay', 'manual review remains available',
         'fast positive control', 'paired shallow-breathing control'] }, null, 2));

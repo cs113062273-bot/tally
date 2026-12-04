@@ -1,5 +1,6 @@
 import { BlandAltman, CallBars, RateScatter, RiskCoverage, type CallRow, type ClipRow } from '../charts/charts';
 import ev from '../data/evidence.json';
+import release from '../data/release.json';
 import './evidence.css';
 
 const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;
@@ -52,6 +53,28 @@ export function Evidence() {
         </p>
       </header>
 
+      <section className="fig" aria-labelledby="release-results">
+        <div className="text">
+          <h2 id="release-results">Current desktop release</h2>
+          <p>Frozen v6 model with motion, visibility and signal-quality checks. The same browser worker path was replayed on
+            {' '}{release.children} cached clinic recordings, using exactly the first 60 seconds. The site split has already been used in earlier evaluations.</p>
+        </div>
+        <div className="table-wrap">
+          <table className="vep-table">
+            <thead><tr><th>Result</th><th>All recordings</th><th>Reference at or above cut-off</th></tr></thead>
+            <tbody>
+              <tr><td>Direct fast-breathing prompt</td><td>{release.states.fast}/{release.children}</td><td>{release.correct_direct_alerts}/{release.reference_fast}</td></tr>
+              <tr><td>Age cut-off needs review</td><td>{release.states.recount + release.states.borderline}</td><td>{release.fast_states.recount + release.fast_states.borderline}</td></tr>
+              <tr><td>Estimate withheld for signal quality</td><td>{release.states.quality}</td><td>{release.fast_states.quality}</td></tr>
+              <tr><td>Estimate withheld for motion</td><td>{release.states.motion}</td><td>{release.fast_states.motion}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="caption">All point estimates averaged {f2(release.all_point_mae)} breaths/min absolute error. The {release.available_rates} displayed estimates averaged
+          {' '}{f2(release.available_rate_mae)}. {release.false_direct_alerts}/{release.reference_below} false fast prompts, {release.fast_waiting_for_review}/{release.reference_fast} fast-breathing recordings still awaiting human review.</p>
+        <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/docs/DESKTOP_RELEASE.md">Release protocol, results and failure cases</a></p>
+      </section>
+
       <section className="stats" aria-label="Headline results">
         <div><span className="eyebrow">Error, sleeping infants</span><b className="num">{f2(ev.all.mae)}</b><small>breaths/min, all {ev.n_clips} clips<br />95% CI {ci(ev.all.mae_ci)}, by infant</small></div>
         <div><span className="eyebrow">Error, held-out clinics</span><b className="num">{f2(v.test.all.mae)}</b><small>breaths/min, {v.test.n} children<br />95% CI {ci(v.test.all.mae_ci)}, by child</small></div>
@@ -63,7 +86,7 @@ export function Evidence() {
         <div className="text">
           <h2>Motion check</h2>
           <p>In 48 AIR clips with controlled motion or clean counterparts, false elevations fell from 18 to 1 at 50 breaths/min.
-            All eight clean clips passed. The 195-child clinic evaluation predates this check.</p>
+            All eight clean clips passed. The guard withheld 36 of the 48 clips. The desktop release replay above includes this check.</p>
           <p className="caption"><a href="https://github.com/cs113062273-bot/tally/tree/main/results/motion_guard">Motion check evaluation</a></p>
         </div>
       </section>

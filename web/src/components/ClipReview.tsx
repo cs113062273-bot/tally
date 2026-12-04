@@ -18,6 +18,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
   const [playing, setPlaying] = useState(false);
   const [slow, setSlow] = useState(false);
   const [marks, setMarks] = useState<number[]>([]);
+  const [observed, setObserved] = useState(false);
   const [error, setError] = useState(false);
   const finished = time >= seconds;
 
@@ -26,6 +27,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
     let frame = 0;
     const sync = () => {
       if (video.currentTime >= seconds) {
+        setObserved(true);
         video.pause();
         if (video.currentTime > seconds) video.currentTime = seconds;
       }
@@ -58,6 +60,7 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
     video.currentTime = 0;
     setTime(0);
     setMarks([]);
+    setObserved(false);
   }
 
   async function togglePlayback() {
@@ -76,15 +79,24 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
   }
 
   return (
-    <section className="clip-review" aria-label={manual ? 'Manual recount' : 'Video playback'}>
+    <section className="clip-review" aria-label={manual ? 'Manual recount' : 'Video playback'} onKeyDown={event => {
+      if (!manual || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key.toLowerCase() === 'b') { event.preventDefault(); addMark(); }
+      if (event.key === 'Backspace') { event.preventDefault(); setMarks(old => old.slice(0, -1)); }
+    }}>
       <div className="review-heading">
         <h2>{manual ? 'Manual recount' : wave ? 'Breathing trace' : 'Review the recording'}</h2>
         <span className="num" aria-label="Playback time">{time.toFixed(1)} / {seconds} s</span>
       </div>
       {manual ? (
-        <div className="review-timeline" aria-hidden="true">
+        <div className="review-timeline" aria-label="Manual event timeline">
           <div className="review-played" style={{ width: `${100 * time / seconds}%` }} />
-          {marks.map((mark) => <i key={mark} style={{ left: `${100 * mark / seconds}%` }} />)}
+          {[...marks].sort((a, b) => a - b).map(mark => <button key={mark} type="button" aria-label={`Jump to breath at ${mark.toFixed(1)} s`}
+            title={`${mark.toFixed(1)} s`} style={{ left: `${100 * mark / seconds}%` }} onClick={() => {
+              const video = videoRef.current!;
+              video.pause();
+              video.currentTime = mark;
+            }} />)}
         </div>
       ) : <>
         {!estimateWithheld && <div className="review-trace">
@@ -103,16 +115,16 @@ export function ClipReview({ videoRef, seconds, manual, wave, peaks, onFinish, o
         {!(manual && finished) && <button className="btn" autoFocus={manual && time === 0} onClick={togglePlayback}>{playing ? 'Pause' : time === 0 ? 'Play from start' : finished ? 'Replay' : 'Play'}</button>}
         <button className="btn" aria-pressed={slow} onClick={() => { videoRef.current!.playbackRate = slow ? 1 : 0.5; setSlow(!slow); }}>Slow playback</button>
         {manual && <>
-          <button className="btn primary" onClick={addMark} disabled={time === 0 || finished}>Mark a breath</button>
-          <button className="btn ghost" onClick={() => setMarks((old) => old.slice(0, -1))} disabled={!marks.length}>Undo mark</button>
+          <button className="btn primary" aria-keyshortcuts="B" onClick={addMark} disabled={time === 0 || finished}>Mark a breath <kbd aria-hidden="true">B</kbd></button>
+          <button className="btn ghost" aria-keyshortcuts="Backspace" onClick={() => setMarks((old) => old.slice(0, -1))} disabled={!marks.length}>Undo mark</button>
           <button className="btn ghost" onClick={restart} disabled={time === 0 && !marks.length}>Restart recount</button>
         </>}
       </div>
       {manual && (
         <div className="manual-tally" role="status">
           <b className="num">{marks.length}</b>
-          <span>{marks.length === 1 ? 'breath' : 'breaths'} marked{finished ? ` in ${seconds} seconds` : ''}</span>
-          {finished && <button className="btn" disabled={!marks.length} onClick={() => onFinish(marks.length)}>
+          <span>{marks.length === 1 ? 'breath' : 'breaths'} marked{observed ? ` in ${seconds} seconds` : ''}</span>
+          {observed && <button className="btn" disabled={!marks.length} onClick={() => onFinish(marks.length)}>
             {saveOnly ? 'Save manual tally' : 'Compare with estimate'}
           </button>}
         </div>

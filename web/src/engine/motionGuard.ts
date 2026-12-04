@@ -19,7 +19,8 @@ export function readingGate(motion: MotionCheck, frames: number, fs: number, est
   if (visibility !== 'visible') return visibility;
   if (motion === 'failed') return 'motion';
   if (motion === 'insufficient') return 'insufficient';
-  if (frames < 60 * fs && !estimateOK) return 'quality';
+  if (frames < 20 * fs) return 'insufficient';
+  if (!estimateOK) return 'quality';
   return 'available';
 }
 
@@ -33,9 +34,8 @@ export function assessMotion(a: Analysis, wave: Float64Array, rate: number, p: P
 }
 
 /** Match the emitted waveform to frame-margin translation, expansion and rotation. */
-export function motionMatches(a: Analysis, wave: Float64Array, rate: number, p: Params): MotionMatch[] {
+export function motionMatches(a: Analysis, wave: Float64Array, rate: number, p: Params, references = peripheralMotion(a)): MotionMatch[] {
   if (a.T < 20 * p.fs || !Number.isFinite(rate) || rate <= 0) return [];
-  const references = peripheralMotion(a);
   const win = hanning(a.T);
   const fft = new RFFT(p.nfft), power = new Float64Array(p.nfft / 2 + 1);
   const step = p.fs / p.nfft;

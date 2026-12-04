@@ -403,7 +403,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null }));
   };
 
-  const chooseSample = useCallback(async (entry: SampleEntry) => {
+  const chooseSample = useCallback(async (entry: SampleEntry, playPreview = true) => {
     const signal = beginInput();
     try {
       const mod = entry.models ? await fetch(`samples/${entry.models}`, { signal }).then((r) => {
@@ -414,7 +414,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       sampleModels.current = mod as Models | null;
       const frames = await openVideo(`samples/${entry.file}`, `Sample · ${entry.title}`, signal, entry);
       if (!frames || !entry.exampleAge || signal.aborted) return;
-      void videoRef.current?.play().catch(() => {});
+      if (playPreview) void videoRef.current?.play().catch(() => {});
       void runCount('file', frames, true);
     } catch {
       if (signal.aborted) return;

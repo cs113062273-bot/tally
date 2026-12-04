@@ -48,8 +48,12 @@ With a local recording, **Count by hand alongside Tally** plays the measured seg
 own copy of the same video stream. With a live camera, mark breaths during the same capture window. The estimate
 and trace stay hidden until the manual count is ready to compare. The live stream has no replay.
 Use **Count by hand only** to record a tally independently of the estimate. For video review, **Motion** and **Frame edge**
-show measured displacement in the current five-second window. **Reliability** shows whole-clip model weights.
+show measured displacement in an approximately two-second window, updated every half second on a common RMS scale.
+**Reliability** shows whole-clip model weights. The five-second signal timeline links video, waveform, events,
+brightness, frame jumps and edge motion. **Compare** runs the same worker on both members of a synthetic pair.
 Under **Regional traces**, mark the chest and belly to compare local model-supported signals with the frame edge.
+
+[Desktop release results and acceptance evidence](docs/DESKTOP_RELEASE.md).
 Clips of 20–59 seconds can show a rate when the motion and quality checks pass. A full minute is required to apply an age cut-off.
 The visibility check withholds the estimate when most frames are very dark or essentially flat.
 Use **Breaths are hard to see** to record an unresolved manual review. Agreement on a low reading from the same

@@ -1,9 +1,10 @@
 // Web Worker: runs the streaming analyzer + estimator off the main thread.
-import { estimate, type Estimate, type Models } from './estimator';
+import type { Estimate, Models } from './estimator';
 import { StreamAnalyzer } from './stream';
-import { assessMotion, readingGate, type ReadingGate } from './motionGuard';
+import type { MotionCheck, MotionMatch, ReadingGate } from './motionGuard';
 import { reviewEvidence } from './reviewEvidence';
-import { clipVisibility, frameVisibility } from './visibility';
+import { frameVisibility } from './visibility';
+import { evaluateReading } from './reading';
 import modelsJson from './models.json';
 
 const shipped = modelsJson as unknown as Models;
@@ -21,6 +22,7 @@ export interface Snapshot {
   hFast: Estimate['hFast']; tau?: number;
   wave: Float64Array; peaks: number[]; heat: Float32Array; gh: number; gw: number; covered: number; T: number;
   nJumps: number; ms: number; motionObscured: boolean; gate: ReadingGate;
+  motion: { state: MotionCheck; matches: MotionMatch[] };
   evidence: ReturnType<typeof reviewEvidence>;
 }
 export type FromWorker =
@@ -33,10 +35,9 @@ function snapshot(): Snapshot | null {
   const t0 = performance.now();
   const a = sa.analysis();
   if (!a) return null;
-  const e = estimate(a, models);
-  const motion = assessMotion(a, e.wave, e.rr, models.params);
-  const gate = readingGate(motion.state, a.T, models.params.fs, e.decision === 'ok', clipVisibility(visibility));
-  const evidence = reviewEvidence(a, e, models.params, gate === 'available', visibility.map(({ brightness }) => brightness));
+  const { estimation: e, motion, gate } = evaluateReading(a, models, visibility);
+  const evidence = reviewEvidence(a, e, models.params, gate === 'available', visibility.map(({ brightness }) => brightness),
+    gate === 'available' || gate === 'motion');
   // per-block reliability, max over the three channels (u, v, intensity)
   const nb = a.gh * a.gw;
   const heat = new Float32Array(nb);
@@ -45,7 +46,7 @@ function snapshot(): Snapshot | null {
     rr: e.rr, rrPeak: e.rrPeak, rrCount: e.rrCount, halfWidth: e.halfWidth, decision: e.decision,
     hFast: e.hFast, tau: models.safety?.tau,
     wave: e.wave, peaks: e.peaks, heat, gh: a.gh, gw: a.gw, covered: a.T, T: sa.T, nJumps: a.nJumps,
-    ms: performance.now() - t0, motionObscured: gate === 'motion', gate, evidence,
+    ms: performance.now() - t0, motionObscured: gate === 'motion', gate, motion, evidence,
   };
 }
 

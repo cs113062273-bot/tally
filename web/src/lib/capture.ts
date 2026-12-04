@@ -4,7 +4,7 @@ export const LONG_SIDE = 320;
 export const VIDEO_PIXELS_UNAVAILABLE = 'This browser is not providing readable video frames. Use another browser or count by hand.';
 // A second tap within 250 ms of video time is treated as a duplicate.
 export function markBreath(marks: number[], seconds: number): number[] {
-  return marks.length && seconds - marks[marks.length - 1] < 0.25 ? marks : [...marks, seconds];
+  return marks.some(mark => Math.abs(seconds - mark) < .25) ? marks : [...marks, seconds];
 }
 
 export function frameSize(vw: number, vh: number): { W: number; H: number } {

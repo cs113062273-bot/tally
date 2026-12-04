@@ -1,0 +1,68 @@
+import type { Snapshot } from '../engine/worker';
+import { MOTION_AXES } from '../engine/reviewEvidence';
+import { AGE_BANDS, type AgeBand, type Verdict } from '../lib/clinical';
+import { ThresholdBar } from './ThresholdBar';
+
+const labels = {
+  available: 'Estimate available', motion: 'Matched frame-edge motion', insufficient: 'Insufficient motion evidence',
+  quality: 'Unclear breathing signal', dark: 'Sustained low light', flat: 'Obscured or low-detail view',
+};
+
+export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, verdict }: {
+  result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: { count: number | null } | null;
+  sample?: { ref: number; title: string; models?: string } | null; exampleAge?: boolean; verdict: Verdict | null;
+}) {
+  const age = AGE_BANDS.find(option => option.id === band);
+  const available = result?.gate === 'available';
+  const range = result && available ? `${Math.max(0, result.rr - result.halfWidth['90']).toFixed(1)}–${(result.rr + result.halfWidth['90']).toFixed(1)}` : null;
+  const motionMatch = result?.gate === 'motion' ? [...result.motion.matches].filter(m => Number.isFinite(m.coherence)).sort((a, b) => b.coherence - a.coherence)[0] : null;
+  const quality = result ? `${labels[result.gate]}${motionMatch ? ` · ${MOTION_AXES[motionMatch.axis].toLowerCase()}` : ''}` : 'Manual observation';
+  const delta = result && available && seconds === 60 && manual?.count != null ? Math.abs(result.rr - manual.count) : null;
+  const crosses = delta !== null && age && result && manual?.count != null && ((result.rr >= age.threshold) !== (manual.count >= age.threshold));
+  const title = sample ? 'Sample result' : 'Assessment summary';
+  const exportSummary = () => {
+    const lines = ['Tally · Respiratory assessment',
+      `Age group: ${age?.short ?? 'Not selected'}`, `Observation: ${seconds} seconds`,
+      `Age cut-off: ${age && seconds === 60 ? `${age.threshold} breaths/min` : 'Unavailable'}`,
+      `AI estimate: ${result ? available ? `${result.rr.toFixed(1)} breaths/min` : 'Withheld' : 'Not run'}`,
+      ...(range ? [`90% prediction interval: ${range} breaths/min`] : []),
+      `Manual tally: ${manual ? manual.count === null ? 'Unable to verify' : `${manual.count} marked in ${seconds} s` : 'Not recorded'}`,
+      ...(delta === null ? [] : [`Difference: ${delta.toFixed(1)} breaths/min${age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}`]),
+      `Signal: ${quality}`, `Decision: ${verdict?.title ?? (seconds < 60 ? 'Short observation' : 'Manual tally only')}`,
+      ...(verdict ? [`Next step: ${verdict.detail}`] : []),
+      ...(sample ? [`Synthetic reference: ${sample.ref.toFixed(1)} breaths/min`] : []),
+      `Engine: ${result ? sample?.models ?? 'Tally v6 with motion and visibility checks' : 'Manual only'}`,
+    ];
+    const href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = 'tally-assessment.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
+
+  return <section className="assessment-summary reading" aria-label={title}>
+    <div className="analysis-heading"><h2>{title}</h2><span className="num">{seconds} s</span></div>
+    {age && <div className="row age-summary"><span>{exampleAge ? 'Example age' : 'Age group'} <b>{age.short}</b></span>
+      {seconds === 60 && <span className="num">Cut-off {age.threshold}/min</span>}</div>}
+    {result && <>
+      <div className="assessment-rate">
+        {available ? <div className="rate"><strong className="num big">{result.rr.toFixed(1)}</strong><span className="unit">breaths/min</span></div>
+          : <strong className="withheld">Withheld</strong>}
+        {sample && <span className="sample-ref">Sample reference <b className="num">{sample.ref.toFixed(1)}</b></span>}
+      </div>
+      {available && <>
+        <p className="range num" title="The prediction interval is estimated from errors on calibration videos.">90% range {range}</p>
+        {sample && <span className="summary-note">Absolute error <b className="num">{Math.abs(result.rr - sample.ref).toFixed(1)}</b></span>}
+        {age && seconds === 60 && <ThresholdBar threshold={age.threshold} rr={result.rr} hw={result.halfWidth['90']} />}
+      </>}
+      <p className="summary-note">{quality}{available && result.peaks.length > 0 && ` · ${result.peaks.length} detected events`}</p>
+    </>}
+    {manual && <p className="review-summary" role="status"><b>Manual tally</b>{manual.count === null ? <span>Unable to verify</span> :
+      <span><strong className="num">{manual.count}</strong> marked in {seconds} s</span>}</p>}
+    {delta !== null && <p className="summary-note"><b className="num">{delta.toFixed(1)}/min</b> difference{age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}</p>}
+    {seconds < 60 && <p className="summary-note">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
+    {verdict && <div className={`verdict ${verdict.kind}`} role="status"><b>{verdict.title}</b><p>{verdict.detail}</p></div>}
+    <button className="btn summary-download" type="button" onClick={exportSummary}>Download summary</button>
+  </section>;
+}

@@ -35,8 +35,7 @@ try {
     if (route === 'sequential') {
       await start.click();
       await page.getByText('Close to the threshold', { exact: true }).waitFor({ timeout: 90000 });
-      await page.getByText('Show automated estimate').click();
-      assert.match(await page.locator('.reading').innerText() + await page.locator('.estimate-details').innerText(), /90% range/);
+      assert.match(await page.locator('.reading').innerText(), /90% range/);
       await page.getByRole('button', { name: 'Recount by hand' }).click();
       await page.getByRole('button', { name: 'Play from start' }).click();
     } else {
@@ -59,7 +58,7 @@ try {
     await page.getByRole('button', { name: 'Compare with estimate' }).click({ timeout: 90000 });
     const elapsed = (performance.now() - begin) / 1000;
     const summary = await page.locator('.review-summary').innerText();
-    assert.match(summary, /Manual review\s+2 marked in 60 s/);
+    assert.match(summary, /Manual tally\s+2 marked in 60 s/);
     assert.equal(await page.getByText('Manual tally available', { exact: true }).count(), 1);
     const engine = await page.evaluate(() => window.finalEstimate);
     assert.ok(engine);

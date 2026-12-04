@@ -82,6 +82,17 @@ export function interpPeak(fb: Float64Array, y: ArrayLike<number>, k: number): n
   return fb[k];
 }
 
+export interface RateCandidate {
+  source: 'half' | 'one' | 'dbl';
+  spectralRate: number;
+  eventRate: number;
+  strength: number;
+  support: number;
+  modelScore?: number;
+  selected: boolean;
+  wave: Float64Array;
+}
+
 export interface Estimate {
   rr: number;                 // breaths / min reported
   rrPeak: number;             // spectral consensus
@@ -97,6 +108,7 @@ export interface Estimate {
   peaks: number[];            // detected breaths (sample indices)
   consensus: Float64Array;    // consensus spectrum on a.fb
   rhythms: { rate: number; strength: number }[];
+  candidates: RateCandidate[];
   hFast: Record<string, number>; // max consensus at f >= T/60 over its overall max (inner band), T in SAFETY_CUTOFFS
   candidateEvidence?: Record<string, ThresholdEvidence>;
 }
@@ -254,6 +266,7 @@ export function estimate(a: Analysis, models: Models, inspect?: (pool: Pool, sco
   let rr = Number.isFinite(rrCount) ? rrCount : rrPeak;
   let outWave = wave, outPeaks = peaks;
   let octave: Estimate['octave'] = 'one';
+  let candidates: RateCandidate[] = [];
   let candidateEvidence: Estimate['candidateEvidence'];
   // ---- v7 hypothesis pool + pairwise ranker
   if (models.ranker) {
@@ -303,6 +316,10 @@ export function estimate(a: Analysis, models: Models, inspect?: (pool: Pool, sco
     for (let j = 1; j < 3; j++) if (pr[j] > pr[jb]) jb = j;
     const tag = TAGS[jb][0];
     const ch = cand[tag];
+    candidates = TAGS.flatMap(([source], i) => feat[`${source}_valid`] ? [{
+      source, spectralRate: cand[source].f * 60, eventRate: cand[source].rc, wave: cand[source].wave,
+      strength: feat[`${source}_h`], support: feat[`${source}_sup`], modelScore: pr[i], selected: i === jb,
+    }] : []);
     rr = Number.isFinite(ch.rc) ? ch.rc : ch.f * 60;
     q.arb_p = Math.max(...pr);
     q.arb_switch = jb !== 1 ? 1 : 0;
@@ -322,7 +339,7 @@ export function estimate(a: Analysis, models: Models, inspect?: (pool: Pool, sco
   return {
     rr, rrPeak, rrCount, octave, halfWidth, scale, q,
     decision: ok ? 'ok' : 'recount',
-    weights: w, order, wave: outWave, peaks: outPeaks, consensus: cons, hFast,
+    weights: w, order, wave: outWave, peaks: outPeaks, consensus: cons, hFast, candidates,
     rhythms: lm.slice(0, 4).map((k) => ({ rate: 60 * interpPeak(fb, ci, k), strength: ci[k] / top })),
     ...(candidateEvidence ? { candidateEvidence } : {}),
   };

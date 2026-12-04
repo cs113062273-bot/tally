@@ -2,6 +2,12 @@ import type { Analysis, Params } from './analysis';
 import { columns, fuse, fusedWave, type Estimate } from './estimator';
 import { hanning, RFFT } from './dsp';
 import { peripheralMotion } from './motionEvidence';
+import { motionMatches } from './motionGuard';
+
+export const MOTION_STEP = .5;
+export const MOTION_SCALE = 1;
+export const QUALITY_STEP = 5;
+export const MOTION_AXES = ['Horizontal', 'Vertical', 'Expansion', 'Rotation'];
 
 type Region = { label: string; wave: Float64Array };
 export type RegionPoint = { x: number; y: number };
@@ -9,7 +15,7 @@ export type RegionName = 'Chest' | 'Belly';
 type RegionSignal = { point: RegionPoint; weight: number; wave: Float64Array };
 
 /** Region markers select model-supported signals in frame coordinates. */
-export function markedRegion(signals: RegionSignal[], point: RegionPoint) {
+export function markedRegion(signals: RegionSignal[], point: RegionPoint, fs: number) {
   const selected = signals.filter(({ point: p }) => Math.abs(p.x - point.x) <= .14 && Math.abs(p.y - point.y) <= .17);
   if (selected.length < 2) return null;
   const weights = selected.map(({ weight }) => weight);
@@ -17,31 +23,32 @@ export function markedRegion(signals: RegionSignal[], point: RegionPoint) {
   const wave = fuse(waves, weights, weights.reduce((a, b) => a + b), waves[0].length);
   const window = hanning(wave.length);
   const power = new RFFT(1024).power(wave.map((v, i) => v * window[i]), new Float64Array(513));
-  let bin = Math.ceil(.12 * 1024 / 10);
-  for (let k = bin + 1; k <= Math.floor(1.5 * 1024 / 10); k++) {
+  const lo = Math.ceil(.12 * 1024 / fs), hi = Math.floor(1.5 * 1024 / fs);
+  let bin = lo;
+  for (let k = lo + 1; k <= hi; k++) {
     if (power[k] > power[bin]) bin = k;
   }
-  return power[bin] > 1e-6 ? { wave, peak: bin * 600 / 1024 } : null;
+  const total = power.subarray(lo, hi + 1).reduce((sum, value) => sum + value, 0);
+  return total > 1e-6 ? { wave, peak: bin * fs * 60 / 1024, blocks: selected.length,
+    concentration: power.subarray(Math.max(lo, bin - 2), Math.min(hi + 1, bin + 3)).reduce((sum, value) => sum + value, 0) / total } : null;
 }
 export interface ReviewWindow {
   start: number;
   end: number;
-  motion: Float32Array;
+  local: number;
   margins: number[];
   jumps: number;
   luminance: number;
   events: number[];
-  intervals: number[];
+  intervals: (number | null)[];
 }
 
-export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: boolean, luminance: number[]) {
+export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: boolean, luminance: number[], showDiagnostics = usable) {
   const { X, T, gh, gw } = a;
   const blocks = gh * gw;
   const margins = peripheralMotion(a);
   const windows: ReviewWindow[] = [];
-  const step = 5 * p.fs;
-  for (let start = 0; start < T; start += step) {
-    const end = Math.min(T, start + step);
+  const motionBetween = (start: number, end: number) => {
     const motion = new Float32Array(blocks);
     for (let b = 0; b < blocks; b++) {
       const u = b * T, v = (b + blocks) * T;
@@ -55,10 +62,26 @@ export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: bool
       const n = end - start;
       motion[b] = Math.sqrt(Math.max(0, square / n - (su * su + sv * sv) / (n * n)));
     }
-    const peaks = usable && e.decision === 'ok' ? e.peaks.filter((t) => start <= t && t < end) : [];
+    return motion;
+  };
+  const maps = Array.from({ length: Math.ceil(T / (MOTION_STEP * p.fs)) }, (_, i) => {
+    const center = Math.round(i * MOTION_STEP * p.fs);
+    const start = Math.max(0, center - p.fs), end = Math.min(T, center + p.fs);
+    return { start: start / p.fs, end: end / p.fs, motion: motionBetween(start, end) };
+  });
+  const step = QUALITY_STEP * p.fs;
+  const events = usable && e.decision === 'ok' ? e.peaks.map((tick, i) => ({ tick,
+    interval: i === 0 ? null : (tick - e.peaks[i - 1]) / p.fs,
+  })) : [];
+  for (let start = 0; start < T; start += step) {
+    const end = Math.min(T, start + step);
+    const motion = motionBetween(start, end);
+    const interior = motion.filter((_, b) => b % gw > 0 && b % gw < gw - 1 && Math.floor(b / gw) > 0 && Math.floor(b / gw) < gh - 1);
+    const peaks = events.filter(({ tick }) => start <= tick && tick < end);
     const brightness = luminance.slice(start, end);
     windows.push({
-      start: start / p.fs, end: end / p.fs, motion,
+      start: start / p.fs, end: end / p.fs,
+      local: Math.sqrt(interior.reduce((sum, value) => sum + value ** 2, 0) / Math.max(1, interior.length)),
       margins: margins.map((axis) => {
         const segment = axis.subarray(start, end);
         const mean = segment.reduce((sum, v) => sum + v, 0) / segment.length;
@@ -66,8 +89,8 @@ export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: bool
       }),
       jumps: a.jumpFrames.filter((t) => start <= t && t < end).length,
       luminance: brightness.reduce((sum, value) => sum + value, 0) / brightness.length,
-      events: peaks.map((t) => t / p.fs),
-      intervals: peaks.slice(1).map((t, i) => (t - peaks[i]) / p.fs),
+      events: peaks.map(({ tick }) => tick / p.fs),
+      intervals: peaks.map(({ interval }) => interval),
     });
   }
 
@@ -106,9 +129,12 @@ export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: bool
   }
 
   return {
-    windows, regions, regionSignals, cell: p.cell, blockCells: p.bcells,
-    spectrum: usable && e.rhythms.length ? Array.from(a.fb, (f, i) => ({ rate: f * 60, strength: a.inner[i] ? e.consensus[i] : 0 })) : [],
-    rhythms: usable ? e.rhythms : [],
-    octave: usable ? e.octave : undefined,
+    windows, maps, margins, regions, regionSignals, fs: p.fs, cell: p.cell, blockCells: p.bcells,
+    spectrum: showDiagnostics ? Array.from(a.fb, (f, i) => ({ rate: f * 60, strength: e.consensus[i] })) : [],
+    rhythms: showDiagnostics ? e.rhythms : [],
+    octave: showDiagnostics ? e.octave : undefined,
+    candidates: showDiagnostics ? e.candidates.map(({ wave, ...candidate }) => ({ ...candidate,
+      matches: motionMatches(a, wave, Number.isFinite(candidate.eventRate) ? candidate.eventRate : candidate.spectralRate, p, margins),
+    })) : [],
   };
 }

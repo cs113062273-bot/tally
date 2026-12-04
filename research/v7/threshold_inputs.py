@@ -89,7 +89,7 @@ def run_shard(task):
     if remaining:
         manifest = WORK / f'{name}.json'
         manifest.write_text(json.dumps(remaining), encoding='utf-8')
-        entry = 'eval_motion_guard.ts' if mode == 'guard' else 'threshold_study.ts'
+        entry = 'eval_motion_guard.ts' if mode in ('guard', 'separation') else 'threshold_study.ts'
         command = ['node', 'node_modules/tsx/dist/cli.mjs', f'scripts/{entry}', mode,
                    str(manifest), str(CACHE), str(models), str(scratch)]
         run = subprocess.run(command, cwd=ROOT / 'web', capture_output=True, text=True, encoding='utf-8', errors='replace')

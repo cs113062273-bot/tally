@@ -20,6 +20,8 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+      - name: Record deployed source revision
+        run: printf '{"commit":"%s"}\n' "$GITHUB_SHA" > web/dist/build-info.json
       - name: Check breathing assessment
         working-directory: web
         env:

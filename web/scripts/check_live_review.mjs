@@ -121,7 +121,7 @@ try {
     }
   });
   const confirm = button('Confirm my full-minute tally');
-  const cameraError = page.locator('.reading [role="alert"]');
+  const cameraError = page.locator('.panel [role="alert"]');
   await confirm.or(cameraError).waitFor({ timeout: 20000 });
   assert.equal(await cameraError.count(), 0,
     JSON.stringify({ message: await cameraError.allTextContents(), samples: await page.evaluate(() => window.cameraDiagnostics) }));

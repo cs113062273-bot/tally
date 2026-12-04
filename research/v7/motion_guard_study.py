@@ -21,11 +21,12 @@ def build(phase, data, workers):
     if phase == 'clinic':
         jobs = data.loc[data.domain.eq('vep'), ['id', 'key']].to_dict('records')
     else:
-        jobs = list(stress_jobs(data, confirm=phase == 'confirm', guard_holdout=phase == 'holdout'))
+        jobs = list(stress_jobs(data, confirm=phase == 'confirm', guard_holdout=phase in ('holdout', 'separation')))
     model = ROOT / 'web/src/engine/models.json'
     n = min(workers, len(jobs))
     with ThreadPoolExecutor(n) as pool:
-        list(pool.map(run_shard, [('guard', f'guard_{phase}_{i}', jobs[i::n], model) for i in range(n)]))
+        mode = 'separation' if phase == 'separation' else 'guard'
+        list(pool.map(run_shard, [(mode, f'guard_{phase}_{i}', jobs[i::n], model) for i in range(n)]))
 
 
 def records(name):
@@ -106,13 +107,39 @@ def summarize(data):
         indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
+def summarize_separation():
+    rows = pd.DataFrame(records('separation'))
+    previous = pd.read_csv(OUT / 'predictions.csv').query("phase == 'holdout' and cutoff == 50")
+    paired = rows.merge(previous[['id', 'condition', 'ref', 'direct_before', 'rate']], on='id', suffixes=('', '_archived'), validate='one_to_one')
+    assert len(paired) == len(rows) == 48 and (paired.rate - paired.rate_archived).abs().max() < 1e-5
+    report = []
+    for condition, group in [('all', paired), *paired.groupby('condition')]:
+        for policy, accepted, rates, direct in (
+            ('v6', group.baselineOK, group.rate, group.direct_before),
+            ('v6 + motion guard', group.baselineOK & ~group.obscured, group.rate, group.direct_before & ~group.obscured),
+            ('v6 + guard + periodic residual', (group.baselineOK & ~group.obscured) | group.recovered,
+             group.afterRate, group.afterKind.eq('fast')),
+        ):
+            count = int(accepted.sum())
+            report.append(dict(condition=condition, policy=policy, clips=len(group), accepted=count,
+                withheld=len(group) - count, false_alerts=int((accepted & direct & group.ref.lt(50)).sum()),
+                accepted_mae=float((rates[accepted] - group.ref[accepted]).abs().mean()) if count else None))
+    (OUT / 'separation.json').write_text(json.dumps({
+        'scope': 'Fixed 48 AIR clean and perturbation pairs. Residual inference runs only after the frozen motion guard refuses.',
+        'recovered': int(paired.recovered.sum()), 'results': report,
+    }, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('phase', choices=('clinic', 'stress', 'confirm', 'holdout', 'summarize', 'verify'))
+    parser.add_argument('phase', choices=('clinic', 'stress', 'confirm', 'holdout', 'separation', 'summarize-separation', 'summarize', 'verify'))
     parser.add_argument('--workers', type=int, default=4)
     args = parser.parse_args()
     if args.phase == 'verify':
         verify_published()
+        return
+    if args.phase == 'summarize-separation':
+        summarize_separation()
         return
     WORK.mkdir(parents=True, exist_ok=True)
     data = roster()

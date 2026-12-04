@@ -1,0 +1,65 @@
+{
+  "children": 195,
+  "reference_fast": 42,
+  "reference_below": 153,
+  "all_point_mae": 5.004668596216781,
+  "available_rate_mae": 2.158610764772161,
+  "available_rates": 102,
+  "interval_hits": 178,
+  "available_interval_hits": 95,
+  "states": {
+    "fast": 8,
+    "normal": 0,
+    "recount": 53,
+    "borderline": 41,
+    "repeat": 0,
+    "quality": 85,
+    "motion": 8,
+    "dark": 0,
+    "flat": 0,
+    "insufficient": 0,
+    "short": 0
+  },
+  "fast_states": {
+    "fast": 8,
+    "normal": 0,
+    "recount": 3,
+    "borderline": 16,
+    "repeat": 0,
+    "quality": 15,
+    "motion": 0,
+    "dark": 0,
+    "flat": 0,
+    "insufficient": 0,
+    "short": 0
+  },
+  "below_states": {
+    "fast": 0,
+    "normal": 0,
+    "recount": 50,
+    "borderline": 25,
+    "repeat": 0,
+    "quality": 70,
+    "motion": 8,
+    "dark": 0,
+    "flat": 0,
+    "insufficient": 0,
+    "short": 0
+  },
+  "correct_direct_alerts": 8,
+  "false_direct_alerts": 0,
+  "fast_waiting_for_review": 34,
+  "completed_manual_assessments": 0,
+  "archived": {
+    "point_mae": 4.6747116231270756,
+    "interval_hits": 178,
+    "max_point_difference": 61.578878875928616
+  },
+  "large_underestimate": {
+    "ref": 72,
+    "rr": 8.942356617282918,
+    "hw": 114.53703398196387,
+    "gate": "quality",
+    "threshold": 50
+  }
+}

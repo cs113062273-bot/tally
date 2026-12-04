@@ -1,0 +1,195 @@
+{
+  "scope": "Fixed 48 AIR clean and perturbation pairs. Residual inference runs only after the frozen motion guard refuses.",
+  "recovered": 21,
+  "results": [
+    {
+      "condition": "all",
+      "policy": "v6",
+      "clips": 48,
+      "accepted": 43,
+      "withheld": 5,
+      "false_alerts": 18,
+      "accepted_mae": 29.9943958262266
+    },
+    {
+      "condition": "all",
+      "policy": "v6 + motion guard",
+      "clips": 48,
+      "accepted": 7,
+      "withheld": 41,
+      "false_alerts": 1,
+      "accepted_mae": 11.702959637015026
+    },
+    {
+      "condition": "all",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 48,
+      "accepted": 28,
+      "withheld": 20,
+      "false_alerts": 4,
+      "accepted_mae": 15.978534646853666
+    },
+    {
+      "condition": "clean",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 4,
+      "withheld": 4,
+      "false_alerts": 0,
+      "accepted_mae": 0.7946227805562263
+    },
+    {
+      "condition": "clean",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 4,
+      "withheld": 4,
+      "false_alerts": 0,
+      "accepted_mae": 0.7946227805562263
+    },
+    {
+      "condition": "clean",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 4,
+      "withheld": 4,
+      "false_alerts": 0,
+      "accepted_mae": 0.7946227805562263
+    },
+    {
+      "condition": "local_103",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 7,
+      "withheld": 1,
+      "false_alerts": 2,
+      "accepted_mae": 30.948284027896115
+    },
+    {
+      "condition": "local_103",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 3,
+      "withheld": 5,
+      "false_alerts": 1,
+      "accepted_mae": 26.247408778960093
+    },
+    {
+      "condition": "local_103",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 6,
+      "withheld": 2,
+      "false_alerts": 1,
+      "accepted_mae": 21.274104178773197
+    },
+    {
+      "condition": "rotation_096",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 8,
+      "withheld": 0,
+      "false_alerts": 0,
+      "accepted_mae": 31.98027055974576
+    },
+    {
+      "condition": "rotation_096",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 0,
+      "withheld": 8,
+      "false_alerts": 0,
+      "accepted_mae": null
+    },
+    {
+      "condition": "rotation_096",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 5,
+      "withheld": 3,
+      "false_alerts": 0,
+      "accepted_mae": 9.526627269175695
+    },
+    {
+      "condition": "shift_053",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 8,
+      "withheld": 0,
+      "false_alerts": 0,
+      "accepted_mae": 7.8066920105014574
+    },
+    {
+      "condition": "shift_053",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 0,
+      "withheld": 8,
+      "false_alerts": 0,
+      "accepted_mae": null
+    },
+    {
+      "condition": "shift_053",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 2,
+      "withheld": 6,
+      "false_alerts": 0,
+      "accepted_mae": 3.6599264745123943
+    },
+    {
+      "condition": "shift_132",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 8,
+      "withheld": 0,
+      "false_alerts": 8,
+      "accepted_mae": 53.575933408017164
+    },
+    {
+      "condition": "shift_132",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 0,
+      "withheld": 8,
+      "false_alerts": 0,
+      "accepted_mae": null
+    },
+    {
+      "condition": "shift_132",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 6,
+      "withheld": 2,
+      "false_alerts": 2,
+      "accepted_mae": 25.476608000055364
+    },
+    {
+      "condition": "zoom_110",
+      "policy": "v6",
+      "clips": 8,
+      "accepted": 8,
+      "withheld": 0,
+      "false_alerts": 8,
+      "accepted_mae": 40.3799216730164
+    },
+    {
+      "condition": "zoom_110",
+      "policy": "v6 + motion guard",
+      "clips": 8,
+      "accepted": 0,
+      "withheld": 8,
+      "false_alerts": 0,
+      "accepted_mae": null
+    },
+    {
+      "condition": "zoom_110",
+      "policy": "v6 + guard + periodic residual",
+      "clips": 8,
+      "accepted": 5,
+      "withheld": 3,
+      "false_alerts": 1,
+      "accepted_mae": 21.75264332436062
+    }
+  ]
+}
