@@ -17,7 +17,7 @@ const modes = ['manual', 'alongside', 'rescue'];
 const instructions = {
   manual: 'Choose “Count by hand only”, play the clip, and mark each breath. Save your tally when the minute ends.',
   alongside: 'Count alongside Tally. Use the original analysis and result to check your count.',
-  rescue: 'Count alongside Tally, then review event differences with Rescue when it becomes available.',
+  rescue: 'Count alongside Tally, then use Rescue to inspect disputed breaths or recording quality.',
 };
 const rows = [];
 const output = join(tmpdir(), `tally-reader-${slot}-${Date.now()}.json`);
@@ -55,19 +55,30 @@ try {
       const stop = document.createElement('button');
       stop.textContent = 'Leave trial unresolved';
       controls.append(finish, stop);
+      const qualityAnswer = document.createElement('select');
+      qualityAnswer.setAttribute('aria-label', 'Why was the AI estimate withheld?');
+      qualityAnswer.hidden = true;
+      for (const [value, label] of [['', 'Why was the estimate withheld?'], ['motion', 'Camera or frame movement'],
+        ['visibility', 'Low light or limited view'], ['signal', 'Unclear breathing signal'], ['unknown', 'Unsure']]) {
+        qualityAnswer.add(new Option(label, value));
+      }
+      controls.append(qualityAnswer);
       document.body.prepend(controls);
       if (mode !== 'rescue') {
         const style = document.createElement('style');
-        style.textContent = '.rescue-stage,.rescue-entry,.enhance-toggle { display: none !important; }';
+        style.textContent = '.rescue-stage,.rescue-entry,.quality-rescue-entry,.enhance-toggle { display: none !important; }';
         document.head.append(style);
       }
       for (const el of document.querySelectorAll('.actions button')) {
         if (el.innerText !== startName) el.style.display = 'none';
       }
+      let reviewActions = 0;
       document.addEventListener('click', (e) => {
-        if (e.target.closest('button')?.innerText === startName && window.pilotStarted === undefined) {
+        const button = e.target.closest('button');
+        if (button?.innerText === startName && window.pilotStarted === undefined) {
           window.pilotStarted = performance.now();
         }
+        if (button?.closest('.rescue-panel')) reviewActions++;
       }, true);
       let savedAt = null, replayStart = null, replayMs = 0;
       const video = document.querySelector('video');
@@ -79,8 +90,12 @@ try {
         const manualSaved = !!document.querySelector('.assessment-summary .review-summary');
         if (manualSaved) savedAt ??= performance.now();
         const busy = !!document.querySelector('.sample-progress progress');
-        finish.disabled = !manualSaved || busy;
+        qualityAnswer.hidden = !document.querySelector('.assessment-summary .withheld');
+        finish.disabled = !manualSaved || busy || (!qualityAnswer.hidden && !qualityAnswer.value);
       }).observe(document.getElementById('root'), { childList: true, subtree: true });
+      qualityAnswer.addEventListener('change', () => {
+        finish.disabled = !qualityAnswer.value || !document.querySelector('.assessment-summary .review-summary');
+      });
       const finishTrial = unresolved => {
         if (window.pilotObservation) return;
         const tally = document.querySelector('.assessment-summary .review-summary strong');
@@ -93,6 +108,8 @@ try {
           elapsed_s: window.pilotStarted === undefined ? null : (performance.now() - window.pilotStarted) / 1000,
           replay_s: (replayMs + (replayStart === null ? 0 : performance.now() - replayStart)) / 1000,
           original, final, unresolved: unresolved || final === null,
+          review_actions: reviewActions,
+          withheld_reason: qualityAnswer.hidden ? null : qualityAnswer.value || null,
           app_decision: mode === 'manual' ? null : aiStatus?.contains('fast') ? 'at_or_above'
             : aiStatus?.contains('normal') ? 'below' : 'unresolved',
         };
@@ -107,11 +124,13 @@ try {
     }
     if (setup) console.log(`Ready: ${mode}`);
     else {
-      const { original, final, elapsed_s, replay_s, app_decision, unresolved } = observation;
+      const { original, final, elapsed_s, replay_s, app_decision, unresolved, review_actions, withheld_reason } = observation;
       const decision = final === null ? 'unresolved' : final >= cutoff ? 'at_or_above' : 'below';
       rows.push({ mode, scene: scene + 1, reference_marks: reference, original, final, elapsed_s: elapsed_s === null ? null : +elapsed_s.toFixed(2),
         replay_s: replay_s === null ? null : +replay_s.toFixed(2),
         absolute_count_error: final === null ? null : Math.abs(final - reference), unresolved,
+        review_actions, withheld_reason,
+        changed_toward_error: original === null || final === null ? null : Math.abs(final - reference) > Math.abs(original - reference),
         decision, app_decision, missed_fast: reference >= cutoff && decision === 'below' });
       writeFileSync(output, JSON.stringify({ participant_slot: slot, cutoff, rows }, null, 2) + '\n');
       console.log(output);

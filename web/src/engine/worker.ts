@@ -6,6 +6,7 @@ import { reviewEvidence } from './reviewEvidence';
 import { frameVisibility } from './visibility';
 import { evaluateReading } from './reading';
 import { previewField, type MotionField } from './motionPreview';
+import { independentReviewSignals, type ReviewSignals } from './reviewSignals';
 import modelsJson from './models.json';
 
 const shipped = modelsJson as unknown as Models;
@@ -26,6 +27,7 @@ export interface Snapshot {
   motion: { state: MotionCheck; matches: MotionMatch[] };
   evidence: ReturnType<typeof reviewEvidence>;
   preview: MotionField | null;
+  reviewSignals?: ReviewSignals;
 }
 export type FromWorker =
   | { type: 'progress'; t: number }
@@ -39,7 +41,7 @@ function snapshot(): Snapshot | null {
   if (!a) return null;
   const { estimation: e, motion, gate } = evaluateReading(a, models, visibility);
   const evidence = reviewEvidence(a, e, models.params, gate === 'available', visibility.map(({ brightness }) => brightness),
-    gate === 'available' || gate === 'motion');
+    gate === 'available' || gate === 'motion' || gate === 'quality', visibility.map(({ contrast }) => contrast));
   // per-block reliability, max over the three channels (u, v, intensity)
   const nb = a.gh * a.gw;
   const heat = new Float32Array(nb);
@@ -50,6 +52,7 @@ function snapshot(): Snapshot | null {
     hFast: e.hFast, tau: models.safety?.tau,
     wave: e.wave, peaks: e.peaks, heat, gh: a.gh, gw: a.gw, covered: a.T, T: sa.T, nJumps: a.nJumps,
     ms: performance.now() - t0, motionObscured: gate === 'motion', gate, motion, evidence, preview,
+    reviewSignals: gate === 'available' ? independentReviewSignals(a, e, models.params) : undefined,
   };
 }
 

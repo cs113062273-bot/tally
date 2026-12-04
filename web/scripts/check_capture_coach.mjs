@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const browser = await chromium.launch({ channel: process.env.TALLY_BROWSER ?? 'chrome' });
@@ -32,15 +33,29 @@ try {
   await page.getByRole('button', { name: 'Use camera' }).click();
   const coach = page.getByRole('status', { name: 'Capture quality' });
   await coach.getByText('Framing ready').waitFor();
+  const measurements = [];
   for (const [scene, hint] of [['dark', 'Add more light'], ['detail', 'Check focus and clear the view'],
     ['camera', 'Steady the camera'], ['local', 'Wait for large movements to settle'], ['frames', 'Camera preview is interrupted']]) {
+    const started = performance.now();
     await page.evaluate(scene => { window.scene = scene; }, scene);
     await coach.getByText(hint, { exact: true }).waitFor({ timeout: 7000 });
+    const detected = performance.now();
     await page.evaluate(() => { window.scene = 'clear'; });
     await coach.getByText('Framing ready').waitFor();
+    measurements.push({ scene, cue_ms: Math.round(detected - started), recovery_ms: Math.round(performance.now() - detected) });
   }
+  let falseAlerts = 0;
+  for (let index = 0; index < 16; index++) {
+    await page.waitForTimeout(250);
+    falseAlerts += Number(!await coach.getByText('Framing ready', { exact: true }).isVisible());
+  }
+  assert.equal(falseAlerts, 0, 'Stable preview should remain ready');
   assert.ok(await page.locator('.capture-guide').isVisible());
+  const result = { scope: 'Desktop scripted synthetic webcam. Transition times include browser locator polling.',
+    clear_samples: 16, clear_false_alerts: falseAlerts, measurements };
+  if (process.env.TALLY_CAPTURE_RESULT) writeFileSync(process.env.TALLY_CAPTURE_RESULT, JSON.stringify(result, null, 2) + '\n');
   console.log('PASS live preview lighting, detail, global motion, local activity, frame interruption and recovery');
+  console.log(JSON.stringify(result));
 } finally {
   await browser.close();
 }

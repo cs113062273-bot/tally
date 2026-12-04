@@ -2,6 +2,10 @@
 
 **Tally estimates a child's breathing rate from video and makes uncertain counts reviewable.**
 
+**Rescue** uses separate model-weighted image regions and local rhythm evidence to flag breaths that may be missing
+from both the hand tally and AI event list. Quality Rescue locates problems in recordings that were withheld.
+Try either workflow under **Try a Rescue case**. [Fixed-budget results and acceptance record](results/RESCUE_UPGRADE.md)
+
 The WHO IMCI assessment uses a one-minute breath count to check for fast breathing in children with cough or difficult
 breathing. Across studies, a median of 39% of manual counts by non-physician health workers fell within ±2 breaths/min
 of a reference (Khan et al. 2022). Tally estimates a rate on the device while an operator counts, or lets the operator

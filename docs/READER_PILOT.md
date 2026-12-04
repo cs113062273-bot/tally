@@ -14,7 +14,8 @@ participant's assigned slot. Setup can be checked with `--check-setup`. The read
 Anonymous measurements are written to a local temporary JSON file after each trial. The script collects no names,
 camera input or screen recordings. Review consent before including any results in a public summary.
 
-Report elapsed wall seconds from workflow start to **Finish trial**, seconds spent replaying after the first saved tally, mean absolute count error among successful manual tallies,
+Report elapsed wall seconds from workflow start to **Finish trial**, seconds spent replaying after the first saved tally, number of review actions,
+the selected withheld reason, revisions that increased absolute count error, mean absolute count error among successful manual tallies,
 and unresolved results and missed elevated cases with all initiated trials in their denominators. Reference counts are
 the authored motion peaks inside the displayed minute. At the common 50/min cut-off, a below-cut-off result on
 a reference count of 50 or above is a miss. Record manual tally completion separately from app decision completion.

@@ -1,17 +1,20 @@
 import type { Snapshot } from '../engine/worker';
 import { MOTION_AXES } from '../engine/reviewEvidence';
-import { AGE_BANDS, type AgeBand, type Verdict } from '../lib/clinical';
+import { AGE_BANDS, type AgeBand } from '../lib/clinical';
+import type { assessmentState } from '../lib/assessment';
+import { FS } from '../lib/capture';
 import { ThresholdBar } from './ThresholdBar';
-import { rescueOutcome, type RescuePlan, type ReviewEdit } from '../lib/rescue';
+import type { RescuePlan, ReviewEdit } from '../lib/rescue';
 
 const labels = {
   available: 'Estimate available', motion: 'Matched frame-edge motion', insufficient: 'Insufficient motion evidence',
   quality: 'Unclear breathing signal', dark: 'Sustained low light', flat: 'Obscured or low-detail view',
 };
 
-export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, verdict, rescue }: {
-  result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: { count: number | null } | null;
-  sample?: { ref: number; title: string; models?: string } | null; exampleAge?: boolean; verdict: Verdict | null;
+export function AssessmentSummary({ result, band, seconds, manual, sample, exampleAge, assessment, rescue, simulation }: {
+  result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: { count: number | null; times?: number[] } | null;
+  sample?: { ref: number; title: string; models?: string } | null; exampleAge?: boolean;
+  assessment: ReturnType<typeof assessmentState>; simulation?: string;
   rescue?: { plan: RescuePlan; edits: ReviewEdit[] };
 }) {
   const age = AGE_BANDS.find(option => option.id === band);
@@ -22,7 +25,8 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
   const delta = result && available && seconds === 60 && manual?.count != null ? Math.abs(result.rr - manual.count) : null;
   const crosses = delta !== null && age && result && manual?.count != null && ((result.rr >= age.threshold) !== (manual.count >= age.threshold));
   const title = sample ? 'Sample result' : 'Assessment summary';
-  const reviewed = rescue ? rescueOutcome(rescue.plan, rescue.edits) : null;
+  const { outcome: reviewed, verdict, usedCount, source, requiresNewObservation } = assessment;
+  const eventTimes = (times: number[]) => times.map(time => time.toFixed(2)).join(', ');
   const exportSummary = () => {
     const lines = ['Tally · Respiratory assessment',
       `Age group: ${age?.short ?? 'Not selected'}`, `Observation: ${seconds} seconds`,
@@ -30,13 +34,19 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
       `AI estimate: ${result ? available ? `${result.rr.toFixed(1)} breaths/min` : 'Withheld' : 'Not run'}`,
       ...(range ? [`90% prediction interval: ${range} breaths/min`] : []),
       `Manual tally: ${manual ? manual.count === null ? 'Unable to verify' : `${manual.count} marked in ${seconds} s` : 'Not recorded'}`,
+      ...(simulation ? [`Training scenario: ${simulation}`] : []),
+      ...(manual?.times ? [`Original hand marks (s): ${eventTimes(manual.times)}`] : []),
+      ...(result && available ? [`Original AI events (s): ${eventTimes(result.peaks.map(tick => tick / FS))}`] : []),
+      `Hand tally used for the decision: ${usedCount === null ? 'None' : `${usedCount} (${source})`}`,
+      `Fresh observation required: ${requiresNewObservation ? 'Yes' : 'No'}`,
       ...(delta === null ? [] : [`Difference: ${delta.toFixed(1)} breaths/min${age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}`]),
       `Signal: ${quality}`, `Decision: ${verdict?.title ?? (seconds < 60 ? 'Short observation' : 'Manual tally only')}`,
       ...(verdict ? [`Next step: ${verdict.detail}`] : []),
-      ...(reviewed && rescue ? [
+      ...(reviewed && rescue && assessment.active ? [
         `Rescue: ${rescue.plan.matched} paired, ${reviewed.pending} pending, ${reviewed.uncertain} unclear${rescue.plan.phaseAdjusted ? ' · alternate waveform phase' : ''}`,
         ...(reviewed.pending || reviewed.uncertain || !rescue.edits.length ? [] : [`Reviewed tally: ${reviewed.count} marked in ${seconds} s`]),
-        ...rescue.edits.map(({ event, decision }, index) => `Review ${index + 1}: ${event.time.toFixed(2)} s · ${event.source === 'model' ? 'AI only' : 'manual only'} · ${decision}`),
+        ...(assessment.reviewed === null ? [] : [`Reviewed event timestamps (s): ${eventTimes(reviewed.revisedEvents.map(mark => mark.time))}`]),
+        ...rescue.edits.map(({ event, decision, newTime }, index) => `Review ${index + 1}: ${event.time.toFixed(2)} s · ${event.source} ${event.id} · ${decision}${newTime === undefined ? '' : ` → ${newTime.toFixed(2)} s`}`),
       ] : []),
       ...(sample ? [`Synthetic reference: ${sample.ref.toFixed(1)} breaths/min`] : []),
       `Engine: ${result ? sample?.models ?? 'Tally v6 with motion and visibility checks' : 'Manual only'}`,
@@ -51,6 +61,7 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
 
   return <section className="assessment-summary reading" aria-label={title}>
     <div className="analysis-heading"><h2>{title}</h2><span className="num">{seconds} s</span></div>
+    {simulation && <p className="summary-note">{simulation}</p>}
     {age && <div className="row age-summary"><span>{exampleAge ? 'Example age' : 'Age group'} <b>{age.short}</b></span>
       {seconds === 60 && <span className="num">Cut-off {age.threshold}/min</span>}</div>}
     {result && <>
@@ -69,8 +80,10 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
     {manual && <p className="review-summary" role="status"><b>Manual tally</b>{manual.count === null ? <span>Unable to verify</span> :
       <span><strong className="num">{manual.count}</strong> marked in {seconds} s</span>}</p>}
     {delta !== null && <p className="summary-note"><b className="num">{delta.toFixed(1)}/min</b> difference{age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}</p>}
-    {reviewed && rescue?.edits.length ? <p className="review-summary rescue-summary" data-reviewed-count={reviewed.pending || reviewed.uncertain ? undefined : reviewed.count}><b>Rescue review</b><span>{reviewed.pending || reviewed.uncertain
-      ? `${reviewed.pending} pending · ${reviewed.uncertain} unclear` : `${reviewed.count} after review`}</span></p> : null}
+    {reviewed && assessment.active && (reviewed.pending > 0 || reviewed.uncertain > 0 || assessment.reviewed !== null) &&
+      <p className="review-summary rescue-summary" data-reviewed-count={assessment.reviewed ?? undefined}><b>Rescue review</b><span>{reviewed.pending || reviewed.uncertain
+        ? `${reviewed.pending} pending · ${reviewed.uncertain} unclear` : `${assessment.reviewed} after review`}</span></p>}
+    {source === 'reviewed hand tally' && <p className="summary-note">Decision uses the reviewed tally.</p>}
     {seconds < 60 && <p className="summary-note">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
     {verdict && <div className={`verdict ${verdict.kind}`} role="status"><b>{verdict.title}</b><p>{verdict.detail}</p></div>}
     <button className="btn summary-download" type="button" onClick={exportSummary}>Download summary</button>

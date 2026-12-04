@@ -6,8 +6,9 @@ import { StreamAnalyzer } from '../src/engine/stream';
 import { frameVisibility } from '../src/engine/visibility';
 import { evaluateReading } from '../src/engine/reading';
 import { reviewEvidence } from '../src/engine/reviewEvidence';
+import { independentReviewSignals } from '../src/engine/reviewSignals';
 import type { Models } from '../src/engine/estimator';
-import { alternatePhase, matchEvents, medianGap, planRescue, rescueOutcome } from '../src/lib/rescue';
+import { alternatePhase, matchEvents, medianGap, planRescue, rankRescue, rescueOutcome, sharedMissCandidates, type ReviewStrategy } from '../src/lib/rescue';
 
 const models = JSON.parse(readFileSync('src/engine/models.json', 'utf8')) as Models;
 const fs = models.params.fs, width = 320, height = 180, seconds = 60, cutoff = 50, budget = 12;
@@ -19,6 +20,11 @@ const strategies = ['sequential', 'random', 'low-quality', 'rescue-unadjusted', 
 type Strategy = typeof strategies[number];
 const fixtures = [];
 const trials = [];
+const extendedOut = process.argv[3];
+const extra: { id: string; path: string }[] = process.argv[4] ? JSON.parse(readFileSync(process.argv[4], 'utf8')) : [];
+const extendedTrials: { fixture: string; kind: string; split: string; errors: number; alerts: number; stats: Record<string, { found: number; seconds: number; error: number; wrong: boolean }> }[] = [];
+const budgets = [5, 10, 12, 20, 30, 60];
+const variants: ReviewStrategy[] = ['interval', 'spectrum', 'regions', 'estimators', 'full', 'without-regions', 'without-spectrum', 'without-quality'];
 
 const paired = matchEvents([0, .4, 1], [.3, .9], .32);
 assert.deepEqual(paired.pairs, [[1, 0], [2, 1]], 'Choose a one-to-one alignment with lower timing error');
@@ -47,8 +53,7 @@ function shuffle<T>(input: T[], random: () => number) {
   return output;
 }
 
-for (const fixture of fixtureNames) {
-  const base = `public/samples/training-${fixture}`;
+for (const { id: fixture, path: base } of [...fixtureNames.map(id => ({ id, path: `public/samples/training-${id}` })), ...extra]) {
   const bytes = execFileSync('ffmpeg', ['-v', 'error', '-i', `${base}.mp4`, '-t', String(seconds),
     '-vf', `fps=${fs},scale=${width}:${height}:flags=area,format=gray`, '-f', 'rawvideo', 'pipe:1'], { maxBuffer: 40 * 1024 * 1024 });
   assert.equal(bytes.length, width * height * fs * seconds);
@@ -60,12 +65,14 @@ for (const fixture of fixtureNames) {
   });
   const analysis = stream.analysis()!;
   const { estimation, gate } = evaluateReading(analysis, models, visibility);
-  const evidence = reviewEvidence(analysis, estimation, models.params, gate === 'available', visibility.map(frame => frame.brightness));
+  const evidence = reviewEvidence(analysis, estimation, models.params, gate === 'available', visibility.map(frame => frame.brightness),
+    true, visibility.map(frame => frame.contrast));
   const meta = JSON.parse(readFileSync(`${base}.json`, 'utf8')) as { breath_times: number[] };
   // The authored waveform reaches full inhalation 40% into each supplied cycle.
   const truth = meta.breath_times.slice(0, -1).map((onset, i) => onset + .4 * (meta.breath_times[i + 1] - onset)).filter(t => t < seconds);
   const model = estimation.peaks.map(tick => tick / fs);
   const alternate = alternatePhase(estimation.wave, estimation.rr, fs);
+  const tracks = extendedOut ? independentReviewSignals(analysis, estimation, models.params) : null;
   const strict = matchEvents(truth, model, Math.min(.35, .35 * medianGap(truth)));
   const inverted = matchEvents(truth, alternate, Math.min(.35, .35 * medianGap(truth)));
   fixtures.push({ fixture, gate, truth_events: truth.length, v6_events: model.length,
@@ -74,21 +81,27 @@ for (const fixture of fixtureNames) {
     opposite_phase_f1: 2 * inverted.pairs.length / (truth.length + alternate.length) });
   if (gate !== 'available') continue;
 
-  for (const kind of errors) for (let seed = 1; seed <= 6; seed++) {
+  const challengeKinds = [...errors, 'clean', 'ai-spurious', 'mixed'] as const;
+  const schedules = [...errors.flatMap(kind => [1, 2, 3, 4, 5, 6].map(seed => ({ kind, seed, extended: !fixtureNames.includes(fixture) }))),
+    ...(extendedOut ? challengeKinds.flatMap(kind => [707, 1103, 1721, 2711].map(seed => ({ kind, seed, extended: true }))) : [])];
+  for (const { kind, seed, extended } of schedules) {
     const neededToCross = truth.length - cutoff + 1;
     if (kind === 'near-cut-off burst' && (neededToCross < 1 || neededToCross > 6)) continue;
     const random = seeded(417 * seed + 73 * fixtureNames.indexOf(fixture));
     const index = Math.floor(3 + random() * (truth.length - 9));
     const distributed = shuffle(truth.map((_, i) => i), random).slice(0, 4);
-    const omitted = kind === 'misses' || kind === 'shared-misses' ? distributed : kind === 'burst' ? [index, index + 1, index + 2, index + 3]
+    const omitted = kind === 'misses' || kind === 'shared-misses' || kind === 'mixed' ? distributed : kind === 'burst' ? [index, index + 1, index + 2, index + 3]
       : kind === 'near-cut-off burst' ? Array.from({ length: neededToCross }, (_, i) => index + i)
       : kind === 'half-rate' ? truth.flatMap((_, i) => i % 2 ? [i] : []) : [];
-    const spurious = kind === 'duplicates' ? distributed.map(i => Math.min(seconds - .01, truth[i] + .27))
+    const spurious = kind === 'duplicates' || kind === 'mixed' ? distributed.map(i => Math.min(seconds - .01, truth[i] + .27))
       : kind === 'non-breath motion' ? [0, 1, 2, 3].map(i => truth[index + i] + .5 * (truth[index + i + 1] - truth[index + i])) : [];
-    const manual = truth.filter((_, i) => !omitted.includes(i)).map(t => Math.min(seconds - .01, t + .12)).concat(spurious);
+    const shift = extended ? (random() - .38) * .42 : .12;
+    const manual = truth.filter((_, i) => !omitted.includes(i)).map(t => Math.max(.01, Math.min(seconds - .01,
+      t + shift + (extended ? (random() - .5) * .24 : 0)))).concat(spurious);
     // Mask the whole authored cycle in both model phases, including expiratory peaks.
-    const maskShared = (events: number[]) => kind === 'shared-misses'
-      ? events.filter(t => omitted.every(i => t < meta.breath_times[i] || t >= meta.breath_times[i + 1])) : events;
+    const maskShared = (events: number[]) => kind === 'shared-misses' || kind === 'mixed'
+      ? events.filter(t => (kind === 'mixed' ? omitted.slice(0, 2) : omitted).every(i => t < meta.breath_times[i] || t >= meta.breath_times[i + 1]))
+      : kind === 'ai-spurious' ? [...events, ...distributed.map(i => truth[i] + .38 * (truth[i + 1] - truth[i])).filter(Number.isFinite)].sort((a, b) => a - b) : events;
     const visibleModel = maskShared(model);
     const plan = planRescue(manual, visibleModel, seconds, cutoff, maskShared(alternate));
     const unadjusted = planRescue(manual, visibleModel, seconds, cutoff);
@@ -102,6 +115,28 @@ for (const fixture of fixtureNames) {
       sequential: timeline, random: shuffle(bins, random).flat(), 'low-quality': lowQuality,
       'rescue-unadjusted': reviewTicks(unadjusted), rescue: reviewTicks(plan), complete: timeline,
     };
+    if (tracks) {
+      const options = Object.fromEntries(variants.map(variant => [variant, rankRescue(plan,
+        sharedMissCandidates(plan, tracks, evidence.windows, variant), seconds, cutoff)]));
+      const combined = options.full;
+      const candidates = sharedMissCandidates(plan, tracks, evidence.windows).filter(event => event.signal === 'observed');
+      const full = rankRescue(plan, candidates, seconds, cutoff);
+      const sharedOnly = rankRescue({ ...plan, events: [] }, candidates, seconds, cutoff);
+      const paths: Record<string, number[]> = { ...priorities, raw: [], full: reviewTicks(full), 'all-signal-types': reviewTicks(combined),
+        'shared-only': reviewTicks(sharedOnly), 'ranking-only': reviewTicks(rankRescue(plan, [], seconds, cutoff)) };
+      for (const variant of variants) if (variant !== 'full') paths[variant] = reviewTicks(options[variant]);
+      const stats = Object.fromEntries(Object.entries(paths).flatMap(([strategy, ticks]) => budgets.map(cap => {
+        const inspected = new Set([...new Set(ticks)].slice(0, cap * fs));
+        const found = (time: number) => inspected.has(Math.floor(time * fs));
+        const recovered = omitted.filter(i => found(truth[i])).length, removed = spurious.filter(found).length;
+        const corrected = manual.length + recovered - removed;
+        return [`${strategy}:${cap}`, { found: recovered + removed, seconds: inspected.size / fs,
+          error: Math.abs(corrected - truth.length), wrong: (corrected >= cutoff) !== (truth.length >= cutoff) }];
+      })));
+      extendedTrials.push({ fixture, kind, split: extended ? fixtureNames.includes(fixture) ? 'reserved-injections' : 'reserved-recordings' : 'historical',
+        errors: omitted.length + spurious.length, alerts: candidates.length, stats });
+    }
+    if (extended) continue;
     const performance = Object.fromEntries(strategies.map(strategy => {
       const inspected = new Set([...new Set(priorities[strategy])].slice(0, (strategy === 'complete' ? seconds : budget) * fs));
       const found = (time: number) => inspected.has(Math.min(seconds * fs - 1, Math.floor(time * fs)));
@@ -134,14 +169,9 @@ function summaryFor(input: typeof trials) {
 
 const result = { budget_s: budget, cutoff, source: 'Authored inhalation maxima and actual frozen v6 events; oracle correction within inspected video.',
   fixtures, all: summaryFor(trials), by_error: Object.fromEntries(errors.map(kind => [kind, summaryFor(trials.filter(trial => trial.kind === kind))])) };
-const output = process.argv[2];
+const output = process.argv[2] === '-' ? undefined : process.argv[2];
 if (output) {
   writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
-  const shared = result.by_error['shared-misses'];
-  const summary = {
-    trials: result.all.trials, budget, errors: result.all.injected_errors, located: result.all.strategies.rescue.corrected,
-    random: result.all.strategies.random.corrected, sharedLocated: shared.strategies.rescue.corrected, sharedErrors: shared.injected_errors,
-  };
-  writeFileSync('src/data/rescue-study.json', JSON.stringify(summary, null, 2) + '\n');
 }
+if (extendedOut) writeFileSync(extendedOut, JSON.stringify({ budgets, trials: extendedTrials }) + '\n');
 console.log(JSON.stringify({ fixtures, ...result.all }, null, 2));

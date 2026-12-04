@@ -46,8 +46,31 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist
+  rescue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Verify Rescue on desktop
+        working-directory: web
+        env:
+          TALLY_URL: http://127.0.0.1:4191/
+          TALLY_BROWSER: chrome
+        run: |
+          npm ci
+          npm run build
+          npx --no-install tsx scripts/check_assessment_rescue.ts
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4191 --strictPort &
+          preview=$!
+          trap 'kill "$preview"' EXIT
+          curl --fail --silent --retry 12 --retry-connrefused "$TALLY_URL" >/dev/null
+          node scripts/check_rescue_upgrade.mjs
   deploy:
-    needs: build
+    needs: [build, rescue]
     runs-on: ubuntu-latest
     permissions:
       pages: write

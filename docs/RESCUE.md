@@ -1,5 +1,7 @@
 # Tally Rescue
 
+This note describes the Event Rescue baseline at `cc53424`. The release now includes shared-miss detection and Quality Rescue. [Current methods and evaluation](../results/RESCUE_UPGRADE.md)
+
 Tally assists pediatric respiratory assessment by locating disagreements worth replaying. The v6 estimator applies trained histogram gradient-boosted models to weight regional motion, choose among frequency candidates and estimate measurement difficulty. Rescue consumes that engine’s observed waveform and event timestamps. It compares them with a saved hand tally from the same video minute.
 
 ## Review workflow

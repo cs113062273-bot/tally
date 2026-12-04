@@ -4,7 +4,7 @@ import { FrequencyEvidence, WindowEvidence } from '../components/AnalysisPanel';
 import { HeatOverlay } from '../components/HeatOverlay';
 import { Trace } from '../components/Trace';
 import { MOTION_SCALE, MOTION_STEP } from '../engine/reviewEvidence';
-import { assessmentVerdict } from '../lib/assessment';
+import { assessmentState } from '../lib/assessment';
 import { frameSize } from '../lib/capture';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
@@ -94,7 +94,7 @@ function CompareRecording({ sample, videoRef, time, layer, seek, onTime }: {
         </>}
       </div>
       {result && <AssessmentSummary result={result} band={sample.exampleAge ?? null} seconds={COUNT_SECONDS} exampleAge sample={sample}
-        verdict={assessmentVerdict(result, sample.exampleAge ?? null, COUNT_SECONDS)} />}
+        assessment={assessmentState({ result, band: sample.exampleAge ?? null, seconds: COUNT_SECONDS, plan: null, edits: [], reviewing: false })} />}
       {!result && <div className="block sample-progress">
         {s.error ? <p role="alert">{s.error}</p> : <><span>Analysing video…</span><progress aria-label={`Analysing ${sample.title}`} max={s.T} value={s.t} /></>}
       </div>}

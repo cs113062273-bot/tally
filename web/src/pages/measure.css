@@ -254,3 +254,13 @@ body:has(.measure) .seg button[aria-pressed='true'] { color: var(--accent); }
 .motion-preview-options label { display: inline-flex; align-items: center; gap: 4px; }
 .capture-guide { position: absolute; inset: 16% 20%; border: 1px dashed #ffffffce; border-radius: 7px; pointer-events: none; }
 .capture-coach { top: auto; bottom: 12px; flex-wrap: wrap; }
+.event-lanes { display: grid; gap: .35rem; margin-block: .5rem; }
+.event-lane { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: .5rem; font-size: .78rem; }
+.event-track { position: relative; height: .85rem; border-bottom: 1px solid #ccd7d6; }
+.event-track i, .event-track em { position: absolute; bottom: 0; width: 2px; height: .55rem; background: #318575; }
+.event-lane:nth-child(2) i { background: #4e66a3; }
+.event-track em { height: .85rem; background: #1a3032; }
+.quality-comparison { display: grid; gap: .35rem; padding: 1rem; border: 1px solid #ccd7d6; border-radius: .6rem; }
+.quality-comparison h3 { margin: 0; }
+.rescue-events p { margin: 0; }
+.rescue-panel select { display: block; margin-block: .45rem; max-width: 100%; }

@@ -57,10 +57,10 @@ export function Evidence() {
       <section className="fig" aria-labelledby="rescue-results">
         <div className="text">
           <h2 id="rescue-results">Can focused review find counting errors?</h2>
-          <p>In {rescue.trials} synthetic trials, Rescue located <strong>{rescue.located}</strong> of {rescue.errors} injected mistakes within a {rescue.budget}s review cap.
-            Random review located {rescue.random}. When both counts missed the same breath, Rescue located {rescue.sharedLocated} of {rescue.sharedErrors} omissions.</p>
-          <p>The experiment judges which mistakes fall inside the suggested clips. Reader performance requires a separate study.</p>
-          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/docs/RESCUE.md">Rescue evaluation and replay conditions</a></p>
+          <p>At a {rescue.budget}s review cap, shared omissions located rose from {rescue.previousShared} to <strong>{rescue.sharedLocated}</strong> of {rescue.sharedErrors}.
+            Across {rescue.trials} synthetic trials, total errors located rose from {rescue.previous} to {rescue.located} of {rescue.errors}.</p>
+          <p>On annotated AIR footage, Rescue located {rescue.airLocated} of {rescue.airErrors} injected shared omissions. These experiments measure which footage was selected for review.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_UPGRADE.md">Review outcomes and study limits</a></p>
         </div>
       </section>
 

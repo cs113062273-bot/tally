@@ -107,7 +107,8 @@
           "phase_diagnostic_f1": 0.34285714285714286
         }
       },
-      "ref": 23.79310344827586
+      "ref": 23.79310344827586,
+      "rescue": []
     },
     {
       "id": "AIR_125_S02",
@@ -207,7 +208,951 @@
           "phase_diagnostic_f1": 0.6666666666666666
         }
       },
-      "ref": 22.758620689655174
+      "ref": 22.758620689655174,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "AIR_125_S03",
@@ -307,7 +1252,8 @@
           "phase_diagnostic_f1": 0.36363636363636365
         }
       },
-      "ref": 25.773515625
+      "ref": 25.773515625,
+      "rescue": []
     },
     {
       "id": "AIR_125_S04",
@@ -407,7 +1353,8 @@
           "phase_diagnostic_f1": 0.6976744186046512
         }
       },
-      "ref": 22.48722316865417
+      "ref": 22.48722316865417,
+      "rescue": []
     },
     {
       "id": "AIR_125_S05",
@@ -507,7 +1454,951 @@
           "phase_diagnostic_f1": 1
         }
       },
-      "ref": 28.060046189376443
+      "ref": 28.060046189376443,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 5,
+              "error": 1
+            },
+            "baseline:10": {
+              "found": 3,
+              "seconds": 6.9,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 3,
+              "seconds": 6.9,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 3,
+              "seconds": 6.9,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 3,
+              "seconds": 6.9,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 3,
+              "seconds": 6.9,
+              "error": 0
+            },
+            "full:5": {
+              "found": 3,
+              "seconds": 5,
+              "error": 0
+            },
+            "full:10": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:12": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:20": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:30": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:60": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 5,
+              "error": 1
+            },
+            "full:10": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:12": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:20": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:30": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "full:60": {
+              "found": 3,
+              "seconds": 6.3,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 4.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "full:5": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 4.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "AIR_125_S06",
@@ -607,7 +2498,8 @@
           "phase_diagnostic_f1": 0.3508771929824561
         }
       },
-      "ref": 42.02733485193622
+      "ref": 42.02733485193622,
+      "rescue": []
     },
     {
       "id": "AIR_125_S07",
@@ -707,7 +2599,8 @@
           "phase_diagnostic_f1": 0.782608695652174
         }
       },
-      "ref": 24.17582417582418
+      "ref": 24.17582417582418,
+      "rescue": []
     },
     {
       "id": "AIR_400_S01",
@@ -807,7 +2700,8 @@
           "phase_diagnostic_f1": 0.6060606060606061
         }
       },
-      "ref": 17.94392523364486
+      "ref": 17.94392523364486,
+      "rescue": []
     },
     {
       "id": "AIR_400_S02",
@@ -907,7 +2801,951 @@
           "phase_diagnostic_f1": 0.5957446808510638
         }
       },
-      "ref": 23.487544483985765
+      "ref": 23.487544483985765,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 17.2,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 17.2,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 17.2,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 16.3,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 16.3,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 16.3,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "full:20": {
+              "found": 1,
+              "seconds": 14.1,
+              "error": 1
+            },
+            "full:30": {
+              "found": 1,
+              "seconds": 14.1,
+              "error": 1
+            },
+            "full:60": {
+              "found": 1,
+              "seconds": 14.1,
+              "error": 1
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 17.3,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 17.3,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 17.3,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 16.4,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 16.4,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 16.4,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 12.7,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 12.2,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 12.2,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 12.2,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 19.8,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 19.8,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 19.8,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 18.9,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 18.9,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 18.9,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 15.2,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 15.2,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 15.2,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 1,
+              "seconds": 16.8,
+              "error": 1
+            },
+            "full:30": {
+              "found": 1,
+              "seconds": 16.8,
+              "error": 1
+            },
+            "full:60": {
+              "found": 1,
+              "seconds": 16.8,
+              "error": 1
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "AIR_400_S03",
@@ -1007,7 +3845,8 @@
           "phase_diagnostic_f1": 0.4583333333333333
         }
       },
-      "ref": 28.519195612431442
+      "ref": 28.519195612431442,
+      "rescue": []
     },
     {
       "id": "AIR_400_S04",
@@ -1107,7 +3946,951 @@
           "phase_diagnostic_f1": 0.6129032258064516
         }
       },
-      "ref": 31.971580817051514
+      "ref": 31.971580817051514,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 1,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 3,
+              "seconds": 15.8,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 3,
+              "seconds": 15.8,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 3,
+              "seconds": 15.8,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "full:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 12,
+              "error": 1
+            },
+            "full:20": {
+              "found": 3,
+              "seconds": 14.7,
+              "error": 0
+            },
+            "full:30": {
+              "found": 3,
+              "seconds": 14.7,
+              "error": 0
+            },
+            "full:60": {
+              "found": 3,
+              "seconds": 14.7,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 3
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 3
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 3
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 3
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 3
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 3
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 3
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 3
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 3
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 3
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 2,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 1,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 3,
+              "seconds": 16.2,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 3,
+              "seconds": 16.2,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 3,
+              "seconds": 16.2,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "full:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 3,
+              "seconds": 14.9,
+              "error": 0
+            },
+            "full:30": {
+              "found": 3,
+              "seconds": 14.9,
+              "error": 0
+            },
+            "full:60": {
+              "found": 3,
+              "seconds": 14.9,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 2
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 2
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 3,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 3
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 30,
+              "error": 3
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 55.4,
+              "error": 1
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 3
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 30,
+              "error": 3
+            },
+            "full:60": {
+              "found": 1,
+              "seconds": 54.5,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 2
+            },
+            "sequential:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 3
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 3
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 3
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 2
+            },
+            "complete:60": {
+              "found": 3,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 3
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 1,
+              "seconds": 5,
+              "error": 1
+            },
+            "baseline:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 13.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 13.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 13.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "full:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 12.7,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 12.7,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 12.7,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 8.6,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "AIR_400_S05",
@@ -1207,7 +4990,8 @@
           "phase_diagnostic_f1": 0.8846153846153846
         }
       },
-      "ref": 26.132404181184665
+      "ref": 26.132404181184665,
+      "rescue": []
     },
     {
       "id": "AIR_400_S06",
@@ -1307,7 +5091,8 @@
           "phase_diagnostic_f1": 0.7407407407407407
         }
       },
-      "ref": 14.77272727272727
+      "ref": 14.77272727272727,
+      "rescue": []
     },
     {
       "id": "AIR_400_S07",
@@ -1407,7 +5192,8 @@
           "phase_diagnostic_f1": 0.9787234042553191
         }
       },
-      "ref": 24.23887587822014
+      "ref": 24.23887587822014,
+      "rescue": []
     },
     {
       "id": "AIR_400_S08",
@@ -1507,7 +5293,951 @@
           "phase_diagnostic_f1": 0.4444444444444444
         }
       },
-      "ref": 22.992700729927005
+      "ref": 22.992700729927005,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 15.6,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 15.1,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 11,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "full:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "full:20": {
+              "found": 1,
+              "seconds": 13,
+              "error": 1
+            },
+            "full:30": {
+              "found": 1,
+              "seconds": 13,
+              "error": 1
+            },
+            "full:60": {
+              "found": 1,
+              "seconds": 13,
+              "error": 1
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 1,
+              "seconds": 5,
+              "error": 1
+            },
+            "baseline:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "baseline:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 13.3,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 13.3,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 13.3,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 12,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 12.9,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 12.9,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 12.9,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 9.3,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 9,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 9,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 9,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 9,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 9,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "AIR_400_S09",
@@ -1607,7 +6337,8 @@
           "phase_diagnostic_f1": 0.2608695652173913
         }
       },
-      "ref": 22.68041237113402
+      "ref": 22.68041237113402,
+      "rescue": []
     },
     {
       "id": "AIR_400_S10",
@@ -1707,7 +6438,951 @@
           "phase_diagnostic_f1": 0.6363636363636364
         }
       },
-      "ref": 22.300884955752213
+      "ref": 22.300884955752213,
+      "rescue": [
+        {
+          "kind": "manual",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 2,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "sequential:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 1,
+              "seconds": 10,
+              "error": 1
+            },
+            "complete:12": {
+              "found": 1,
+              "seconds": 12,
+              "error": 1
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 5,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 1,
+              "seconds": 7.1,
+              "error": 1
+            },
+            "full:12": {
+              "found": 1,
+              "seconds": 7.1,
+              "error": 1
+            },
+            "full:20": {
+              "found": 1,
+              "seconds": 7.1,
+              "error": 1
+            },
+            "full:30": {
+              "found": 1,
+              "seconds": 7.1,
+              "error": 1
+            },
+            "full:60": {
+              "found": 1,
+              "seconds": 7.1,
+              "error": 1
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 1,
+              "seconds": 20,
+              "error": 1
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "manual",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:12": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:20": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:30": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "baseline:60": {
+              "found": 2,
+              "seconds": 10,
+              "error": 0
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:12": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:20": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:30": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "full:60": {
+              "found": 2,
+              "seconds": 9.2,
+              "error": 0
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        },
+        {
+          "kind": "shared",
+          "offset": 8,
+          "errors": 2,
+          "results": {
+            "baseline:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "baseline:10": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:12": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:20": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:30": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "baseline:60": {
+              "found": 0,
+              "seconds": 5.4,
+              "error": 2
+            },
+            "full:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:10": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:12": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:20": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:30": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "full:60": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "sequential:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "sequential:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "sequential:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "sequential:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "sequential:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "complete:5": {
+              "found": 0,
+              "seconds": 5,
+              "error": 2
+            },
+            "complete:10": {
+              "found": 0,
+              "seconds": 10,
+              "error": 2
+            },
+            "complete:12": {
+              "found": 0,
+              "seconds": 12,
+              "error": 2
+            },
+            "complete:20": {
+              "found": 0,
+              "seconds": 20,
+              "error": 2
+            },
+            "complete:30": {
+              "found": 1,
+              "seconds": 30,
+              "error": 1
+            },
+            "complete:60": {
+              "found": 2,
+              "seconds": 60,
+              "error": 0
+            },
+            "raw:5": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:10": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:12": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:20": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:30": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            },
+            "raw:60": {
+              "found": 0,
+              "seconds": 0,
+              "error": 2
+            }
+          }
+        }
+      ]
     }
   ]
 }

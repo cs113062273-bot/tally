@@ -1,0 +1,32 @@
+{
+  "scope": "Desktop scripted synthetic webcam. Transition times include browser locator polling.",
+  "clear_samples": 16,
+  "clear_false_alerts": 0,
+  "measurements": [
+    {
+      "scene": "dark",
+      "cue_ms": 845,
+      "recovery_ms": 308
+    },
+    {
+      "scene": "detail",
+      "cue_ms": 835,
+      "recovery_ms": 306
+    },
+    {
+      "scene": "camera",
+      "cue_ms": 316,
+      "recovery_ms": 814
+    },
+    {
+      "scene": "local",
+      "cue_ms": 823,
+      "recovery_ms": 805
+    },
+    {
+      "scene": "frames",
+      "cue_ms": 827,
+      "recovery_ms": 100
+    }
+  ]
+}

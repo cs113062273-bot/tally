@@ -1,5 +1,6 @@
 import type { Snapshot } from '../engine/worker';
-import { insufficientMotionVerdict, motionVerdict, readCount, verifyReading, type AgeBand, type Verdict } from './clinical';
+import { AGE_BANDS, insufficientMotionVerdict, motionVerdict, readCount, verifyReading, type AgeBand, type Verdict } from './clinical';
+import { rescueOutcome, type RescuePlan, type ReviewEdit } from './rescue';
 
 export function assessmentVerdict(result: Snapshot, band: AgeBand | null, seconds: number, manual?: number | null): Verdict | null {
   switch (result.gate) {
@@ -13,4 +14,39 @@ export function assessmentVerdict(result: Snapshot, band: AgeBand | null, second
   const width = result.halfWidth['90'];
   const automatic = readCount(band, result.rr, width, true, { hFast: result.hFast, tau: result.tau });
   return verifyReading(automatic, band, manual, { low: result.rr - width, high: result.rr + width });
+}
+
+export function assessmentState({ result, band, seconds, manual, plan, edits, reviewing }: {
+  result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: number | null;
+  plan: RescuePlan | null; edits: ReviewEdit[]; reviewing: boolean;
+}) {
+  const outcome = plan ? rescueOutcome(plan, edits) : null;
+  const active = plan !== null && (reviewing || edits.length > 0);
+  const pending = active ? outcome?.pending ?? 0 : 0;
+  const uncertain = active ? outcome?.uncertain ?? 0 : 0;
+  const reviewed = active && !pending && !uncertain && edits.length ? outcome?.count ?? null : null;
+  const cutOff = AGE_BANDS.find(age => age.id === band)?.threshold;
+  const crossed = reviewed !== null && manual != null && cutOff !== undefined && (reviewed >= cutOff) !== (manual >= cutOff);
+  const fastInfant = seconds === 60 && band === 'u2m' && (manual ?? 0) >= 60;
+  const longPattern = active && !!plan?.halfRate;
+  const usedCount = pending || uncertain ? null : reviewed ?? manual ?? null;
+  let verdict = result ? assessmentVerdict(result, band, seconds, usedCount) : null;
+  let source: 'original hand tally' | 'reviewed hand tally' | 'AI only' | 'pending' | 'withheld' = usedCount === null ? 'AI only' : reviewed !== null ? 'reviewed hand tally' : 'original hand tally';
+  if (result && result.gate !== 'available') source = 'withheld';
+  else if (uncertain || crossed || fastInfant || longPattern) {
+    verdict = { kind: 'repeat', title: 'Repeat with a new minute', detail: uncertain ? 'A disputed event is unclear.'
+      : crossed ? 'The reviewed tally crosses the age cut-off.' : fastInfant ? 'The original tally in an infant under two months reached 60/min.'
+        : 'The event pattern may be half the actual rate.' };
+    if (uncertain || pending) source = 'pending';
+  } else if (pending) {
+    verdict = { kind: 'recount', title: 'Review in progress', detail: 'Resolve the disputed events or start a fresh observation.' };
+    source = 'pending';
+  } else if (reviewed !== null && result && band && seconds === 60 && verdict?.kind === 'fast'
+    && Math.abs(reviewed - result.rr) > result.halfWidth['90']) {
+    verdict = { kind: 'repeat', title: 'Repeat with a new minute', detail: 'The reviewed tally falls outside the AI interval.' };
+  }
+  const requiresNewObservation = verdict?.kind === 'repeat' || (result !== null && result.gate !== 'available'
+    && (result.gate === 'insufficient' || !manual));
+  return { outcome, active, pending, uncertain, reviewed, usedCount: source === 'withheld' || source === 'pending' ? null : usedCount,
+    source, verdict, requiresNewObservation };
 }

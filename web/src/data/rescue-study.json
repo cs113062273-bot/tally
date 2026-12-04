@@ -2,8 +2,11 @@
   "trials": 150,
   "budget": 12,
   "errors": 1074,
-  "located": 563,
-  "random": 207,
-  "sharedLocated": 1,
-  "sharedErrors": 96
+  "located": 691,
+  "previous": 563,
+  "sharedLocated": 93,
+  "previousShared": 1,
+  "sharedErrors": 96,
+  "airLocated": 12,
+  "airErrors": 39
 }

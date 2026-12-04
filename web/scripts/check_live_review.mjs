@@ -91,7 +91,9 @@ try {
   await page.getByText(/Camera frames arrived too slowly/).waitFor();
   await page.evaluate(() => { window.dropCameraFrames = false; });
   assert.equal(await page.locator('.reading .verdict[role="status"]').count(), 0);
-  await button('Try again').click();
+  await button('Review recording quality').click();
+  await page.getByText(/Observation interrupted at approximately/).waitFor();
+  await button('Start a fresh observation').click();
   await start.click();
   await button('Stop').click();
   await start.waitFor();

@@ -39,11 +39,12 @@ export interface ReviewWindow {
   margins: number[];
   jumps: number;
   luminance: number;
+  contrast?: number;
   events: number[];
   intervals: (number | null)[];
 }
 
-export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: boolean, luminance: number[], showDiagnostics = usable) {
+export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: boolean, luminance: number[], showDiagnostics = usable, contrast: number[] = []) {
   const { X, T, gh, gw } = a;
   const blocks = gh * gw;
   const margins = peripheralMotion(a);
@@ -79,6 +80,7 @@ export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: bool
     const interior = motion.filter((_, b) => b % gw > 0 && b % gw < gw - 1 && Math.floor(b / gw) > 0 && Math.floor(b / gw) < gh - 1);
     const peaks = events.filter(({ tick }) => start <= tick && tick < end);
     const brightness = luminance.slice(start, end);
+    const detail = contrast.slice(start, end);
     windows.push({
       start: start / p.fs, end: end / p.fs,
       local: Math.sqrt(interior.reduce((sum, value) => sum + value ** 2, 0) / Math.max(1, interior.length)),
@@ -89,6 +91,7 @@ export function reviewEvidence(a: Analysis, e: Estimate, p: Params, usable: bool
       }),
       jumps: a.jumpFrames.filter((t) => start <= t && t < end).length,
       luminance: brightness.reduce((sum, value) => sum + value, 0) / brightness.length,
+      contrast: detail.length ? detail.reduce((sum, value) => sum + value, 0) / detail.length : undefined,
       events: peaks.map(({ tick }) => tick / p.fs),
       intervals: peaks.map(({ interval }) => interval),
     });

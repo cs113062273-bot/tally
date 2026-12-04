@@ -26,6 +26,13 @@ try {
   const raw = await canvas.evaluate(node => node.toDataURL());
   await page.getByRole('figure', { name: 'Enhanced motion' }).getByRole('combobox').selectOption('1');
   assert.notEqual(await canvas.evaluate(node => node.toDataURL()), raw, 'Changing gain must render a different frame');
+  const beforeSeek = await canvas.evaluate(node => node.toDataURL());
+  await clip.evaluate(video => { video.currentTime = 22; });
+  await page.waitForFunction(previous => {
+    const video = document.querySelector('video');
+    return !video.seeking && Math.abs(video.currentTime - 22) < .1
+      && document.querySelector('.motion-preview canvas')?.toDataURL() !== previous;
+  }, beforeSeek);
   assert.ok(await clip.isVisible(), 'The original recording stays visible');
   await button('Frame edge').click();
   assert.equal(await canvas.count(), 0);
@@ -44,6 +51,11 @@ try {
   await button('Report').click();
   await button('Download summary').click();
   assert.match(readFileSync(await (await download).path(), 'utf8'), /Review 1:.+uncertain/);
+  await button('Change source').click();
+  await page.getByText('Try a Rescue case', { exact: true }).click();
+  await button('Shared miss').click();
+  await page.getByRole('region', { name: 'Rescue', exact: true }).waitFor({ timeout: 120000 });
+  assert.match(await page.locator('.reading').innerText(), /omissions injected in both review lists/);
   console.log('PASS offline load, cached video range, inference, enhancement, blind tally, Rescue and report');
 } finally {
   await browser.close();

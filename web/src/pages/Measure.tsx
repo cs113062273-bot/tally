@@ -2,16 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FrequencyEvidence, RegionalEvidence, WindowEvidence } from '../components/AnalysisPanel';
 import { MOTION_SCALE, MOTION_STEP, type RegionName, type RegionPoint } from '../engine/reviewEvidence';
 import { AssessmentSummary } from '../components/AssessmentSummary';
-import { assessmentVerdict } from '../lib/assessment';
+import { assessmentState } from '../lib/assessment';
 import { ClipReview } from '../components/ClipReview';
 import { CaptureCoach } from '../components/CaptureCoach';
 import { HeatOverlay } from '../components/HeatOverlay';
 import { MotionPreview } from '../components/MotionPreview';
 import { RescuePanel } from '../components/RescuePanel';
+import { QualityRescue } from '../components/QualityRescue';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
 import { AGE_BANDS, type AgeBand } from '../lib/clinical';
-import { alternatePhase, planRescue, rescueOutcome, type ReviewEdit } from '../lib/rescue';
+import { alternatePhase, planRescue, rankRescue, sharedMissCandidates, type ReviewEdit } from '../lib/rescue';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
 
@@ -20,6 +21,14 @@ const LAYERS = [
   ['original', 'Original'], ['motion', 'Motion'], ['reliability', 'Reliability'], ['edge', 'Frame edge'],
 ] as const;
 type Layer = typeof LAYERS[number][0];
+const SCENARIOS = [
+  { id: 'A', sample: 'training-calm', title: 'Manual miss' },
+  { id: 'B', sample: 'training-fast', title: 'Shared miss' },
+  { id: 'C', sample: 'training-mannequin', title: 'Near the cut-off' },
+  { id: 'D', sample: 'training-shake', title: 'Camera motion' },
+  { id: 'E', sample: 'training-obscured', title: 'Obscured view' },
+] as const;
+type Scenario = typeof SCENARIOS[number];
 
 export function Measure() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,7 +43,12 @@ export function Measure() {
   const [manualResult, setManualResult] = useState<{ count: number | null; times?: number[] } | null>(null);
   const [reviewEdits, setReviewEdits] = useState<ReviewEdit[]>([]);
   const [rescueOpen, setRescueOpen] = useState(false);
+  const [rescueStarted, setRescueStarted] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [removedCycles, setRemovedCycles] = useState<{ start: number; end: number }[]>([]);
+  const [trainingError, setTrainingError] = useState(false);
+  const [previousQuality, setPreviousQuality] = useState<{ light: number; edge: number; gate: string } | null>(null);
   const [enhanced, setEnhanced] = useState(false);
   const previewStop = useRef<number | null>(null);
   const [time, setTime] = useState(0);
@@ -50,6 +64,23 @@ export function Measure() {
   const featuredSample = samples.find((sample) => sample.id === 'training-mannequin');
   const otherSamples = samples.filter((sample) => sample !== featuredSample && !sample.fixture);
   const sample = s.sample;
+  useEffect(() => {
+    if (!scenario || !sample || sample.id !== scenario.sample || scenario.id === 'D' || scenario.id === 'E') return;
+    const controller = new AbortController();
+    void fetch(`samples/${sample.id}.json`, { signal: controller.signal }).then(response => {
+      if (!response.ok) throw new Error('Missing scenario labels');
+      return response.json() as Promise<{ breath_times: number[] }>;
+    }).then(({ breath_times: onsets }) => {
+      if (controller.signal.aborted) return;
+      const omitted = scenario.id === 'C' ? [7, 15, 22, 29, 36, 42] : [8, 17, 24];
+      const cycles = onsets.slice(0, -1).map((start, i) => ({ start, end: onsets[i + 1] }));
+      const annotated = cycles.flatMap(({ start, end }, i) => omitted.includes(i) ? [] : [start + .4 * (end - start)])
+        .filter(time => time < COUNT_SECONDS);
+      setManualResult({ count: annotated.length, times: annotated });
+      if (scenario.id === 'B') setRemovedCycles(cycles.filter((_, i) => omitted.includes(i)));
+    }).catch(() => { if (!controller.signal.aborted) setTrainingError(true); });
+    return () => controller.abort();
+  }, [sample, scenario]);
   const exampleAge = sample?.exampleAge;
   const trainingSample = exampleAge && sample?.kind === 'synthetic' ? sample : null;
   const selectedBand = exampleAge ?? band;
@@ -73,15 +104,22 @@ export function Measure() {
   const enhancedField = displayEvidence && review && enhanced ? res?.preview : null;
   const motionMap = res?.evidence.maps[Math.min(res.evidence.maps.length - 1, Math.floor(time / MOTION_STEP))];
   const cutOff = AGE_BANDS.find(option => option.id === selectedBand)?.threshold;
-  const rescue = useMemo(() => displayEvidence && res?.gate === 'available' && review && !short && manualResult?.times && res.peaks.length >= 3
-    ? planRescue(manualResult.times, res.peaks.map(tick => tick / FS), seconds, cutOff, alternatePhase(res.wave, res.rr, FS)) : null,
-  [displayEvidence, res, review, short, manualResult, seconds, cutOff]);
-  const outcome = useMemo(() => rescue ? rescueOutcome(rescue, reviewEdits) : null, [rescue, reviewEdits]);
-  const reviewCrossed = outcome && !outcome.pending && cutOff !== undefined && rescue
-    && ((outcome.count >= cutOff) !== (rescue.manualCount >= cutOff));
-  const verdict = outcome && (outcome.uncertain || reviewCrossed) ? {
-    kind: 'repeat' as const, title: 'Repeat with a new minute', detail: 'The reviewed events leave the assessment uncertain. Count a fresh full minute.',
-  } : res ? assessmentVerdict(res, selectedBand, seconds, savedReview?.count) : null;
+  const rescue = useMemo(() => {
+    if (!displayEvidence || res.gate !== 'available' || !review || short || !manualResult?.times || res.peaks.length < 3) return null;
+    const eligible = (time: number) => !removedCycles.some(cycle => time >= cycle.start && time < cycle.end);
+    const plan = planRescue(manualResult.times, res.peaks.map(tick => tick / FS).filter(eligible), seconds, cutOff,
+      alternatePhase(res.wave, res.rr, FS).filter(eligible));
+    const additions = res.reviewSignals ? sharedMissCandidates(plan, res.reviewSignals, res.evidence.windows) : [];
+    return rankRescue(plan, additions, seconds, cutOff);
+  }, [displayEvidence, res, review, short, manualResult, seconds, cutOff, removedCycles]);
+  const assessment = useMemo(() => assessmentState({ result: res, band: selectedBand, seconds, manual: savedReview?.count,
+    plan: rescue, edits: reviewEdits, reviewing: rescueStarted }), [res, selectedBand, seconds, savedReview?.count, rescue, reviewEdits, rescueStarted]);
+  const verdict = assessment.verdict;
+  const interruptedAt = live && s.phase === 'error' && s.t > 0 ? s.t / FS : undefined;
+  const qualityRescue = (displayEvidence && withheld) || (interruptedAt !== undefined && !manual);
+  const currentQuality = res && res.evidence.windows.length ? { gate: res.gate,
+    light: res.evidence.windows.reduce((sum, window) => sum + window.luminance, 0) / res.evidence.windows.length,
+    edge: Math.max(0, ...res.evidence.windows.flatMap(window => window.margins)) } : null;
   const repeat = verdict?.kind === 'repeat';
   const recount = withheld || repeat || verdict?.kind === 'recount' || verdict?.kind === 'borderline';
   useEffect(() => {
@@ -103,14 +141,19 @@ export function Measure() {
   const finishRecount = (times: number[] | null) => {
     setManualResult(times ? { count: times.length, times } : { count: null });
     setReviewEdits([]);
+    setRescueStarted(false);
     setReviewMode(false);
   };
   const clearTallies = () => {
     setLiveMarks([]);
     setLiveConfirmed(false);
     setManualResult(null);
+    setRemovedCycles([]);
+    setScenario(null);
+    setTrainingError(false);
     setReviewEdits([]);
     setRescueOpen(false);
+    setRescueStarted(false);
     setReportOpen(false);
     previewStop.current = null;
     setEnhanced(false);
@@ -124,6 +167,7 @@ export function Measure() {
     if (manual) setReviewMode(false);
     clearTallies();
     setBand(null);
+    setPreviousQuality(null);
     select();
   };
 
@@ -159,6 +203,25 @@ export function Measure() {
     setTime(position);
     if (review && videoRef.current) videoRef.current.currentTime = position;
   };
+  const playRange = ({ start, end }: { start: number; end: number }) => {
+    const video = videoRef.current;
+    if (!video || !review) return;
+    video.pause();
+    video.currentTime = start;
+    previewStop.current = end;
+    void video.play().catch(() => {});
+  };
+  const freshObservation = () => {
+    if (live) {
+      if (currentQuality) setPreviousQuality(currentQuality);
+      resetCount();
+    } else fileRef.current?.click();
+  };
+  const startRescue = () => {
+    setReportOpen(false);
+    setRescueOpen(true);
+    setRescueStarted(true);
+  };
   const placeRegion = (name: RegionName, x: number, y: number) => {
     const limit = (v: number) => Math.min(.99, Math.max(.01, v));
     setRegionMarks((old) => ({ ...old, [name]: { x: limit(x), y: limit(y) } }));
@@ -169,6 +232,11 @@ export function Measure() {
     const f = e.dataTransfer.files?.[0];
     if (f && !busy) openFile(f);
   };
+  const summary = (res || savedReview) && <AssessmentSummary result={res} band={selectedBand} seconds={seconds}
+    manual={savedReview} sample={sample?.kind === 'synthetic' && sample.id !== 'training-obscured' ? sample : null}
+    exampleAge={!!exampleAge} assessment={assessment} simulation={scenario && `Synthetic case ${scenario.id} · ${scenario.title}${scenario.id === 'B'
+      ? ' · omissions injected in both review lists' : ['A', 'C'].includes(scenario.id) ? ' · simulated hand tally' : ''}` || undefined}
+    rescue={rescue ? { plan: rescue, edits: reviewEdits } : undefined} />;
 
   return (
     <main className="shell measure">
@@ -182,8 +250,8 @@ export function Measure() {
         <span aria-current={!res ? 'step' : undefined}>Capture</span>
         <button type="button" disabled={!displayEvidence} aria-pressed={displayEvidence && !rescueOpen && !reportOpen}
           onClick={() => { setReportOpen(false); setRescueOpen(false); previewStop.current = null; }}>Analyze</button>
-        <button type="button" className="rescue-stage" disabled={!rescue} aria-pressed={rescueOpen && !!rescue}
-          onClick={() => { setReportOpen(false); setRescueOpen(true); }}>Rescue</button>
+        <button type="button" className="rescue-stage" disabled={!rescue && !qualityRescue} aria-pressed={rescueOpen}
+          onClick={startRescue}>Rescue</button>
         <button type="button" disabled={manual || liveDraft || !(res || savedReview)} aria-pressed={reportOpen}
           onClick={() => { setRescueOpen(false); previewStop.current = null; setReportOpen(true); }}>Report</button>
       </div>}
@@ -316,6 +384,19 @@ export function Measure() {
                   <PlayIcon /><span><b>{x.title}</b></span>
                 </button>)}
               </div>}
+              <details className="region-details training-cases">
+                <summary>Try a Rescue case</summary>
+                <div className="rescue-decisions">
+                  {SCENARIOS.map(item => {
+                    const clip = samples.find(candidate => candidate.id === item.sample);
+                    return clip && <button key={item.id} type="button" className="btn" onClick={() => {
+                      changeSource(() => chooseSample(clip, false));
+                      setScenario(item);
+                      startRescue();
+                    }}>{item.title}</button>;
+                  })}
+                </div>
+              </details>
               {s.error && <div className="verdict recount" role="alert"><p>{s.error}</p></div>}
             </div>
           ) : liveTally ? (
@@ -373,25 +454,30 @@ export function Measure() {
             <label htmlFor="analysis-progress">{s.phase === 'analyzing' ? 'Finishing analysis' : 'Analysing video…'}</label>
             <progress id="analysis-progress" max={s.T} value={s.t} />
           </div>}
-          {(res || savedReview) && <AssessmentSummary result={res} band={selectedBand} seconds={seconds}
-            manual={savedReview} sample={sample?.kind === 'synthetic' ? sample : null} exampleAge={!!exampleAge} verdict={verdict}
-            rescue={rescue && reviewEdits.length ? { plan: rescue, edits: reviewEdits } : undefined} />}
-          {rescue && rescueOpen && <RescuePanel plan={rescue} edits={reviewEdits} threshold={cutOff}
-            onEdit={(event, decision) => {
-              if (outcome?.current.get(event.id) !== decision) setReviewEdits(old => [...old, { event, decision }]);
-            }}
+          {!rescueOpen && summary}
+          {trainingError && <p role="alert">The training event labels could not be loaded.</p>}
+          {live && previousQuality && currentQuality && <div className="quality-comparison" aria-label="Retake quality comparison">
+            <h3>Retake quality</h3>
+            <span>Brightness <b className="num">{previousQuality.light.toFixed(0)} → {currentQuality.light.toFixed(0)}</b></span>
+            <span>Peak edge motion <b className="num">{previousQuality.edge.toFixed(2)} → {currentQuality.edge.toFixed(2)} px RMS</b></span>
+            <span>{currentQuality.gate === 'available' ? 'Estimate now available' : 'Estimate still withheld'}</span>
+          </div>}
+          {qualityRescue && rescueOpen && <QualityRescue result={res} recorded={review} interruptedAt={interruptedAt}
+            onPlay={playRange} onEnhance={() => setEnhanced(true)} onFresh={freshObservation}
+            onManual={review ? () => setReviewMode(true) : undefined} />}
+          {rescue && rescueOpen && <RescuePanel plan={rescue} outcome={assessment.outcome!} time={time} seconds={seconds}
+            cutoff={cutOff} prioritizeShared={scenario?.id === 'B'}
+            requiresNewObservation={assessment.requiresNewObservation} onFresh={freshObservation}
+            onEdit={edit => setReviewEdits(old => [...old, edit])}
+            onCancel={() => { setReviewEdits([]); setRescueOpen(false); setRescueStarted(false); previewStop.current = null; }}
             onSeek={position => { videoRef.current?.pause(); seek(position); }}
-            onPlay={window => {
-              const video = videoRef.current!;
-              video.pause();
-              video.currentTime = window.start;
-              previewStop.current = window.end;
-              void video.play().catch(() => {});
-            }} onClose={() => { setRescueOpen(false); previewStop.current = null; }} />}
+            onPlay={playRange} onClose={() => { setRescueOpen(false); previewStop.current = null; }} />}
+          {rescueOpen && summary}
           {s.error && <div className="verdict recount" role="alert"><p>{s.error}</p></div>}
 
           <div className="actions">
-            {rescue && !rescueOpen && <button type="button" className="btn primary rescue-entry" onClick={() => { setReportOpen(false); setRescueOpen(true); }}>
+            {qualityRescue && !rescueOpen && <button type="button" className="btn primary quality-rescue-entry" onClick={startRescue}>Review recording quality</button>}
+            {rescue && !rescueOpen && <button type="button" className="btn primary rescue-entry" onClick={startRescue}>
               {rescue.events.length ? `Review ${rescue.events.length} event differences` : 'Compare breath events'}
             </button>}
             {s.phase === 'ready' && (
@@ -416,10 +502,10 @@ export function Measure() {
             {(!busy || exampleAge) && <button className="btn ghost" onClick={() => changeSource(clearSource)}>Change source</button>}
           </div>
           {displayEvidence && res && !withheld && !rescueOpen && !reportOpen && <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />}
-          {displayEvidence && res?.gate === 'motion' && <details className="region-details diagnostic-details">
+          {displayEvidence && (res?.gate === 'motion' || res?.gate === 'quality') && res.evidence.spectrum.length > 0 && <details className="region-details diagnostic-details">
             <summary>Inspect rejected signal</summary>
             <Trace wave={res.wave} peaks={[]} T={s.T} height={64} label="Rejected waveform" />
-            <FrequencyEvidence result={res} threshold={short ? undefined : cutOff} />
+            <FrequencyEvidence result={res} />
           </details>}
           {displayEvidence && res && review && !withheld && !rescueOpen && !reportOpen && <RegionalEvidence result={res} time={time}
             marks={regionMarks} marking={marking} chooseRegion={name => {

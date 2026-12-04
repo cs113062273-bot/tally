@@ -30,6 +30,7 @@ function run(frames: Float32Array[]) {
 }
 
 const results = [];
+const retakes = [];
 const durations = [15, 18, 19, 20, 30, 45, 60];
 for (const fixture of ['fast', 'shallow', 'shake']) {
   const frames = readClip(fixture);
@@ -43,13 +44,23 @@ for (const fixture of ['fast', 'shallow', 'shake']) {
     if (fixture === 'shake' && duration >= 20) assert.equal(row.gate, 'motion');
     results.push({ fixture, duration, ...row });
   }
+  if (fixture === 'shake') {
+    const failed = results.find(row => row.fixture === 'shake' && row.duration === 60)!;
+    const recovered = run(readClip('shallow'));
+    assert.equal(recovered.gate, 'available');
+    retakes.push({ condition: 'camera movement', initial: failed.gate, retake: recovered.gate });
+  }
   if (fixture !== 'shallow') continue;
+  const recovered = results.find(row => row.fixture === 'shallow' && row.duration === 60)!;
+  assert.equal(recovered.gate, 'available');
   const dark = run(frames.map((frame) => frame.map((pixel) => pixel * .05)));
   assert.equal(dark.gate, 'dark');
+  retakes.push({ condition: 'low light', initial: dark.gate, retake: recovered.gate });
   results.push({ fixture: 'very dim shallow', duration: 60, ...dark });
   const covered = new Float32Array(WIDTH * HEIGHT).fill(90);
   const flat = run(frames.map(() => covered));
   assert.equal(flat.gate, 'flat');
+  retakes.push({ condition: 'blocked view', initial: flat.gate, retake: recovered.gate });
   results.push({ fixture: 'fully covered view', duration: 60, ...flat });
 }
 
@@ -64,4 +75,4 @@ assert.throws(() => sampler.push(.45, () => new Float32Array([45]), emit), /came
 assert.deepEqual(samples, [10], 'do not emit a fabricated frame across a gap');
 assert.throws(() => grayscale(new Uint8ClampedArray(16)), { message: VIDEO_PIXELS_UNAVAILABLE });
 assert.deepEqual(grayscale(new Uint8ClampedArray([0, 0, 0, 255])), new Float32Array([0]));
-console.log(JSON.stringify({ cases: results, camera_grid: 'bracketed interpolation and refusal across a 330 ms gap' }, null, 2));
+console.log(JSON.stringify({ cases: results, retakes, camera_grid: 'bracketed interpolation and refusal across a 330 ms gap' }, null, 2));
