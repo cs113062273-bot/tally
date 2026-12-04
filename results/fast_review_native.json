@@ -1,0 +1,3333 @@
+{
+  "scope": "Retrospective two-site replay. The 41 Dhaka training children are disjoint. These sites were previously used for evaluation. Clinical references are clip-level.",
+  "protocol": "Top native candidate with 10/min disagreement. Localized prompt additionally needs >=0.50 rank score, three spatial signals and two nonoverlapping 10-second windows with local support.",
+  "n": 195,
+  "eligible": 150,
+  "outcomes": {
+    "ungated": {
+      "alerts": 12,
+      "alerts_reference_fast": 10,
+      "alerts_reference_below": 2,
+      "tested_fast": 42,
+      "tested_below": 153,
+      "targeted_misses": 12,
+      "targeted_misses_flagged": 10,
+      "within5_among_targeted_alerts": 5
+    },
+    "localized": {
+      "alerts": 2,
+      "alerts_reference_fast": 2,
+      "alerts_reference_below": 0,
+      "tested_fast": 42,
+      "tested_below": 153,
+      "targeted_misses": 12,
+      "targeted_misses_flagged": 2,
+      "within5_among_targeted_alerts": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "External-001",
+      "threshold": 40,
+      "ref": 21.5,
+      "rr": 21.300054511902097,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 21.09,
+        "score": 0.9759,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-002",
+      "threshold": 40,
+      "ref": 27.5,
+      "rr": 27.41713225221352,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9612,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 3,
+            "edge_ratio": 0.3980823456758141
+          },
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 2,
+            "edge_ratio": 0.5008703483629251
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-003",
+      "threshold": 50,
+      "ref": 58,
+      "rr": 57.96461214742382,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-004",
+      "threshold": 40,
+      "ref": 21.5,
+      "rr": 15.163130618743764,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.6842,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-005",
+      "threshold": 40,
+      "ref": 25,
+      "rr": 26.917609466709038,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9236,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-006",
+      "threshold": 50,
+      "ref": 67.5,
+      "rr": 66.92627758104243,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-007",
+      "threshold": 50,
+      "ref": 51,
+      "rr": 56.33374683688166,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-008",
+      "threshold": 40,
+      "ref": 45.5,
+      "rr": 45.71353041238505,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-009",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 28.5861629551208,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.9309,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-010",
+      "threshold": 50,
+      "ref": 24,
+      "rr": 23.86542497997652,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-011",
+      "threshold": 60,
+      "ref": 45.5,
+      "rr": 43.77969225201284,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 44.53,
+        "score": 0.9161,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-012",
+      "threshold": 40,
+      "ref": 33.5,
+      "rr": 32.28078975260413,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.979,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 3,
+            "edge_ratio": 0.19337914021994787
+          },
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 3,
+            "edge_ratio": 0.1655362694452192
+          },
+          {
+            "start": 50.0,
+            "end": 60.0,
+            "channels": 4,
+            "edge_ratio": 0.2814209812675682
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-013",
+      "threshold": 50,
+      "ref": 52,
+      "rr": 53.245812617516364,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-014",
+      "threshold": 40,
+      "ref": 27.5,
+      "rr": 28.266284730119413,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.948,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-015",
+      "threshold": 50,
+      "ref": 50,
+      "rr": 54.6573185826382,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-016",
+      "threshold": 60,
+      "ref": 37.5,
+      "rr": 20.3089870756648,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 36.33,
+        "score": 0.817,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-017",
+      "threshold": 40,
+      "ref": 52,
+      "rr": 52.39539235280328,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-018",
+      "threshold": 40,
+      "ref": 51.5,
+      "rr": 51.2218779385113,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-019",
+      "threshold": 50,
+      "ref": 29.5,
+      "rr": 14.258540983477808,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 40.43,
+        "score": 0.8735,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-020",
+      "threshold": 40,
+      "ref": 63.5,
+      "rr": 26.321002311086964,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 65.62,
+        "score": 0.9413,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.2545656484482926
+          },
+          {
+            "start": 10.0,
+            "end": 20.0,
+            "channels": 3,
+            "edge_ratio": 0.44751557068112285
+          }
+        ],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-021",
+      "threshold": 40,
+      "ref": 25.5,
+      "rr": 26.467074042166065,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 26.37,
+        "score": 0.973,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 10.0,
+            "end": 20.0,
+            "channels": 4,
+            "edge_ratio": 0.2744916242152885
+          },
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 4,
+            "edge_ratio": 0.16161998775964367
+          },
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 4,
+            "edge_ratio": 0.3992958503937745
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-022",
+      "threshold": 50,
+      "ref": 24,
+      "rr": 24.106639145538384,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 24.02,
+        "score": 0.982,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-023",
+      "threshold": 40,
+      "ref": 56.5,
+      "rr": 57.69970132908186,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-024",
+      "threshold": 40,
+      "ref": 52.5,
+      "rr": 12.419854819231839,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 63.28,
+        "score": 0.4443,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-025",
+      "threshold": 40,
+      "ref": 24,
+      "rr": 23.88310537703556,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 23.44,
+        "score": 0.9744,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-026",
+      "threshold": 40,
+      "ref": 20,
+      "rr": 19.648039912305006,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 19.92,
+        "score": 0.9424,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-027",
+      "threshold": 40,
+      "ref": 36.5,
+      "rr": 40.47100698434985,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-028",
+      "threshold": 40,
+      "ref": 33,
+      "rr": 42.53118379038836,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-029",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 28.586571248938334,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.9781,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-030",
+      "threshold": 40,
+      "ref": 27,
+      "rr": 28.064541253005522,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9576,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-031",
+      "threshold": 40,
+      "ref": 37,
+      "rr": 39.86571785334796,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 39.84,
+        "score": 0.962,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 0.0,
+            "end": 10.0,
+            "channels": 3,
+            "edge_ratio": 0.3633943535853607
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-032",
+      "threshold": 50,
+      "ref": 66,
+      "rr": 13.551885628977697,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.7291,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-033",
+      "threshold": 40,
+      "ref": 36,
+      "rr": 35.24165267249544,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9766,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-034",
+      "threshold": 50,
+      "ref": 49.5,
+      "rr": 20.06049610024184,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 21.09,
+        "score": 0.8717,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-035",
+      "threshold": 50,
+      "ref": 28,
+      "rr": 27.69566581395211,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9398,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-036",
+      "threshold": 50,
+      "ref": 34.5,
+      "rr": 35.73755101116131,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.98,
+        "score": 0.9286,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-037",
+      "threshold": 60,
+      "ref": 30,
+      "rr": 25.437598880418697,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-038",
+      "threshold": 40,
+      "ref": 35.5,
+      "rr": 39.838465330316524,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 51.56,
+        "score": 0.94,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-039",
+      "threshold": 40,
+      "ref": 27.5,
+      "rr": 28.70502181695588,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.9502,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 3,
+            "edge_ratio": 0.4740973558164639
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-040",
+      "threshold": 40,
+      "ref": 46,
+      "rr": 35.451374406336555,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 56.84,
+        "score": 0.9554,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-041",
+      "threshold": 50,
+      "ref": 70,
+      "rr": 73.21239169413768,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-042",
+      "threshold": 50,
+      "ref": 32,
+      "rr": 25.2843014797854,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.9183,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.1409324709313317
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-043",
+      "threshold": 60,
+      "ref": 45,
+      "rr": 46.33203124739964,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 46.29,
+        "score": 0.9415,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-044",
+      "threshold": 60,
+      "ref": 41,
+      "rr": 40.52432827146917,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 41.02,
+        "score": 0.9721,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 4,
+            "edge_ratio": 0.18938584157733018
+          },
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 4,
+            "edge_ratio": 0.5283614741051695
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-045",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.946343587757895,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9714,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 3,
+            "edge_ratio": 0.3529264940537293
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-046",
+      "threshold": 40,
+      "ref": 34,
+      "rr": 33.47179791388935,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.98,
+        "score": 0.925,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-047",
+      "threshold": 60,
+      "ref": 58.5,
+      "rr": 21.250127168310264,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 56.25,
+        "score": 0.8396,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-048",
+      "threshold": 40,
+      "ref": 37,
+      "rr": 38.42610058750051,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 41.6,
+        "score": 0.8874,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.04040015681527883
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-049",
+      "threshold": 60,
+      "ref": 52,
+      "rr": 25.155785629528676,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 46.88,
+        "score": 0.9591,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 4,
+            "edge_ratio": 0.42048922442240144
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-050",
+      "threshold": 50,
+      "ref": 72,
+      "rr": 8.942356617282918,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 70.9,
+        "score": 0.7601,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-051",
+      "threshold": 40,
+      "ref": 58.5,
+      "rr": 59.235073339356084,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-052",
+      "threshold": 40,
+      "ref": 68.5,
+      "rr": 21.01716969766029,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 68.55,
+        "score": 0.944,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-053",
+      "threshold": 50,
+      "ref": 50,
+      "rr": 50.305655660991505,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-054",
+      "threshold": 40,
+      "ref": 38,
+      "rr": 40.39849585404328,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-055",
+      "threshold": 40,
+      "ref": 40,
+      "rr": 43.77068437825725,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-056",
+      "threshold": 40,
+      "ref": 30,
+      "rr": 30.68996216987186,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 31.05,
+        "score": 0.9602,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-057",
+      "threshold": 50,
+      "ref": 33,
+      "rr": 32.73042423503902,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.9652,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-058",
+      "threshold": 40,
+      "ref": 26.5,
+      "rr": 26.159956058886632,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9759,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-059",
+      "threshold": 50,
+      "ref": 61.5,
+      "rr": 64.66063523194062,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-060",
+      "threshold": 40,
+      "ref": 31.5,
+      "rr": 31.995267298472008,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.9403,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 0.0,
+            "end": 10.0,
+            "channels": 3,
+            "edge_ratio": 0.49995345653846684
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-061",
+      "threshold": 50,
+      "ref": 30,
+      "rr": 30.118602575576976,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.9837,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-062",
+      "threshold": 40,
+      "ref": 32.5,
+      "rr": 33.63768480022475,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9495,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-063",
+      "threshold": 50,
+      "ref": 53,
+      "rr": 58.43054097699174,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-064",
+      "threshold": 50,
+      "ref": 27.5,
+      "rr": 27.074607416875814,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 27.54,
+        "score": 0.9387,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-065",
+      "threshold": 40,
+      "ref": 24.5,
+      "rr": 24.308964730998124,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-066",
+      "threshold": 50,
+      "ref": 58.5,
+      "rr": 57.107516522965774,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-067",
+      "threshold": 40,
+      "ref": 68.5,
+      "rr": 69.57442412351621,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-068",
+      "threshold": 50,
+      "ref": 41,
+      "rr": 40.96497190179234,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 41.02,
+        "score": 0.9493,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-069",
+      "threshold": 40,
+      "ref": 48,
+      "rr": 48.30083993124141,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-070",
+      "threshold": 50,
+      "ref": 25,
+      "rr": 24.601178042060486,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 24.02,
+        "score": 0.9628,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-071",
+      "threshold": 50,
+      "ref": 51.5,
+      "rr": 25.93590837083509,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 63.28,
+        "score": 0.9085,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 10.0,
+            "end": 20.0,
+            "channels": 3,
+            "edge_ratio": 0.30932111797707884
+          },
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 3,
+            "edge_ratio": 0.035854352114325
+          }
+        ],
+        "ungated": true,
+        "localized": true
+      }
+    },
+    {
+      "id": "External-072",
+      "threshold": 40,
+      "ref": 31.5,
+      "rr": 31.473060394462834,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 31.64,
+        "score": 0.9801,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-073",
+      "threshold": 40,
+      "ref": 27,
+      "rr": 30.364471028096297,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 31.64,
+        "score": 0.8878,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.26719784288219117
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-074",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.98668406928485,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 34.57,
+        "score": 0.973,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 40.0,
+            "end": 50.0,
+            "channels": 4,
+            "edge_ratio": 0.382755027328399
+          },
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 2,
+            "edge_ratio": 0.12741069370990557
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-075",
+      "threshold": 40,
+      "ref": 35.5,
+      "rr": 35.35132898192959,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9791,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-076",
+      "threshold": 50,
+      "ref": 49,
+      "rr": 25.30877225520739,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 40.43,
+        "score": 0.8974,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-077",
+      "threshold": 40,
+      "ref": 40.5,
+      "rr": 40.917675044897216,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-078",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 33.25807288821418,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.4,
+        "score": 0.9744,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 4,
+            "edge_ratio": 0.543205159509362
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-079",
+      "threshold": 40,
+      "ref": 38,
+      "rr": 38.228345249323624,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 36.91,
+        "score": 0.9288,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-080",
+      "threshold": 40,
+      "ref": 38.5,
+      "rr": 44.62055948810705,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-081",
+      "threshold": 40,
+      "ref": 30.5,
+      "rr": 38.00796449816345,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 38.09,
+        "score": 0.7329,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-082",
+      "threshold": 50,
+      "ref": 45.5,
+      "rr": 48.638091696346805,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 49.22,
+        "score": 0.9487,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 3,
+            "edge_ratio": 0.49552389705023564
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-083",
+      "threshold": 60,
+      "ref": 77,
+      "rr": 28.590625900100896,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 86.72,
+        "score": 0.6553,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-084",
+      "threshold": 40,
+      "ref": 38.5,
+      "rr": 38.350608913768696,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 38.67,
+        "score": 0.9737,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 4,
+            "edge_ratio": 0.4575670200137712
+          },
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 3,
+            "edge_ratio": 0.5140761897154683
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-085",
+      "threshold": 40,
+      "ref": 28,
+      "rr": 28.010343895800233,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.976,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-086",
+      "threshold": 50,
+      "ref": 56.5,
+      "rr": 56.70890917658019,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-087",
+      "threshold": 60,
+      "ref": 49,
+      "rr": 13.291530439298532,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 10.55,
+        "score": 0.9317,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 3,
+            "edge_ratio": 0.16459676025832864
+          },
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 2,
+            "edge_ratio": 0.12487783804217181
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-088",
+      "threshold": 40,
+      "ref": 27.5,
+      "rr": 26.273261187191476,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 27.54,
+        "score": 0.9502,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-089",
+      "threshold": 40,
+      "ref": 35.5,
+      "rr": 34.73970744325696,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9795,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-090",
+      "threshold": 40,
+      "ref": 47,
+      "rr": 47.07086952951645,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-091",
+      "threshold": 50,
+      "ref": 69.5,
+      "rr": 32.99298182020475,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 72.66,
+        "score": 0.9257,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-092",
+      "threshold": 40,
+      "ref": 23,
+      "rr": 23.196790767652978,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 22.85,
+        "score": 0.9792,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-093",
+      "threshold": 40,
+      "ref": 39.5,
+      "rr": 44.98676019674596,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-094",
+      "threshold": 50,
+      "ref": 23,
+      "rr": 20.8178802510642,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 22.85,
+        "score": 0.8877,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 2,
+            "edge_ratio": 0.16573649658805586
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-095",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.1597694454402,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.98,
+        "score": 0.9298,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-096",
+      "threshold": 40,
+      "ref": 28,
+      "rr": 32.41250985276826,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.8607,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-097",
+      "threshold": 40,
+      "ref": 33,
+      "rr": 36.01346894245468,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 34.57,
+        "score": 0.9131,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-098",
+      "threshold": 50,
+      "ref": 23.5,
+      "rr": 20.56560246473409,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 21.09,
+        "score": 0.7942,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-099",
+      "threshold": 40,
+      "ref": 19.5,
+      "rr": 21.845651445034772,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 22.27,
+        "score": 0.8284,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 2,
+            "edge_ratio": 0.08908626723653162
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-100",
+      "threshold": 50,
+      "ref": 34,
+      "rr": 23.01599299218806,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 43.95,
+        "score": 0.7351,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-101",
+      "threshold": 40,
+      "ref": 25.5,
+      "rr": 25.25403454995862,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 25.2,
+        "score": 0.9708,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-102",
+      "threshold": 40,
+      "ref": 41,
+      "rr": 40.553567480256895,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-103",
+      "threshold": 40,
+      "ref": 37,
+      "rr": 37.10583077855765,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 37.5,
+        "score": 0.9548,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 10.0,
+            "end": 20.0,
+            "channels": 4,
+            "edge_ratio": 0.5026683879779579
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-104",
+      "threshold": 40,
+      "ref": 39.5,
+      "rr": 39.927485205557105,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 40.43,
+        "score": 0.9253,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-105",
+      "threshold": 40,
+      "ref": 31.5,
+      "rr": 31.782215411438386,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.9426,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 4,
+            "edge_ratio": 0.21717101879623166
+          },
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 3,
+            "edge_ratio": 0.1773999527289281
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-106",
+      "threshold": 40,
+      "ref": 44,
+      "rr": 43.81521999470172,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-107",
+      "threshold": 40,
+      "ref": 32.5,
+      "rr": 33.519829446071896,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 42.77,
+        "score": 0.9222,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-108",
+      "threshold": 50,
+      "ref": 31,
+      "rr": 30.495820779617883,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.9551,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 2,
+            "edge_ratio": 0.09950279171804519
+          },
+          {
+            "start": 40.0,
+            "end": 50.0,
+            "channels": 3,
+            "edge_ratio": 0.16904222180096898
+          },
+          {
+            "start": 50.0,
+            "end": 60.0,
+            "channels": 3,
+            "edge_ratio": 0.4925481513510248
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-109",
+      "threshold": 40,
+      "ref": 30.5,
+      "rr": 19.387012411310558,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-110",
+      "threshold": 40,
+      "ref": 34,
+      "rr": 35.40414653305469,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9471,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-111",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 28.353102109688134,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9374,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 2,
+            "edge_ratio": 0.08372512781080226
+          },
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 3,
+            "edge_ratio": 0.19908046410711
+          },
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 4,
+            "edge_ratio": 0.22294589220731087
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-112",
+      "threshold": 40,
+      "ref": 45.5,
+      "rr": 44.80296143675265,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-113",
+      "threshold": 50,
+      "ref": 37,
+      "rr": 36.97503011414965,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 36.91,
+        "score": 0.9726,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.49674520903120006
+          },
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 4,
+            "edge_ratio": 0.1764214534455026
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-114",
+      "threshold": 40,
+      "ref": 36.5,
+      "rr": 19.939170504128473,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-115",
+      "threshold": 50,
+      "ref": 39,
+      "rr": 39.12235684988359,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 39.84,
+        "score": 0.899,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-116",
+      "threshold": 40,
+      "ref": 30.5,
+      "rr": 30.20456311105195,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.9387,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 2,
+            "edge_ratio": 0.09633964820970081
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-117",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 27.65734722965321,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9762,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 50.0,
+            "end": 60.0,
+            "channels": 3,
+            "edge_ratio": 0.31265647493308507
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-118",
+      "threshold": 40,
+      "ref": 16,
+      "rr": 16.844681799562526,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 19.34,
+        "score": 0.9485,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-119",
+      "threshold": 50,
+      "ref": 45,
+      "rr": 45.53610818847112,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 45.7,
+        "score": 0.9589,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-120",
+      "threshold": 40,
+      "ref": 21.5,
+      "rr": 21.012782739806234,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 20.51,
+        "score": 0.977,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-121",
+      "threshold": 50,
+      "ref": 60,
+      "rr": 23.59714106768498,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 23.44,
+        "score": 0.8648,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-122",
+      "threshold": 40,
+      "ref": 33,
+      "rr": 34.41356827388748,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9296,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-123",
+      "threshold": 40,
+      "ref": 25.5,
+      "rr": 27.221961830893612,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9355,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-124",
+      "threshold": 40,
+      "ref": 37,
+      "rr": 39.91182484796321,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 42.19,
+        "score": 0.8283,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-125",
+      "threshold": 40,
+      "ref": 47,
+      "rr": 30.320211483755568,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 46.88,
+        "score": 0.9744,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 0.0,
+            "end": 10.0,
+            "channels": 3,
+            "edge_ratio": 0.30057123534363167
+          },
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 2,
+            "edge_ratio": 0.543627998862649
+          }
+        ],
+        "ungated": true,
+        "localized": true
+      }
+    },
+    {
+      "id": "External-126",
+      "threshold": 40,
+      "ref": 35.5,
+      "rr": 40.315119863399296,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-127",
+      "threshold": 40,
+      "ref": 23.5,
+      "rr": 24.219740682400026,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 24.61,
+        "score": 0.9098,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 3,
+            "edge_ratio": 0.13047399734317316
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-128",
+      "threshold": 40,
+      "ref": 28.5,
+      "rr": 27.49544691671411,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9474,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 3,
+            "edge_ratio": 0.23270584330063995
+          },
+          {
+            "start": 40.0,
+            "end": 50.0,
+            "channels": 3,
+            "edge_ratio": 0.33145435310644317
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-129",
+      "threshold": 40,
+      "ref": 19,
+      "rr": 18.41041945148077,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 18.75,
+        "score": 0.9648,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-130",
+      "threshold": 40,
+      "ref": 21,
+      "rr": 27.820332563134546,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 15.23,
+        "score": 0.7172,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-131",
+      "threshold": 40,
+      "ref": 23.5,
+      "rr": 23.897995461714757,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 24.02,
+        "score": 0.8572,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 2,
+            "edge_ratio": 0.1997237710551384
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-132",
+      "threshold": 40,
+      "ref": 28,
+      "rr": 26.39834935208572,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.9624,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-133",
+      "threshold": 40,
+      "ref": 55.5,
+      "rr": 54.31679592577314,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-134",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.19945059312125,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.952,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-135",
+      "threshold": 50,
+      "ref": 42,
+      "rr": 39.9929661477134,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 47.46,
+        "score": 0.8896,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-136",
+      "threshold": 50,
+      "ref": 42,
+      "rr": 45.31339937034041,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 45.7,
+        "score": 0.9252,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 50.0,
+            "end": 60.0,
+            "channels": 3,
+            "edge_ratio": 0.22326712716682087
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-137",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.468010190561984,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9642,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-138",
+      "threshold": 40,
+      "ref": 25,
+      "rr": 24.65392026798467,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 24.61,
+        "score": 0.9605,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-139",
+      "threshold": 40,
+      "ref": 36.5,
+      "rr": 37.862420742746984,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 37.5,
+        "score": 0.9589,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-140",
+      "threshold": 40,
+      "ref": 31.5,
+      "rr": 33.863103677849274,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.4,
+        "score": 0.8902,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-141",
+      "threshold": 40,
+      "ref": 39,
+      "rr": 41.558891529232,
+      "duration": 60,
+      "gate": "quality",
+      "hint": null
+    },
+    {
+      "id": "External-142",
+      "threshold": 40,
+      "ref": 35,
+      "rr": 34.61552541313139,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 36.91,
+        "score": 0.918,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-143",
+      "threshold": 40,
+      "ref": 23.5,
+      "rr": 23.143956979942317,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 25.78,
+        "score": 0.7808,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 4,
+            "edge_ratio": 0.5425323538785571
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-144",
+      "threshold": 40,
+      "ref": 21,
+      "rr": 21.029937099304153,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 20.51,
+        "score": 0.9096,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 2,
+            "edge_ratio": 0.5235761319585215
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-145",
+      "threshold": 40,
+      "ref": 41,
+      "rr": 43.47127973552747,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-146",
+      "threshold": 40,
+      "ref": 23,
+      "rr": 13.07079646003622,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 9.96,
+        "score": 0.9432,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-147",
+      "threshold": 50,
+      "ref": 31,
+      "rr": 31.494929295921004,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 31.05,
+        "score": 0.9286,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-148",
+      "threshold": 40,
+      "ref": 33,
+      "rr": 29.012842146726815,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.9681,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 2,
+            "edge_ratio": 0.1882890921759033
+          },
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 2,
+            "edge_ratio": 0.06307673856824603
+          },
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 2,
+            "edge_ratio": 0.027721383880812845
+          },
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 2,
+            "edge_ratio": 0.1498502626775298
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-149",
+      "threshold": 40,
+      "ref": 43,
+      "rr": 44.2757881598889,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-150",
+      "threshold": 50,
+      "ref": 44.5,
+      "rr": 47.38862379686843,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 45.12,
+        "score": 0.8207,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-151",
+      "threshold": 40,
+      "ref": 29.5,
+      "rr": 29.210682755518704,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.9254,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-152",
+      "threshold": 50,
+      "ref": 26,
+      "rr": 26.540741437046965,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9165,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 0.0,
+            "end": 10.0,
+            "channels": 2,
+            "edge_ratio": 0.2277632263355874
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-153",
+      "threshold": 40,
+      "ref": 30,
+      "rr": 34.82721524345492,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 31.05,
+        "score": 0.7394,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-154",
+      "threshold": 40,
+      "ref": 34,
+      "rr": 36.98705167444308,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 41.02,
+        "score": 0.8428,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-155",
+      "threshold": 40,
+      "ref": 19,
+      "rr": 29.745610819490224,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.9072,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 2,
+            "edge_ratio": 0.2346929859391153
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-156",
+      "threshold": 40,
+      "ref": 28.5,
+      "rr": 27.607853749790944,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.9577,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 4,
+            "edge_ratio": 0.08620332059321288
+          },
+          {
+            "start": 50.0,
+            "end": 60.0,
+            "channels": 4,
+            "edge_ratio": 0.36714862578708685
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-157",
+      "threshold": 40,
+      "ref": 23.5,
+      "rr": 22.36337722502646,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 22.27,
+        "score": 0.9566,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-158",
+      "threshold": 50,
+      "ref": 32,
+      "rr": 33.80153047075798,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.8926,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 5.0,
+            "end": 15.0,
+            "channels": 2,
+            "edge_ratio": 0.23295527757283827
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-159",
+      "threshold": 50,
+      "ref": 45,
+      "rr": 46.26734240977807,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 43.36,
+        "score": 0.7918,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-160",
+      "threshold": 40,
+      "ref": 19,
+      "rr": 22.961329773316503,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 24.02,
+        "score": 0.7861,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-161",
+      "threshold": 40,
+      "ref": 22.5,
+      "rr": 22.73129147878581,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 23.44,
+        "score": 0.9555,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 2,
+            "edge_ratio": 0.040434081182863416
+          },
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 2,
+            "edge_ratio": 0.025588423618401055
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-162",
+      "threshold": 40,
+      "ref": 32,
+      "rr": 31.714127707576672,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.9449,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-163",
+      "threshold": 40,
+      "ref": 26,
+      "rr": 28.73824676501353,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 31.64,
+        "score": 0.8349,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-164",
+      "threshold": 50,
+      "ref": 35,
+      "rr": 22.843513193460794,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 35.16,
+        "score": 0.9397,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 20.0,
+            "end": 30.0,
+            "channels": 2,
+            "edge_ratio": 0.29350883768928626
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-165",
+      "threshold": 40,
+      "ref": 25,
+      "rr": 24.565072026673427,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 25.78,
+        "score": 0.9489,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-166",
+      "threshold": 40,
+      "ref": 31,
+      "rr": 30.73688553873683,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 30.47,
+        "score": 0.932,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-167",
+      "threshold": 40,
+      "ref": 54,
+      "rr": 26.897786954787474,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 62.7,
+        "score": 0.8113,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-168",
+      "threshold": 40,
+      "ref": 45,
+      "rr": 46.73981139413644,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-169",
+      "threshold": 50,
+      "ref": 35,
+      "rr": 34.07998624192986,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.98,
+        "score": 0.9599,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-170",
+      "threshold": 40,
+      "ref": 23,
+      "rr": 22.83587571928213,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 23.44,
+        "score": 0.968,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-171",
+      "threshold": 40,
+      "ref": 23,
+      "rr": 23.10962445862358,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 23.44,
+        "score": 0.8449,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-172",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 19.109933522853932,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 39.84,
+        "score": 0.9337,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-173",
+      "threshold": 50,
+      "ref": 27,
+      "rr": 26.081650393871787,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-174",
+      "threshold": 40,
+      "ref": 26,
+      "rr": 21.976107687768046,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-175",
+      "threshold": 40,
+      "ref": 26.5,
+      "rr": 25.695545323140013,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 25.78,
+        "score": 0.9699,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-176",
+      "threshold": 40,
+      "ref": 26,
+      "rr": 27.01128830697024,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.95,
+        "score": 0.9765,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-177",
+      "threshold": 40,
+      "ref": 42.5,
+      "rr": 43.206115756839225,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-178",
+      "threshold": 40,
+      "ref": 26.5,
+      "rr": 27.311491080469658,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 26.37,
+        "score": 0.9058,
+        "variant": "480px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-179",
+      "threshold": 40,
+      "ref": 34,
+      "rr": 38.710803592148714,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 42.19,
+        "score": 0.9561,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 35.0,
+            "end": 45.0,
+            "channels": 3,
+            "edge_ratio": 0.5498588108754807
+          },
+          {
+            "start": 40.0,
+            "end": 50.0,
+            "channels": 4,
+            "edge_ratio": 0.5135586714809077
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-180",
+      "threshold": 40,
+      "ref": 33,
+      "rr": 33.78851589801827,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 32.81,
+        "score": 0.9227,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-181",
+      "threshold": 40,
+      "ref": 30,
+      "rr": 29.06308461127522,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 29.3,
+        "score": 0.9762,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-182",
+      "threshold": 40,
+      "ref": 28,
+      "rr": 24.321633306243218,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 24.61,
+        "score": 0.9326,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-183",
+      "threshold": 40,
+      "ref": 28,
+      "rr": 27.63099229843415,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.12,
+        "score": 0.955,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 25.0,
+            "end": 35.0,
+            "channels": 4,
+            "edge_ratio": 0.2923315437680749
+          },
+          {
+            "start": 30.0,
+            "end": 40.0,
+            "channels": 3,
+            "edge_ratio": 0.5230553146112519
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-184",
+      "threshold": 40,
+      "ref": 20.5,
+      "rr": 21.38147094561089,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 19.92,
+        "score": 0.7838,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 45.0,
+            "end": 55.0,
+            "channels": 3,
+            "edge_ratio": 0.18252124878174758
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-185",
+      "threshold": 40,
+      "ref": 31,
+      "rr": 25.725202405038907,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 25.78,
+        "score": 0.9232,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-186",
+      "threshold": 40,
+      "ref": 38.5,
+      "rr": 27.745371989429838,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 41.6,
+        "score": 0.9413,
+        "variant": "480px-10Hz",
+        "windows": [
+          {
+            "start": 0.0,
+            "end": 10.0,
+            "channels": 3,
+            "edge_ratio": 0.08688758986017214
+          }
+        ],
+        "ungated": true,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-187",
+      "threshold": 50,
+      "ref": 40.5,
+      "rr": 38.211817786584454,
+      "duration": 60,
+      "gate": "quality",
+      "hint": {
+        "candidate": 37.5,
+        "score": 0.8951,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-188",
+      "threshold": 40,
+      "ref": 30.5,
+      "rr": 31.687214081830803,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 31.64,
+        "score": 0.9707,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-189",
+      "threshold": 40,
+      "ref": 37.5,
+      "rr": 37.89801965870981,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 39.84,
+        "score": 0.9286,
+        "variant": "320px-20Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-190",
+      "threshold": 40,
+      "ref": 63.5,
+      "rr": 62.32559641012716,
+      "duration": 60,
+      "gate": "available",
+      "hint": null
+    },
+    {
+      "id": "External-191",
+      "threshold": 40,
+      "ref": 32,
+      "rr": 31.925974298243545,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 31.64,
+        "score": 0.971,
+        "variant": "320px-20Hz",
+        "windows": [
+          {
+            "start": 10.0,
+            "end": 20.0,
+            "channels": 4,
+            "edge_ratio": 0.2736859497803842
+          },
+          {
+            "start": 15.0,
+            "end": 25.0,
+            "channels": 3,
+            "edge_ratio": 0.454035263836486
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-192",
+      "threshold": 40,
+      "ref": 24,
+      "rr": 23.524210569816887,
+      "duration": 60,
+      "gate": "motion",
+      "hint": null
+    },
+    {
+      "id": "External-193",
+      "threshold": 40,
+      "ref": 34.5,
+      "rr": 33.21819942128616,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 33.4,
+        "score": 0.9746,
+        "variant": "320px-10Hz",
+        "windows": [
+          {
+            "start": 40.0,
+            "end": 50.0,
+            "channels": 3,
+            "edge_ratio": 0.31456786575933565
+          }
+        ],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-194",
+      "threshold": 40,
+      "ref": 29,
+      "rr": 28.46907460410718,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 28.71,
+        "score": 0.973,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    },
+    {
+      "id": "External-195",
+      "threshold": 50,
+      "ref": 37,
+      "rr": 37.58423954677486,
+      "duration": 60,
+      "gate": "available",
+      "hint": {
+        "candidate": 37.5,
+        "score": 0.8923,
+        "variant": "320px-10Hz",
+        "windows": [],
+        "ungated": false,
+        "localized": false
+      }
+    }
+  ]
+}

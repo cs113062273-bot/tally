@@ -66,7 +66,8 @@ export function RescuePanel({ plan, outcome, time, seconds, cutoff, prioritizeSh
         {plan.windows.map((item, index) => <button type="button" key={item.start} className="btn"
           aria-pressed={index === selected} onClick={() => chooseWindow(index)}>
           <span className="num">{item.start.toFixed(1)}–{item.end.toFixed(1)} s</span>
-          <span>{pending(item) > 0 ? `${pending(item)} pending` : item.events.some(event => outcome.current.get(event.id) === 'uncertain' || outcome.conflicts.has(event.id)) ? 'Unclear'
+          <span>{pending(item) > 0 ? `${pending(item)} pending` : item.rhythmReview || !item.events.length ? 'Inspect segment'
+            : item.events.some(event => outcome.current.get(event.id) === 'uncertain' || outcome.conflicts.has(event.id)) ? 'Unclear'
             : item.events.some(event => event.signal === 'rhythm' || event.signal === 'unreadable')
             ? 'Inspect signal' : 'Reviewed'}{item.thresholdRelevant ? ' · cut-off' : ''}</span>
         </button>)}

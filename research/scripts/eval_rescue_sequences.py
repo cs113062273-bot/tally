@@ -12,7 +12,7 @@ WEB = ROOT / 'web'
 RATES = ('v6', 'roi', 'residual', 'sequence', 'consensus', 'routed')
 
 
-def roster(cohort, data, cache):
+def roster(cohort, data, cache, skip=0, count=3):
     if cohort == 'clinical':
         development = set((data / 'vep/keys_dev.txt').read_text().splitlines())
         with (data / 'vep/index.csv').open(newline='', encoding='utf-8') as handle:
@@ -27,11 +27,12 @@ def roster(cohort, data, cache):
 
     with (ROOT / 'results/clips.csv').open(newline='', encoding='utf-8') as handle:
         rows = sorted(csv.DictReader(handle), key=lambda row: row['key'])
-    subjects = set()
+    subjects = {}
+    per_subject = skip + count if cohort == 'air-signals' else 1
     jobs = []
     for row in rows:
         key = row['key']
-        if row['subject'] in subjects or not (cache / f'{key}.npy').is_file():
+        if subjects.get(row['subject'], 0) >= per_subject or not (cache / f'{key}.npy').is_file():
             continue
         dataset, subject, stem = key.rsplit('_', 2)
         folder = data / 'air400/extracted' / dataset / subject
@@ -48,8 +49,12 @@ def roster(cohort, data, cache):
         times = [float(i / fps) for i in np.flatnonzero(impulses) if i / fps < 60]
         if len(times) < 3:
             continue
-        subjects.add(row['subject'])
-        jobs.append(dict(key=key, id=row['subject'], ref=60 / statistics.mean(np.diff(times)), times=times))
+        index = subjects.get(row['subject'], 0)
+        subjects[row['subject']] = index + 1
+        if index < skip and cohort == 'air-signals':
+            continue
+        alias = f'{row["subject"]}/{index + 1}' if cohort == 'air-signals' else row['subject']
+        jobs.append(dict(key=key, id=alias, ref=60 / statistics.mean(np.diff(times)), times=times))
     return jobs
 
 
@@ -84,14 +89,16 @@ def score(cohort, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('cohort', choices=('clinical', 'air'))
+    parser.add_argument('cohort', choices=('clinical', 'air', 'air-signals'))
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--data', type=Path, default=ROOT.parent / 'data')
     parser.add_argument('--workers', type=int, default=5)
+    parser.add_argument('--skip-per-subject', type=int, default=0)
+    parser.add_argument('--clips-per-subject', type=int, default=3)
     args = parser.parse_args()
     cache = args.data.resolve() / 'cache' / ('vep320' if args.cohort == 'clinical' else 'g320')
     args.scratch.mkdir(parents=True, exist_ok=True)
-    jobs = roster(args.cohort, args.data, cache)
+    jobs = roster(args.cohort, args.data, cache, args.skip_per_subject, args.clips_per_subject)
     assert jobs and args.workers > 0
     manifest = (args.scratch / f'{args.cohort}.json').resolve()
     manifest.write_text(json.dumps(jobs), encoding='utf-8')
@@ -105,6 +112,9 @@ def main():
     rows = [json.loads(line) for out in outputs for line in out.read_text().splitlines()]
     rows.sort(key=lambda row: row['id'])
     assert len(rows) == len(jobs)
+    if args.cohort == 'air-signals':
+        (args.scratch / 'signals.json').write_text(json.dumps(rows, allow_nan=False) + '\n', encoding='utf-8')
+        return
     result = score(args.cohort, rows)
     output = ROOT / 'results' / f'rescue_{args.cohort}_sequences.json'
     output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')

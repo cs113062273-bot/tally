@@ -12,7 +12,8 @@ import { QualityRescue } from '../components/QualityRescue';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
 import { AGE_BANDS, type AgeBand } from '../lib/clinical';
-import { alternatePhase, planRescue, rankRescue, sharedMissCandidates, type ReviewEdit } from '../lib/rescue';
+import { incorporateLocalGaps, localGapCandidates, prioritizeRhythmGaps } from '../lib/localRescue';
+import { alternatePhase, halfRatePattern, planRescue, rankRescue, sharedMissCandidates, type ReviewEdit } from '../lib/rescue';
 import { COUNT_SECONDS, loadSamples, useMeasure, type SampleEntry } from '../lib/useMeasure';
 import './measure.css';
 
@@ -109,11 +110,18 @@ export function Measure() {
     const eligible = (time: number) => !removedCycles.some(cycle => time >= cycle.start && time < cycle.end);
     const plan = planRescue(manualResult.times, res.peaks.map(tick => tick / FS).filter(eligible), seconds, cutOff,
       alternatePhase(res.wave, res.rr, FS).filter(eligible));
-    const additions = res.reviewSignals ? sharedMissCandidates(plan, res.reviewSignals, res.evidence.windows) : [];
-    return rankRescue(plan, additions, seconds, cutOff);
+    if (!res.reviewSignals) return rankRescue(plan, [], seconds, cutOff);
+    const prior = sharedMissCandidates(plan, res.reviewSignals, res.evidence.windows);
+    const local = localGapCandidates(plan, res.reviewSignals, res.evidence.windows, prior);
+    const reviewPlan = incorporateLocalGaps(plan, prior, local);
+    const ranked = rankRescue(reviewPlan.plan, reviewPlan.additions, seconds, cutOff);
+    return prioritizeRhythmGaps(ranked, res.evidence.windows, seconds, FS);
   }, [displayEvidence, res, review, short, manualResult, seconds, cutOff, removedCycles]);
+  const liveHalfRate = displayEvidence && liveConfirmed && !!liveMarks && res.gate === 'available'
+    && halfRatePattern(liveMarks, res.peaks.map(tick => tick / FS)) !== null;
   const assessment = useMemo(() => assessmentState({ result: res, band: selectedBand, seconds, manual: savedReview?.count,
-    plan: rescue, edits: reviewEdits, reviewing: rescueStarted }), [res, selectedBand, seconds, savedReview?.count, rescue, reviewEdits, rescueStarted]);
+    plan: rescue, edits: reviewEdits, reviewing: rescueStarted, liveHalfRate }),
+  [res, selectedBand, seconds, savedReview?.count, rescue, reviewEdits, rescueStarted, liveHalfRate]);
   const verdict = assessment.verdict;
   const interruptedAt = live && s.phase === 'error' && s.t > 0 ? s.t / FS : undefined;
   const qualityRescue = (displayEvidence && withheld) || (interruptedAt !== undefined && !manual);

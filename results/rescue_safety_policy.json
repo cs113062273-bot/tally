@@ -1,0 +1,401 @@
+{
+  "scope": "Scripted oracle event actions under the 12-second budget using the production assessment and edit functions. Repeat outcomes are not completed diagnoses.",
+  "repeat_rule": "A repeat is appropriate when the point side is wrong, the residual count error is over two, AI and point sides conflict, or the existing same-observation low-result policy mandates a second minute.",
+  "results": {
+    "historical": {
+      "all": {
+        "trials": 150,
+        "point_wrong_after": 12,
+        "policy": {
+          "previous": {
+            "correct-completion": 30,
+            "wrong-completion": 0,
+            "appropriate-repeat": 60,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 60
+          },
+          "immediate": {
+            "correct-completion": 30,
+            "wrong-completion": 0,
+            "appropriate-repeat": 84,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 36
+          },
+          "after": {
+            "correct-completion": 30,
+            "wrong-completion": 0,
+            "appropriate-repeat": 84,
+            "potentially-unnecessary-repeat": 6,
+            "pending-or-recount": 30
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 12
+        },
+        "half_pattern": 24,
+        "new_queue": {
+          "correct-completion": 30,
+          "wrong-completion": 0,
+          "appropriate-repeat": 84,
+          "potentially-unnecessary-repeat": 6,
+          "pending-or-recount": 30
+        },
+        "new_queue_wrong_point": 12,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 12
+        },
+        "located_errors_12s": {
+          "all-signal-types": 691,
+          "release-followup": 691
+        }
+      },
+      "half_rate": {
+        "trials": 24,
+        "point_wrong_after": 12,
+        "policy": {
+          "previous": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 24
+          },
+          "immediate": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 24,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          },
+          "after": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 24,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 12
+        },
+        "half_pattern": 24,
+        "new_queue": {
+          "correct-completion": 0,
+          "wrong-completion": 0,
+          "appropriate-repeat": 24,
+          "potentially-unnecessary-repeat": 0,
+          "pending-or-recount": 0
+        },
+        "new_queue_wrong_point": 12,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 12
+        },
+        "located_errors_12s": {
+          "all-signal-types": 186,
+          "release-followup": 186
+        }
+      },
+      "clean": {
+        "trials": 0,
+        "point_wrong_after": 0,
+        "policy": {
+          "previous": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          },
+          "immediate": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          },
+          "after": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          }
+        },
+        "point_wrong_final_policy": {},
+        "half_pattern": 0
+      }
+    },
+    "reserved-injections": {
+      "all": {
+        "trials": 148,
+        "point_wrong_after": 8,
+        "policy": {
+          "previous": {
+            "correct-completion": 32,
+            "wrong-completion": 0,
+            "appropriate-repeat": 64,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 52
+          },
+          "immediate": {
+            "correct-completion": 32,
+            "wrong-completion": 0,
+            "appropriate-repeat": 80,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 36
+          },
+          "after": {
+            "correct-completion": 32,
+            "wrong-completion": 0,
+            "appropriate-repeat": 80,
+            "potentially-unnecessary-repeat": 4,
+            "pending-or-recount": 32
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 8
+        },
+        "half_pattern": 16,
+        "new_queue": {
+          "correct-completion": 32,
+          "wrong-completion": 0,
+          "appropriate-repeat": 80,
+          "potentially-unnecessary-repeat": 4,
+          "pending-or-recount": 32
+        },
+        "new_queue_wrong_point": 8,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 8
+        },
+        "located_errors_12s": {
+          "all-signal-types": 525,
+          "release-followup": 525
+        }
+      },
+      "half_rate": {
+        "trials": 16,
+        "point_wrong_after": 8,
+        "policy": {
+          "previous": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 16
+          },
+          "immediate": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 16,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          },
+          "after": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 16,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 8
+        },
+        "half_pattern": 16,
+        "new_queue": {
+          "correct-completion": 0,
+          "wrong-completion": 0,
+          "appropriate-repeat": 16,
+          "potentially-unnecessary-repeat": 0,
+          "pending-or-recount": 0
+        },
+        "new_queue_wrong_point": 8,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 8
+        },
+        "located_errors_12s": {
+          "all-signal-types": 124,
+          "release-followup": 124
+        }
+      },
+      "clean": {
+        "trials": 16,
+        "point_wrong_after": 0,
+        "policy": {
+          "previous": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 8,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 4
+          },
+          "immediate": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 8,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 4
+          },
+          "after": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 8,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 4
+          }
+        },
+        "point_wrong_final_policy": {},
+        "half_pattern": 0,
+        "new_queue": {
+          "correct-completion": 4,
+          "wrong-completion": 0,
+          "appropriate-repeat": 8,
+          "potentially-unnecessary-repeat": 0,
+          "pending-or-recount": 4
+        },
+        "new_queue_wrong_point": 0,
+        "new_queue_wrong_point_disposition": {},
+        "located_errors_12s": {
+          "all-signal-types": 0,
+          "release-followup": 0
+        }
+      }
+    },
+    "reserved-recordings": {
+      "all": {
+        "trials": 298,
+        "point_wrong_after": 20,
+        "policy": {
+          "previous": {
+            "correct-completion": 62,
+            "wrong-completion": 0,
+            "appropriate-repeat": 12,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 224
+          },
+          "immediate": {
+            "correct-completion": 62,
+            "wrong-completion": 0,
+            "appropriate-repeat": 52,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 184
+          },
+          "after": {
+            "correct-completion": 62,
+            "wrong-completion": 0,
+            "appropriate-repeat": 91,
+            "potentially-unnecessary-repeat": 60,
+            "pending-or-recount": 85
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 20
+        },
+        "half_pattern": 40,
+        "new_queue": {
+          "correct-completion": 62,
+          "wrong-completion": 0,
+          "appropriate-repeat": 91,
+          "potentially-unnecessary-repeat": 60,
+          "pending-or-recount": 85
+        },
+        "new_queue_wrong_point": 20,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 20
+        },
+        "located_errors_12s": {
+          "all-signal-types": 1208,
+          "release-followup": 1223
+        }
+      },
+      "half_rate": {
+        "trials": 40,
+        "point_wrong_after": 20,
+        "policy": {
+          "previous": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 0,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 40
+          },
+          "immediate": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 40,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          },
+          "after": {
+            "correct-completion": 0,
+            "wrong-completion": 0,
+            "appropriate-repeat": 40,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 0
+          }
+        },
+        "point_wrong_final_policy": {
+          "appropriate-repeat": 20
+        },
+        "half_pattern": 40,
+        "new_queue": {
+          "correct-completion": 0,
+          "wrong-completion": 0,
+          "appropriate-repeat": 40,
+          "potentially-unnecessary-repeat": 0,
+          "pending-or-recount": 0
+        },
+        "new_queue_wrong_point": 20,
+        "new_queue_wrong_point_disposition": {
+          "appropriate-repeat": 20
+        },
+        "located_errors_12s": {
+          "all-signal-types": 337,
+          "release-followup": 337
+        }
+      },
+      "clean": {
+        "trials": 16,
+        "point_wrong_after": 0,
+        "policy": {
+          "previous": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 4,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 8
+          },
+          "immediate": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 4,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 8
+          },
+          "after": {
+            "correct-completion": 4,
+            "wrong-completion": 0,
+            "appropriate-repeat": 4,
+            "potentially-unnecessary-repeat": 0,
+            "pending-or-recount": 8
+          }
+        },
+        "point_wrong_final_policy": {},
+        "half_pattern": 0,
+        "new_queue": {
+          "correct-completion": 4,
+          "wrong-completion": 0,
+          "appropriate-repeat": 4,
+          "potentially-unnecessary-repeat": 0,
+          "pending-or-recount": 8
+        },
+        "new_queue_wrong_point": 0,
+        "new_queue_wrong_point_disposition": {},
+        "located_errors_12s": {
+          "all-signal-types": 0,
+          "release-followup": 0
+        }
+      }
+    }
+  }
+}

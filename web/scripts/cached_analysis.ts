@@ -77,5 +77,6 @@ export function cachedAnalysis(path: string): Analysis {
   const center = median(feats.logamp);
   feats.logamp_rel = Float64Array.from(feats.logamp, (x) => Math.fround(x - center));
   return { T, S, F: fb.length, gh, gw, nch, fb, inner: Uint8Array.from(get('inner').flat()), X: x.signalMajor(),
-    Qp: get('Qp').signalMajor(), Qn: new Float64Array(), feats, nJumps, jumpFrames: [], cam: get('cam').flat()[0] };
+    Qp: get('Qp').signalMajor(), Qn: new Float64Array(), feats, nJumps, jumpFrames: [],
+    cam: members.has('cam.npy') ? get('cam').flat()[0] : 0 };
 }

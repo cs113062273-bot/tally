@@ -15,7 +15,7 @@ import { framesFromNpy } from './npy';
 const models = JSON.parse(readFileSync('src/engine/models.json', 'utf8')) as Models;
 const fs = models.params.fs;
 const [mode, output, jobsFile, cache, first = '0', stride = '1'] = process.argv.slice(2);
-if (!output || !['synthetic', 'clinical', 'air'].includes(mode)) throw new Error('Usage: eval_event_research.ts mode output [jobs cache first stride]');
+if (!output || !['synthetic', 'clinical', 'air', 'air-signals'].includes(mode)) throw new Error('Usage: eval_event_research.ts mode output [jobs cache first stride]');
 
 function analyzeFrames(frames: Float32Array[], H: number, W: number) {
   const a = analyze(frames, H, W, models.params);
@@ -149,6 +149,16 @@ if (mode === 'synthetic') {
     const { key, id, ref, cutoff, times } = jobs[i];
     const { frames, H, W } = framesFromNpy(join(cache, `${key}.npy`));
     const period = frames.slice(0, 60 * fs);
+    if (mode === 'air-signals') {
+      const { a, estimation: base, gate } = analyzeFrames(period, H, W);
+      const visibility = period.map(frame => frameVisibility(frame, W));
+      const windows = reviewEvidence(a, base, models.params, false, visibility.map(frame => frame.brightness), false,
+        visibility.map(frame => frame.contrast)).windows;
+      appendFileSync(output, JSON.stringify({ id, gate, seconds: a.T / fs, truth: times,
+        model: base.peaks.map(tick => tick / fs), opposite: alternatePhase(base.wave, base.rr, fs),
+        tracks: gate === 'available' ? independentReviewSignals(a, base, models.params) : null, windows }) + '\n');
+      continue;
+    }
     if (mode === 'air') {
       const { row, analysis, base } = eventRow(period, H, W, times, id);
       appendFileSync(output, JSON.stringify({ ...row, ref, rescue: row.gate === 'available'

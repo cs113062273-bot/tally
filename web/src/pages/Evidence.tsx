@@ -59,8 +59,8 @@ export function Evidence() {
           <h2 id="rescue-results">Can focused review find counting errors?</h2>
           <p>At a {rescue.budget}s review cap, shared omissions located rose from {rescue.previousShared} to <strong>{rescue.sharedLocated}</strong> of {rescue.sharedErrors}.
             Across {rescue.trials} synthetic trials, total errors located rose from {rescue.previous} to {rescue.located} of {rescue.errors}.</p>
-          <p>On annotated AIR footage, Rescue located {rescue.airLocated} of {rescue.airErrors} injected shared omissions. These experiments measure which footage was selected for review.</p>
-          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_UPGRADE.md">Review outcomes and study limits</a></p>
+          <p>On annotated AIR footage, the image-supported-only queue located {rescue.airLocated} of {rescue.airErrors} injected shared omissions. The full queue also considers timing gaps.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/results/RESCUE_CLINICAL_FOLLOWUP.md">Full-queue comparison and decision replay</a></p>
         </div>
       </section>
 

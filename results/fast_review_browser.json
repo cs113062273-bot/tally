@@ -1,0 +1,2735 @@
+{
+  "scope": "Previously evaluated two-site VEP roster. Browser-oriented regional window screen on raw frames or rate-checked frontend caches with archived visibility and motion gates. References are for the full clip.",
+  "recordings": 195,
+  "eligible": 150,
+  "positive": 42,
+  "negative": 153,
+  "missed": 12,
+  "flagged_missed": 8,
+  "correct_rate_proxy": 4,
+  "below_cutoff_prompt": 7,
+  "flagged_missed_not_already_hidden_fast": 5,
+  "max_cached_rate_difference": 0,
+  "rows": [
+    {
+      "id": "External-001",
+      "ref": 21.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.300054511902097,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-002",
+      "ref": 27.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.41713225221352,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-003",
+      "ref": 58,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 57.96461214742382,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-004",
+      "ref": 21.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 15.163130618743764,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-005",
+      "ref": 25,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 26.917609466709038,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-006",
+      "ref": 67.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 66.92627758104243,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-007",
+      "ref": 51,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 56.33374683688166,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-008",
+      "ref": 45.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 45.71353041238505,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-009",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 28.5861629551208,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-010",
+      "ref": 24,
+      "threshold": 50,
+      "gate": "motion",
+      "rr": 23.86542497997652,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-011",
+      "ref": 45.5,
+      "threshold": 60,
+      "gate": "available",
+      "rr": 43.77969225201284,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-012",
+      "ref": 33.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 32.28078975260413,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-013",
+      "ref": 52,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 53.245812617516364,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-014",
+      "ref": 27.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 28.266284730119413,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-015",
+      "ref": 50,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 54.6573185826382,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-016",
+      "ref": 37.5,
+      "threshold": 60,
+      "gate": "quality",
+      "rr": 20.3089870756648,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-017",
+      "ref": 52,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 52.39539235280328,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-018",
+      "ref": 51.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 51.2218779385113,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-019",
+      "ref": 29.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 14.258540983477808,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-020",
+      "ref": 63.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 26.321002311086964,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 64.453125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 66.796875,
+            "regions": 4,
+            "strength": 0.35980918165141285
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 66.796875,
+            "regions": 5,
+            "strength": 0.44342490943533547
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 59.765625,
+            "regions": 5,
+            "strength": 0.39677866890097296
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 64.453125,
+            "regions": 4,
+            "strength": 0.4428202688462109
+          }
+        ]
+      },
+      "corroborated": true
+    },
+    {
+      "id": "External-021",
+      "ref": 25.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 26.467074042166065,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-022",
+      "ref": 24,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 24.106639145538384,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-023",
+      "ref": 56.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 57.69970132908186,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-024",
+      "ref": 52.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 12.419854819231839,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": {
+        "rate": 64.453125,
+        "windows": [
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 62.109375,
+            "regions": 3,
+            "strength": 0.15630622946774503
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 66.796875,
+            "regions": 2,
+            "strength": 0.14931663192684463
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-025",
+      "ref": 24,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 23.88310537703556,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-026",
+      "ref": 20,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 19.648039912305006,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-027",
+      "ref": 36.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 40.47100698434985,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-028",
+      "ref": 33,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 42.53118379038836,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-029",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 28.586571248938334,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-030",
+      "ref": 27,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 28.064541253005522,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-031",
+      "ref": 37,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 39.86571785334796,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-032",
+      "ref": 66,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 13.551885628977697,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-033",
+      "ref": 36,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 35.24165267249544,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-034",
+      "ref": 49.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 20.06049610024184,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-035",
+      "ref": 28,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 27.69566581395211,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-036",
+      "ref": 34.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 35.73755101116131,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-037",
+      "ref": 30,
+      "threshold": 60,
+      "gate": "motion",
+      "rr": 25.437598880418697,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-038",
+      "ref": 35.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 39.838465330316524,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": {
+        "rate": 51.953125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 50.390625,
+            "regions": 3,
+            "strength": 0.20989226581717957
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 53.90625,
+            "regions": 6,
+            "strength": 0.636156213540027
+          },
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 51.5625,
+            "regions": 6,
+            "strength": 0.6405482748172812
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-039",
+      "ref": 27.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 28.70502181695588,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-040",
+      "ref": 46,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 35.451374406336555,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 49.21875,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 48.046875,
+            "regions": 2,
+            "strength": 0.1756492230674947
+          },
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 50.390625,
+            "regions": 3,
+            "strength": 0.2139503292033751
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-041",
+      "ref": 70,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 73.21239169413768,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-042",
+      "ref": 32,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 25.2843014797854,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-043",
+      "ref": 45,
+      "threshold": 60,
+      "gate": "available",
+      "rr": 46.33203124739964,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-044",
+      "ref": 41,
+      "threshold": 60,
+      "gate": "available",
+      "rr": 40.52432827146917,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-045",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.946343587757895,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-046",
+      "ref": 34,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.47179791388935,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-047",
+      "ref": 58.5,
+      "threshold": 60,
+      "gate": "quality",
+      "rr": 21.250127168310264,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-048",
+      "ref": 37,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 38.42610058750051,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-049",
+      "ref": 52,
+      "threshold": 60,
+      "gate": "quality",
+      "rr": 25.155785629528676,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-050",
+      "ref": 72,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 8.942356617282918,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": {
+        "rate": 72.65625,
+        "windows": [
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 72.65625,
+            "regions": 5,
+            "strength": 0.29954305624046285
+          },
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 75,
+            "regions": 4,
+            "strength": 0.21540576399765818
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 66.796875,
+            "regions": 3,
+            "strength": 0.2448053455511473
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 76.171875,
+            "regions": 2,
+            "strength": 0.16268968381256255
+          }
+        ]
+      },
+      "corroborated": true
+    },
+    {
+      "id": "External-051",
+      "ref": 58.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 59.235073339356084,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-052",
+      "ref": 68.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.01716969766029,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-053",
+      "ref": 50,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 50.305655660991505,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-054",
+      "ref": 38,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 40.39849585404328,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-055",
+      "ref": 40,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 43.77068437825725,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-056",
+      "ref": 30,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 30.68996216987186,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-057",
+      "ref": 33,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 32.73042423503902,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-058",
+      "ref": 26.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 26.159956058886632,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-059",
+      "ref": 61.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 64.66063523194062,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-060",
+      "ref": 31.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 31.995267298472008,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-061",
+      "ref": 30,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 30.118602575576976,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-062",
+      "ref": 32.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.63768480022475,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-063",
+      "ref": 53,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 58.43054097699174,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-064",
+      "ref": 27.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 27.074607416875814,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-065",
+      "ref": 24.5,
+      "threshold": 40,
+      "gate": "motion",
+      "rr": 24.308964730998124,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-066",
+      "ref": 58.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 57.107516522965774,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-067",
+      "ref": 68.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 69.57442412351621,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-068",
+      "ref": 41,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 40.96497190179234,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-069",
+      "ref": 48,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 48.30083993124141,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-070",
+      "ref": 25,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 24.601178042060486,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-071",
+      "ref": 51.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 25.93590837083509,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": {
+        "rate": 64.453125,
+        "windows": [
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 59.765625,
+            "regions": 6,
+            "strength": 0.5003380432152787
+          },
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 66.796875,
+            "regions": 5,
+            "strength": 0.34237582767425656
+          },
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 66.796875,
+            "regions": 2,
+            "strength": 0.21736863300564144
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 64.453125,
+            "regions": 2,
+            "strength": 0.2111253365598637
+          }
+        ]
+      },
+      "corroborated": true
+    },
+    {
+      "id": "External-072",
+      "ref": 31.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 31.473060394462834,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-073",
+      "ref": 27,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 30.364471028096297,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-074",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.98668406928485,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-075",
+      "ref": 35.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 35.35132898192959,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-076",
+      "ref": 49,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 25.30877225520739,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 50.9765625,
+        "windows": [
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 51.5625,
+            "regions": 4,
+            "strength": 0.2517215675321143
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 50.390625,
+            "regions": 4,
+            "strength": 0.23230801448701524
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-077",
+      "ref": 40.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 40.917675044897216,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-078",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.25807288821418,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-079",
+      "ref": 38,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 38.228345249323624,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-080",
+      "ref": 38.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 44.62055948810705,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-081",
+      "ref": 30.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 38.00796449816345,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-082",
+      "ref": 45.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 48.638091696346805,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-083",
+      "ref": 77,
+      "threshold": 60,
+      "gate": "quality",
+      "rr": 28.590625900100896,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-084",
+      "ref": 38.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 38.350608913768696,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-085",
+      "ref": 28,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 28.010343895800233,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-086",
+      "ref": 56.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 56.70890917658019,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-087",
+      "ref": 49,
+      "threshold": 60,
+      "gate": "quality",
+      "rr": 13.291530439298532,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-088",
+      "ref": 27.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 26.273261187191476,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-089",
+      "ref": 35.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.73970744325696,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-090",
+      "ref": 47,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 47.07086952951645,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-091",
+      "ref": 69.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 32.99298182020475,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 74.53125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 73.828125,
+            "regions": 4,
+            "strength": 0.33064930011205684
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 70.3125,
+            "regions": 3,
+            "strength": 0.1973257224579349
+          },
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 72.65625,
+            "regions": 4,
+            "strength": 0.20557829209190845
+          },
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 75,
+            "regions": 5,
+            "strength": 0.24103374694287077
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 80.859375,
+            "regions": 3,
+            "strength": 0.21707624865359415
+          }
+        ]
+      },
+      "corroborated": true
+    },
+    {
+      "id": "External-092",
+      "ref": 23,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 23.196790767652978,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-093",
+      "ref": 39.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 44.98676019674596,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-094",
+      "ref": 23,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 20.8178802510642,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-095",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.1597694454402,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-096",
+      "ref": 28,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 32.41250985276826,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-097",
+      "ref": 33,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 36.01346894245468,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-098",
+      "ref": 23.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 20.56560246473409,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-099",
+      "ref": 19.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.845651445034772,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-100",
+      "ref": 34,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 23.01599299218806,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-101",
+      "ref": 25.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 25.25403454995862,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-102",
+      "ref": 41,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 40.553567480256895,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-103",
+      "ref": 37,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 37.10583077855765,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-104",
+      "ref": 39.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 39.927485205557105,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-105",
+      "ref": 31.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 31.782215411438386,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-106",
+      "ref": 44,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 43.81521999470172,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-107",
+      "ref": 32.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.519829446071896,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 44.53125,
+        "windows": [
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 44.53125,
+            "regions": 6,
+            "strength": 0.3213650512864276
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 44.53125,
+            "regions": 6,
+            "strength": 0.4522826777750195
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-108",
+      "ref": 31,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 30.495820779617883,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-109",
+      "ref": 30.5,
+      "threshold": 40,
+      "gate": "motion",
+      "rr": 19.387012411310558,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-110",
+      "ref": 34,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 35.40414653305469,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-111",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 28.353102109688134,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-112",
+      "ref": 45.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 44.80296143675265,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-113",
+      "ref": 37,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 36.97503011414965,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-114",
+      "ref": 36.5,
+      "threshold": 40,
+      "gate": "motion",
+      "rr": 19.939170504128473,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-115",
+      "ref": 39,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 39.12235684988359,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-116",
+      "ref": 30.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 30.20456311105195,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-117",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 27.65734722965321,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-118",
+      "ref": 16,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 16.844681799562526,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-119",
+      "ref": 45,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 45.53610818847112,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-120",
+      "ref": 21.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.012782739806234,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-121",
+      "ref": 60,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 23.59714106768498,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 65.0390625,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 66.796875,
+            "regions": 2,
+            "strength": 0.15328460103463623
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 63.28125,
+            "regions": 2,
+            "strength": 0.08016417404023968
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-122",
+      "ref": 33,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.41356827388748,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-123",
+      "ref": 25.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.221961830893612,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-124",
+      "ref": 37,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 39.91182484796321,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-125",
+      "ref": 47,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 30.320211483755568,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 48.046875,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 50.390625,
+            "regions": 4,
+            "strength": 0.29310565915586634
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 44.53125,
+            "regions": 4,
+            "strength": 0.33094435645082443
+          },
+          {
+            "start": 20,
+            "end": 30,
+            "rate": 46.875,
+            "regions": 4,
+            "strength": 0.3138483904091972
+          },
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 51.5625,
+            "regions": 3,
+            "strength": 0.21836078901947245
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 46.875,
+            "regions": 4,
+            "strength": 0.3489912649213627
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 48.046875,
+            "regions": 4,
+            "strength": 0.3980148704134301
+          }
+        ]
+      },
+      "corroborated": true
+    },
+    {
+      "id": "External-126",
+      "ref": 35.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 40.315119863399296,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-127",
+      "ref": 23.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 24.219740682400026,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-128",
+      "ref": 28.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.49544691671411,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-129",
+      "ref": 19,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 18.41041945148077,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-130",
+      "ref": 21,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.820332563134546,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-131",
+      "ref": 23.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 23.897995461714757,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-132",
+      "ref": 28,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 26.39834935208572,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-133",
+      "ref": 55.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 54.31679592577314,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-134",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.19945059312125,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 44.53125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 44.53125,
+            "regions": 3,
+            "strength": 0.1925019869618294
+          },
+          {
+            "start": 40,
+            "end": 50,
+            "rate": 44.53125,
+            "regions": 6,
+            "strength": 0.31244420074508006
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-135",
+      "ref": 42,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 39.9929661477134,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 53.515625,
+        "windows": [
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 57.421875,
+            "regions": 3,
+            "strength": 0.19114197365007377
+          },
+          {
+            "start": 30,
+            "end": 40,
+            "rate": 50.390625,
+            "regions": 3,
+            "strength": 0.28654096715713573
+          },
+          {
+            "start": 50,
+            "end": 60,
+            "rate": 52.734375,
+            "regions": 3,
+            "strength": 0.18020873965121104
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-136",
+      "ref": 42,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 45.31339937034041,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-137",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.468010190561984,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-138",
+      "ref": 25,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 24.65392026798467,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-139",
+      "ref": 36.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 37.862420742746984,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-140",
+      "ref": 31.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.863103677849274,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-141",
+      "ref": 39,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 41.558891529232,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-142",
+      "ref": 35,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.61552541313139,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-143",
+      "ref": 23.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 23.143956979942317,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-144",
+      "ref": 21,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.029937099304153,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-145",
+      "ref": 41,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 43.47127973552747,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-146",
+      "ref": 23,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 13.07079646003622,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-147",
+      "ref": 31,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 31.494929295921004,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-148",
+      "ref": 33,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 29.012842146726815,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-149",
+      "ref": 43,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 44.2757881598889,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-150",
+      "ref": 44.5,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 47.38862379686843,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-151",
+      "ref": 29.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 29.210682755518704,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-152",
+      "ref": 26,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 26.540741437046965,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-153",
+      "ref": 30,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 34.82721524345492,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-154",
+      "ref": 34,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 36.98705167444308,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 48.046875,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 48.046875,
+            "regions": 3,
+            "strength": 0.24666284478328837
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 48.046875,
+            "regions": 2,
+            "strength": 0.16742443120466557
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-155",
+      "ref": 19,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 29.745610819490224,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-156",
+      "ref": 28.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.607853749790944,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-157",
+      "ref": 23.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 22.36337722502646,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-158",
+      "ref": 32,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 33.80153047075798,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-159",
+      "ref": 45,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 46.26734240977807,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-160",
+      "ref": 19,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 22.961329773316503,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-161",
+      "ref": 22.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 22.73129147878581,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-162",
+      "ref": 32,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 31.714127707576672,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-163",
+      "ref": 26,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 28.73824676501353,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-164",
+      "ref": 35,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 22.843513193460794,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-165",
+      "ref": 25,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 24.565072026673427,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-166",
+      "ref": 31,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 30.73688553873683,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-167",
+      "ref": 54,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 26.897786954787474,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-168",
+      "ref": 45,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 46.73981139413644,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-169",
+      "ref": 35,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 34.07998624192986,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-170",
+      "ref": 23,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 22.83587571928213,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-171",
+      "ref": 23,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 23.10962445862358,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-172",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 19.109933522853932,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-173",
+      "ref": 27,
+      "threshold": 50,
+      "gate": "motion",
+      "rr": 26.081650393871787,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-174",
+      "ref": 26,
+      "threshold": 40,
+      "gate": "motion",
+      "rr": 21.976107687768046,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-175",
+      "ref": 26.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 25.695545323140013,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-176",
+      "ref": 26,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.01128830697024,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-177",
+      "ref": 42.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 43.206115756839225,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-178",
+      "ref": 26.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.311491080469658,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-179",
+      "ref": 34,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 38.710803592148714,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-180",
+      "ref": 33,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.78851589801827,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-181",
+      "ref": 30,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 29.06308461127522,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-182",
+      "ref": 28,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 24.321633306243218,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-183",
+      "ref": 28,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 27.63099229843415,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-184",
+      "ref": 20.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 21.38147094561089,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-185",
+      "ref": 31,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 25.725202405038907,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-186",
+      "ref": 38.5,
+      "threshold": 40,
+      "gate": "quality",
+      "rr": 27.745371989429838,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": {
+        "rate": 41.015625,
+        "windows": [
+          {
+            "start": 0,
+            "end": 10,
+            "rate": 41.015625,
+            "regions": 2,
+            "strength": 0.2390837672671985
+          },
+          {
+            "start": 10,
+            "end": 20,
+            "rate": 41.015625,
+            "regions": 2,
+            "strength": 0.15634985340252563
+          }
+        ]
+      },
+      "corroborated": false
+    },
+    {
+      "id": "External-187",
+      "ref": 40.5,
+      "threshold": 50,
+      "gate": "quality",
+      "rr": 38.211817786584454,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-188",
+      "ref": 30.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 31.687214081830803,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-189",
+      "ref": 37.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 37.89801965870981,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": true,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-190",
+      "ref": 63.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 62.32559641012716,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-191",
+      "ref": 32,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 31.925974298243545,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-192",
+      "ref": 24,
+      "threshold": 40,
+      "gate": "motion",
+      "rr": 23.524210569816887,
+      "eligible": false,
+      "cachedDelta": null,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-193",
+      "ref": 34.5,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 33.21819942128616,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-194",
+      "ref": 29,
+      "threshold": 40,
+      "gate": "available",
+      "rr": 28.46907460410718,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    },
+    {
+      "id": "External-195",
+      "ref": 37,
+      "threshold": 50,
+      "gate": "available",
+      "rr": 37.58423954677486,
+      "eligible": true,
+      "cachedDelta": 0,
+      "existing": false,
+      "hint": null,
+      "corroborated": false
+    }
+  ],
+  "corroborated": {
+    "flagged_missed": 5,
+    "below_cutoff_prompt": 0,
+    "within5": 3
+  }
+}

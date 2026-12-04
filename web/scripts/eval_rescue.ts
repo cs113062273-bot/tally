@@ -8,7 +8,10 @@ import { evaluateReading } from '../src/engine/reading';
 import { reviewEvidence } from '../src/engine/reviewEvidence';
 import { independentReviewSignals } from '../src/engine/reviewSignals';
 import type { Models } from '../src/engine/estimator';
+import type { Snapshot } from '../src/engine/worker';
+import { incorporateLocalGaps, localGapCandidates, prioritizeRhythmGaps } from '../src/lib/localRescue';
 import { alternatePhase, matchEvents, medianGap, planRescue, rankRescue, rescueOutcome, sharedMissCandidates, type ReviewStrategy } from '../src/lib/rescue';
+import { replayPolicy } from './rescue_policy_replay';
 
 const models = JSON.parse(readFileSync('src/engine/models.json', 'utf8')) as Models;
 const fs = models.params.fs, width = 320, height = 180, seconds = 60, cutoff = 50, budget = 12;
@@ -22,7 +25,9 @@ const fixtures = [];
 const trials = [];
 const extendedOut = process.argv[3];
 const extra: { id: string; path: string }[] = process.argv[4] ? JSON.parse(readFileSync(process.argv[4], 'utf8')) : [];
-const extendedTrials: { fixture: string; kind: string; split: string; errors: number; alerts: number; stats: Record<string, { found: number; seconds: number; error: number; wrong: boolean }> }[] = [];
+const extendedTrials: { fixture: string; kind: string; split: string; errors: number; alerts: number;
+  stats: Record<string, { found: number; seconds: number; error: number; wrong: boolean }>;
+  policy: ReturnType<typeof replayPolicy>; releasedPolicy: ReturnType<typeof replayPolicy> }[] = [];
 const budgets = [5, 10, 12, 20, 30, 60];
 const variants: ReviewStrategy[] = ['interval', 'spectrum', 'regions', 'estimators', 'full', 'without-regions', 'without-spectrum', 'without-quality'];
 
@@ -119,11 +124,16 @@ for (const { id: fixture, path: base } of [...fixtureNames.map(id => ({ id, path
       const options = Object.fromEntries(variants.map(variant => [variant, rankRescue(plan,
         sharedMissCandidates(plan, tracks, evidence.windows, variant), seconds, cutoff)]));
       const combined = options.full;
-      const candidates = sharedMissCandidates(plan, tracks, evidence.windows).filter(event => event.signal === 'observed');
+      const proposed = sharedMissCandidates(plan, tracks, evidence.windows);
+      const candidates = proposed.filter(event => event.signal === 'observed');
+      const local = localGapCandidates(plan, tracks, evidence.windows, proposed);
+      const localPlan = incorporateLocalGaps(plan, proposed, local);
+      const released = prioritizeRhythmGaps(rankRescue(localPlan.plan, localPlan.additions, seconds, cutoff), evidence.windows, seconds, fs);
       const full = rankRescue(plan, candidates, seconds, cutoff);
       const sharedOnly = rankRescue({ ...plan, events: [] }, candidates, seconds, cutoff);
       const paths: Record<string, number[]> = { ...priorities, raw: [], full: reviewTicks(full), 'all-signal-types': reviewTicks(combined),
-        'shared-only': reviewTicks(sharedOnly), 'ranking-only': reviewTicks(rankRescue(plan, [], seconds, cutoff)) };
+        'release-followup': reviewTicks(released), 'shared-only': reviewTicks(sharedOnly),
+        'ranking-only': reviewTicks(rankRescue(plan, [], seconds, cutoff)) };
       for (const variant of variants) if (variant !== 'full') paths[variant] = reviewTicks(options[variant]);
       const stats = Object.fromEntries(Object.entries(paths).flatMap(([strategy, ticks]) => budgets.map(cap => {
         const inspected = new Set([...new Set(ticks)].slice(0, cap * fs));
@@ -133,8 +143,13 @@ for (const { id: fixture, path: base } of [...fixtureNames.map(id => ({ id, path
         return [`${strategy}:${cap}`, { found: recovered + removed, seconds: inspected.size / fs,
           error: Math.abs(corrected - truth.length), wrong: (corrected >= cutoff) !== (truth.length >= cutoff) }];
       })));
+      const result = { gate, rr: estimation.rr, halfWidth: estimation.halfWidth, hFast: estimation.hFast, tau: models.safety?.tau } as Snapshot;
+      const inspected = new Set([...new Set(paths['all-signal-types'])].slice(0, budget * fs));
+      const policy = replayPolicy(result, combined, inspected, omitted.map(index => truth[index]), spurious, truth.length, cutoff, fs);
+      const releasedInspected = new Set([...new Set(paths['release-followup'])].slice(0, budget * fs));
+      const releasedPolicy = replayPolicy(result, released, releasedInspected, omitted.map(index => truth[index]), spurious, truth.length, cutoff, fs);
       extendedTrials.push({ fixture, kind, split: extended ? fixtureNames.includes(fixture) ? 'reserved-injections' : 'reserved-recordings' : 'historical',
-        errors: omitted.length + spurious.length, alerts: candidates.length, stats });
+        errors: omitted.length + spurious.length, alerts: candidates.length, stats, policy, releasedPolicy });
     }
     if (extended) continue;
     const performance = Object.fromEntries(strategies.map(strategy => {

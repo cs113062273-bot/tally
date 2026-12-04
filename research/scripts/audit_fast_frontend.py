@@ -113,10 +113,10 @@ def extract(frames, fs, edge, native_fs):
                       'windows': np.mean(np.sort(stack, axis=2)[:, :, -8:], axis=2)}
     rows['fusion'] = {key: np.mean([row[key] for row in rows.values()], axis=0) for key in ('power', 'windows')}
     strength = float(np.median(np.std(signal.detrend(channels['lk'], axis=0), axis=0)))
-    return bins, bg, rows, strength, float(np.mean(np.std(signal.detrend(background, axis=0), axis=0)))
+    return bins, bg, rows, strength, float(np.mean(np.std(signal.detrend(background, axis=0), axis=0))), (background_power, step / fs, width / fs)
 
 
-def candidates(bins, bg, rows):
+def candidates(bins, bg, rows, windows=None):
     pool = []
     for name, data in rows.items():
         power = data['power']
@@ -127,27 +127,45 @@ def candidates(bins, bg, rows):
             support = sum(item['power'][k] / max(1e-9, item['power'].max()) > .22 for item in rows.values())
             window_support = float(np.mean(tolerance[np.argmax(data['windows'], axis=1)]))
             bg_ratio = float(bg[k] / max(1e-9, bg.max()))
-            pool.append(dict(source=name, rate=float(rate), strength=float(power[k] / max(1e-9, power.max())),
-                             spatial_support=int(support), persistence=window_support, background=bg_ratio,
-                             half=float(np.interp(rate / 2, bins, power) / max(1e-9, power[k]))))
+            item = dict(source=name, rate=float(rate), strength=float(power[k] / max(1e-9, power.max())),
+                        spatial_support=int(support), persistence=window_support, background=bg_ratio,
+                        half=float(np.interp(rate / 2, bins, power) / max(1e-9, power[k])))
+            if windows is not None:
+                edge, hop, length = windows
+                supporting = []
+                for i, nuisance in enumerate(edge):
+                    local = [r['windows'][i] for channel, r in rows.items() if channel != 'fusion']
+                    voices = sum(float(track[tolerance].max()) >= .82 * float(track.max()) for track in local)
+                    flow = max(float(track[tolerance].max()) / max(1e-9, float(track.max())) for track in local[:2])
+                    interference = float(nuisance[tolerance].max()) / max(1e-9, float(nuisance.max()))
+                    if voices >= 2 and flow >= .82 and interference <= .55:
+                        supporting.append(dict(start=i * hop, end=i * hop + length, channels=voices, edge_ratio=interference))
+                item['windows'] = supporting
+            pool.append(item)
     return pool
 
 
-def analyze_one(job):
+def analyze_one(job, with_windows=False, variants=VARIANTS):
     cv2.setNumThreads(1)
     row, archived = job
     frames, native_fs, fps = native_frames(row)
     outputs = []
-    for edge, fs in VARIANTS:
+    for edge, fs in variants:
         if fs > native_fs:
             continue
         start = time.perf_counter()
-        bins, background, signals, motion, shake = extract(frames, fs, edge, native_fs)
-        outputs.append(dict(variant=f'{edge}px-{fs}Hz', candidates=candidates(bins, background, signals),
+        bins, background, signals, motion, shake, windows = extract(frames, fs, edge, native_fs)
+        outputs.append(dict(variant=f'{edge}px-{fs}Hz', candidates=candidates(bins, background, signals, windows if with_windows else None),
             seconds=time.perf_counter() - start, local_rms=motion, edge_rms=shake, decoded_frames=len(frames[::native_fs // fs]),
             source_buffer_mib=frames.nbytes / 2**20))
     return dict(id=archived['id'], ref=float(row['ref']), threshold=int(row['imci_thr']), native_fps=fps,
                 v6=archived['v6'], archived_candidate=archived['candidate'], sources=outputs)
+
+
+def ranking_features(row, candidate):
+    c = candidate
+    return [c['strength'], c['spatial_support'], c['persistence'], c['background'], min(10, c['half']),
+            abs(c['rate'] - row['v6']) / 30, abs(c['rate'] / 2 - row['v6']) / 30]
 
 
 def rank(rows):
@@ -159,8 +177,7 @@ def rank(rows):
         variants = [source for source in row['sources'] if source['variant'] in ('320px-10Hz', '480px-10Hz', '320px-20Hz')]
         candidates_by_row.append([candidate for source in variants for candidate in source['candidates']])
         for c in candidates_by_row[-1]:
-            values.append([c['strength'], c['spatial_support'], c['persistence'], c['background'], min(10, c['half']),
-                           abs(c['rate'] - row['v6']) / 30, abs(c['rate'] / 2 - row['v6']) / 30])
+            values.append(ranking_features(row, c))
             labels.append(abs(c['rate'] - row['ref']) <= 5)
             groups.append(i)
     values, labels, groups = np.asarray(values), np.asarray(labels), np.asarray(groups)

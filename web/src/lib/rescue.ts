@@ -10,6 +10,7 @@ export interface Discrepancy {
   time: number;
   source: EventSource;
   closePair: boolean;
+  independentSupport?: boolean;
   evidence?: string[];
   signal?: 'observed' | 'rhythm' | 'unreadable';
 }
@@ -19,6 +20,7 @@ export interface ReviewWindow {
   end: number;
   events: Discrepancy[];
   thresholdRelevant: boolean;
+  rhythmReview?: boolean;
 }
 
 export interface ReviewEdit {
@@ -91,6 +93,14 @@ export function alternatePhase(wave: Float64Array, rate: number, fs: number) {
   return countRate(wave.map(value => -value), rate, fs).peaks.map(tick => tick / fs);
 }
 
+export function halfRatePattern(manual: number[], model: number[]) {
+  if (Math.min(manual.length, model.length) < 8) return null;
+  const ratio = medianGap(manual) / medianGap(model);
+  const countRatio = manual.length / model.length;
+  return Math.abs(countRatio - 0.5) < .15 && Math.abs(ratio - 2) < .35 ? 'manual'
+    : Math.abs(countRatio - 2) < .35 && Math.abs(ratio - 0.5) < .15 ? 'model' : null;
+}
+
 export function planRescue(manualTimes: readonly number[], modelTimes: readonly number[], seconds: number, threshold?: number,
   oppositePhase: readonly number[] = [],
 ) {
@@ -131,10 +141,7 @@ export function planRescue(manualTimes: readonly number[], modelTimes: readonly 
   }
   windows.sort((a, b) => Number(b.thresholdRelevant) - Number(a.thresholdRelevant)
     || b.events.length - a.events.length || a.start - b.start);
-  const ratio = manualGap / modelGap;
-  const countRatio = manual.length / model.length;
-  const halfRate = Math.min(manual.length, model.length) >= 8 && Math.abs(countRatio - 0.5) < .15 && Math.abs(ratio - 2) < .35 ? 'manual'
-    : Math.min(manual.length, model.length) >= 8 && Math.abs(countRatio - 2) < .35 && Math.abs(ratio - 0.5) < .15 ? 'model' : null;
+  const halfRate = halfRatePattern(manual, primary);
   return { manualCount: manual.length, modelCount: model.length, matched: pairs.length, phaseAdjusted, offset, tolerance, halfRate, events, windows,
     manualEvents: manual, modelEvents: model, paired: pairs };
 }
@@ -231,7 +238,9 @@ export function rankRescue(plan: RescuePlan, additions: Discrepancy[], seconds: 
   const strength = (window: ReviewWindow) => window.events.filter(event => event.signal === undefined || event.signal === 'observed').length;
   const efficiency = (window: ReviewWindow) => strength(window) / (window.end - window.start);
   windows.sort((a, b) => Number(strength(b) > 0) - Number(strength(a) > 0)
-    || Number(b.thresholdRelevant) - Number(a.thresholdRelevant) || efficiency(b) - efficiency(a) || a.start - b.start);
+    || Number(b.thresholdRelevant) - Number(a.thresholdRelevant)
+    || Number(b.events.some(event => event.independentSupport)) - Number(a.events.some(event => event.independentSupport))
+    || efficiency(b) - efficiency(a) || a.start - b.start);
   return { ...plan, events, windows };
 }
 

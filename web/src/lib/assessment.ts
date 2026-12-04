@@ -16,9 +16,9 @@ export function assessmentVerdict(result: Snapshot, band: AgeBand | null, second
   return verifyReading(automatic, band, manual, { low: result.rr - width, high: result.rr + width });
 }
 
-export function assessmentState({ result, band, seconds, manual, plan, edits, reviewing }: {
+export function assessmentState({ result, band, seconds, manual, plan, edits, reviewing, liveHalfRate = false }: {
   result: Snapshot | null; band: AgeBand | null; seconds: number; manual?: number | null;
-  plan: RescuePlan | null; edits: ReviewEdit[]; reviewing: boolean;
+  plan: RescuePlan | null; edits: ReviewEdit[]; reviewing: boolean; liveHalfRate?: boolean;
 }) {
   const outcome = plan ? rescueOutcome(plan, edits) : null;
   const active = plan !== null && (reviewing || edits.length > 0);
@@ -28,7 +28,8 @@ export function assessmentState({ result, band, seconds, manual, plan, edits, re
   const cutOff = AGE_BANDS.find(age => age.id === band)?.threshold;
   const crossed = reviewed !== null && manual != null && cutOff !== undefined && (reviewed >= cutOff) !== (manual >= cutOff);
   const fastInfant = seconds === 60 && band === 'u2m' && (manual ?? 0) >= 60;
-  const longPattern = active && !!plan?.halfRate;
+  // A saved full-minute tally can reveal a factor-of-two conflict before Rescue is opened.
+  const longPattern = seconds === 60 && (!!plan?.halfRate || liveHalfRate);
   const usedCount = pending || uncertain ? null : reviewed ?? manual ?? null;
   let verdict = result ? assessmentVerdict(result, band, seconds, usedCount) : null;
   let source: 'original hand tally' | 'reviewed hand tally' | 'AI only' | 'pending' | 'withheld' = usedCount === null ? 'AI only' : reviewed !== null ? 'reviewed hand tally' : 'original hand tally';
