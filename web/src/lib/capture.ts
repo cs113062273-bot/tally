@@ -68,26 +68,6 @@ export async function countCameras(): Promise<number> {
   } catch { return 1; }
 }
 
-/** Cheap per-frame quality cues: mean brightness and mean absolute change from the previous frame (gray 0..255). */
-export class QualityMeter {
-  private prev: Float32Array | null = null;
-  bright = 128; motion = 0;
-  update(g: Float32Array) {
-    let sb = 0, sd = 0, n = 0;
-    const p = this.prev;
-    for (let i = 0; i < g.length; i += 7) {
-      sb += g[i];
-      if (p) sd += Math.abs(g[i] - p[i]);
-      n++;
-    }
-    this.bright = 0.8 * this.bright + 0.2 * (sb / n);
-    if (p) this.motion = 0.7 * this.motion + 0.3 * (sd / n);
-    this.prev = g.slice();
-  }
-  get dark() { return this.bright < 28; }
-  get moving() { return this.motion > 9; }
-}
-
 /** Seek through a video element at 10 Hz. Calls onFrame for each sampled frame; awaits it (back-pressure). */
 export async function sampleVideo(
   video: HTMLVideoElement, start: number, n: number, onFrame: (k: number) => Promise<void> | void,

@@ -1,0 +1,741 @@
+[
+  {
+    "id": "calm",
+    "gate": "available",
+    "truth_events": 30,
+    "rate": {
+      "v6": 30.26791001559189,
+      "roi": 30.23208124071792,
+      "residual": 30.26791001559189,
+      "sequence": 30.208333333333332,
+      "consensus": 30.23208124071792,
+      "routed": 30.208333333333332
+    },
+    "events": {
+      "v6": {
+        "emitted": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.0617489655172413
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "roi": {
+        "emitted": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.042416551724137934
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "residual": {
+        "emitted": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.0617489655172413
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "sequence": {
+        "emitted": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.042416551724137934
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      }
+    },
+    "enhanced": [
+      {
+        "gain": 2,
+        "gate": "available",
+        "rate": 30.28048894286484,
+        "events": {
+          "emitted": {
+            "count": 30,
+            "extra": 30,
+            "missed": 30,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 29,
+            "extra": 0,
+            "missed": 1,
+            "precision": 1,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272,
+            "timing_mae_s": 0.06174896551724125
+          },
+          "phase_diagnostic_f1": 0.9830508474576272
+        }
+      },
+      {
+        "gain": 3,
+        "gate": "motion",
+        "rate": 30.25377765426784,
+        "events": {
+          "emitted": {
+            "count": 29,
+            "extra": 0,
+            "missed": 1,
+            "precision": 1,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272,
+            "timing_mae_s": 0.06174896551724125
+          },
+          "opposite": {
+            "count": 30,
+            "extra": 30,
+            "missed": 30,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "phase_diagnostic_f1": 0.9830508474576272
+        }
+      }
+    ]
+  },
+  {
+    "id": "fast",
+    "gate": "available",
+    "truth_events": 75,
+    "rate": {
+      "v6": 75.55955858658767,
+      "roi": 75.61520956397958,
+      "residual": 75.55955858658767,
+      "sequence": 75.63884156729131,
+      "consensus": 75.55955858658767,
+      "routed": 75.63884156729131
+    },
+    "events": {
+      "v6": {
+        "emitted": {
+          "count": 75,
+          "extra": 75,
+          "missed": 75,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 75,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.021996266666666885
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "roi": {
+        "emitted": {
+          "count": 75,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.0218240000000002
+        },
+        "opposite": {
+          "count": 75,
+          "extra": 75,
+          "missed": 75,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "residual": {
+        "emitted": {
+          "count": 75,
+          "extra": 75,
+          "missed": 75,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 75,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.021996266666666885
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "sequence": {
+        "emitted": {
+          "count": 75,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.0218240000000002
+        },
+        "opposite": {
+          "count": 75,
+          "extra": 75,
+          "missed": 75,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 1
+      }
+    },
+    "enhanced": [
+      {
+        "gain": 2,
+        "gate": "available",
+        "rate": 75.54769034973397,
+        "events": {
+          "emitted": {
+            "count": 75,
+            "extra": 75,
+            "missed": 75,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 75,
+            "extra": 0,
+            "missed": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "timing_mae_s": 0.0220912000000002
+          },
+          "phase_diagnostic_f1": 1
+        }
+      },
+      {
+        "gain": 3,
+        "gate": "available",
+        "rate": 75.53361366085208,
+        "events": {
+          "emitted": {
+            "count": 75,
+            "extra": 75,
+            "missed": 75,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 75,
+            "extra": 0,
+            "missed": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "timing_mae_s": 0.0220912000000002
+          },
+          "phase_diagnostic_f1": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "mannequin",
+    "gate": "available",
+    "truth_events": 54,
+    "rate": {
+      "v6": 54.52753522601407,
+      "roi": 54.46233952433267,
+      "residual": 54.52753522601407,
+      "sequence": 54.45205479452055,
+      "consensus": 54.46233952433267,
+      "routed": 54.45205479452055
+    },
+    "events": {
+      "v6": {
+        "emitted": {
+          "count": 54,
+          "extra": 54,
+          "missed": 54,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 54,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.023400740740740514
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "roi": {
+        "emitted": {
+          "count": 54,
+          "extra": 54,
+          "missed": 54,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 54,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.021859259259258898
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "residual": {
+        "emitted": {
+          "count": 54,
+          "extra": 54,
+          "missed": 54,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 54,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.023400740740740514
+        },
+        "phase_diagnostic_f1": 1
+      },
+      "sequence": {
+        "emitted": {
+          "count": 54,
+          "extra": 54,
+          "missed": 54,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "opposite": {
+          "count": 54,
+          "extra": 0,
+          "missed": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "timing_mae_s": 0.021859259259258898
+        },
+        "phase_diagnostic_f1": 1
+      }
+    },
+    "enhanced": [
+      {
+        "gain": 2,
+        "gate": "available",
+        "rate": 54.51065553271997,
+        "events": {
+          "emitted": {
+            "count": 54,
+            "extra": 54,
+            "missed": 54,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 54,
+            "extra": 0,
+            "missed": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "timing_mae_s": 0.023400740740740514
+          },
+          "phase_diagnostic_f1": 1
+        }
+      },
+      {
+        "gain": 3,
+        "gate": "available",
+        "rate": 54.49822695565271,
+        "events": {
+          "emitted": {
+            "count": 54,
+            "extra": 54,
+            "missed": 54,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 54,
+            "extra": 0,
+            "missed": 0,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "timing_mae_s": 0.023400740740740514
+          },
+          "phase_diagnostic_f1": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "shallow",
+    "gate": "available",
+    "truth_events": 30,
+    "rate": {
+      "v6": 30.202897169638295,
+      "roi": 30.222241189351823,
+      "residual": 30.202897169638295,
+      "sequence": 30.27027027027027,
+      "consensus": 30.202897169638295,
+      "routed": 30.27027027027027
+    },
+    "events": {
+      "v6": {
+        "emitted": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.08243862068965489
+        },
+        "opposite": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "roi": {
+        "emitted": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.0456179310344826
+        },
+        "opposite": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "residual": {
+        "emitted": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.08243862068965489
+        },
+        "opposite": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      },
+      "sequence": {
+        "emitted": {
+          "count": 29,
+          "extra": 0,
+          "missed": 1,
+          "precision": 1,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272,
+          "timing_mae_s": 0.0456179310344826
+        },
+        "opposite": {
+          "count": 30,
+          "extra": 30,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 0.9830508474576272
+      }
+    },
+    "enhanced": [
+      {
+        "gain": 2,
+        "gate": "available",
+        "rate": 30.284570111020308,
+        "events": {
+          "emitted": {
+            "count": 30,
+            "extra": 30,
+            "missed": 30,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 29,
+            "extra": 0,
+            "missed": 1,
+            "precision": 1,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272,
+            "timing_mae_s": 0.08933517241379282
+          },
+          "phase_diagnostic_f1": 0.9830508474576272
+        }
+      },
+      {
+        "gain": 3,
+        "gate": "available",
+        "rate": 30.3234343756017,
+        "events": {
+          "emitted": {
+            "count": 30,
+            "extra": 30,
+            "missed": 30,
+            "precision": 0,
+            "recall": 0,
+            "f1": 0,
+            "timing_mae_s": null
+          },
+          "opposite": {
+            "count": 29,
+            "extra": 0,
+            "missed": 1,
+            "precision": 1,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272,
+            "timing_mae_s": 0.08588689655172387
+          },
+          "phase_diagnostic_f1": 0.9830508474576272
+        }
+      }
+    ]
+  },
+  {
+    "id": "shake",
+    "gate": "motion",
+    "truth_events": 30,
+    "rate": {
+      "v6": 70.77651145517402,
+      "roi": 70.76357239355374,
+      "residual": 5.3048848033897835,
+      "sequence": 70.82630691399663,
+      "consensus": 70.76357239355374,
+      "routed": 70.77651145517402
+    },
+    "events": {
+      "v6": {
+        "emitted": {
+          "count": 70,
+          "extra": 44,
+          "missed": 4,
+          "precision": 0.37142857142857144,
+          "recall": 0.8666666666666667,
+          "f1": 0.52,
+          "timing_mae_s": 0.19005846153846154
+        },
+        "opposite": {
+          "count": 71,
+          "extra": 46,
+          "missed": 5,
+          "precision": 0.352112676056338,
+          "recall": 0.8333333333333334,
+          "f1": 0.49504950495049505,
+          "timing_mae_s": 0.18705359999999993
+        },
+        "phase_diagnostic_f1": 0.52
+      },
+      "roi": {
+        "emitted": {
+          "count": 71,
+          "extra": 44,
+          "missed": 3,
+          "precision": 0.38028169014084506,
+          "recall": 0.9,
+          "f1": 0.5346534653465347,
+          "timing_mae_s": 0.19207777777777815
+        },
+        "opposite": {
+          "count": 70,
+          "extra": 46,
+          "missed": 6,
+          "precision": 0.34285714285714286,
+          "recall": 0.8,
+          "f1": 0.48,
+          "timing_mae_s": 0.17816499999999935
+        },
+        "phase_diagnostic_f1": 0.5346534653465347
+      },
+      "residual": {
+        "emitted": {
+          "count": 6,
+          "extra": 5,
+          "missed": 29,
+          "precision": 0.16666666666666666,
+          "recall": 0.03333333333333333,
+          "f1": 0.05555555555555555,
+          "timing_mae_s": 0.3004199999999999
+        },
+        "opposite": {
+          "count": 3,
+          "extra": 3,
+          "missed": 30,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "timing_mae_s": null
+        },
+        "phase_diagnostic_f1": 0.05555555555555555
+      },
+      "sequence": {
+        "emitted": {
+          "count": 71,
+          "extra": 44,
+          "missed": 3,
+          "precision": 0.38028169014084506,
+          "recall": 0.9,
+          "f1": 0.5346534653465347,
+          "timing_mae_s": 0.19207777777777815
+        },
+        "opposite": {
+          "count": 70,
+          "extra": 46,
+          "missed": 6,
+          "precision": 0.34285714285714286,
+          "recall": 0.8,
+          "f1": 0.48,
+          "timing_mae_s": 0.17816499999999935
+        },
+        "phase_diagnostic_f1": 0.5346534653465347
+      }
+    },
+    "enhanced": [
+      {
+        "gain": 1,
+        "gate": "motion",
+        "rate": 70.79241608768366,
+        "events": {
+          "emitted": {
+            "count": 70,
+            "extra": 45,
+            "missed": 5,
+            "precision": 0.35714285714285715,
+            "recall": 0.8333333333333334,
+            "f1": 0.5,
+            "timing_mae_s": 0.18309839999999955
+          },
+          "opposite": {
+            "count": 71,
+            "extra": 45,
+            "missed": 4,
+            "precision": 0.36619718309859156,
+            "recall": 0.8666666666666667,
+            "f1": 0.5148514851485149,
+            "timing_mae_s": 0.1903746153846156
+          },
+          "phase_diagnostic_f1": 0.5148514851485149
+        }
+      }
+    ]
+  }
+]

@@ -41,6 +41,8 @@ jobs:
           node scripts/check_short_review.mjs
           node scripts/check_sample_playback.mjs
           node scripts/check_live_review.mjs
+          node scripts/check_capture_coach.mjs
+          node scripts/check_offline_review.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: web/dist

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Models } from '../engine/estimator';
 import type { FromWorker, Snapshot, ToWorker } from '../engine/worker';
-import { countCameras, FS, frameSize, Grabber, openCamera, QualityMeter, sampleVideo, VIDEO_PIXELS_UNAVAILABLE, type Facing } from './capture';
+import { countCameras, FS, frameSize, Grabber, openCamera, sampleVideo, VIDEO_PIXELS_UNAVAILABLE, type Facing } from './capture';
 import { CameraSampling } from './cameraSampling';
 import type { CameraInput, CameraMessage } from './camera.worker';
 import type { AgeBand } from './clinical';
@@ -30,11 +30,11 @@ export interface MeasureState {
   phase: Phase; source: Source | null; t: number; T: number;
   result: Snapshot | null; error: string | null; fileName: string | null;
   sample: SampleEntry | null;
-  facing: Facing; cameras: number; hints: { dark: boolean; moving: boolean };
+  facing: Facing; cameras: number;
 }
 const initial: MeasureState = {
   phase: 'idle', source: null, t: 0, T: COUNT_SECONDS * FS, result: null, error: null, fileName: null, sample: null,
-  facing: 'environment', cameras: 1, hints: { dark: false, moving: false },
+  facing: 'environment', cameras: 1,
 };
 
 function loadVideo(video: HTMLVideoElement, src: string, signal?: AbortSignal) {
@@ -217,7 +217,6 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
     if (!v) return;
     const { W, H } = frameSize(v.videoWidth, v.videoHeight);
     const g = new Grabber(W, H);
-    const qm = new QualityMeter();
     const token: Run = { cancelled: false };
     run.current = token;
     acked.current = 0;
@@ -228,13 +227,10 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       setS((p) => ({ ...p, phase: 'error', error: 'Analysis could not start. Retry or count by hand.' }));
       return;
     }
-    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null, hints: initial.hints }));
+    setS((p) => ({ ...p, phase: 'counting', t: 0, result: null, error: null }));
     const send = (k: number, gray: Float32Array) => {
-      qm.update(gray);
       post({ type: 'frame', gray }, [gray.buffer]);
-      const hints = { dark: qm.dark, moving: source === 'camera' && qm.moving };
-      setS((p) => ({ ...p, t: k + 1, phase: k + 1 >= T ? 'analyzing' : p.phase,
-        hints: p.hints.dark === hints.dark && p.hints.moving === hints.moving ? p.hints : hints }));
+      setS((p) => ({ ...p, t: k + 1, phase: k + 1 >= T ? 'analyzing' : p.phase }));
     };
     if (source === 'camera') {
       navigator.wakeLock?.request('screen').then((lock) => {
@@ -427,7 +423,7 @@ export function useMeasure(videoRef: React.RefObject<HTMLVideoElement | null>) {
       void chooseCamera(s.facing);
       return;
     }
-    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null, hints: initial.hints }));
+    setS((p) => ({ ...p, phase: p.source ? 'ready' : 'idle', t: 0, result: null, error: null }));
     const v = videoRef.current;
     if (v && s.source === 'file') {
       v.pause();

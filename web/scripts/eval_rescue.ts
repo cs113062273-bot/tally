@@ -135,5 +135,13 @@ function summaryFor(input: typeof trials) {
 const result = { budget_s: budget, cutoff, source: 'Authored inhalation maxima and actual frozen v6 events; oracle correction within inspected video.',
   fixtures, all: summaryFor(trials), by_error: Object.fromEntries(errors.map(kind => [kind, summaryFor(trials.filter(trial => trial.kind === kind))])) };
 const output = process.argv[2];
-if (output) writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
+if (output) {
+  writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
+  const shared = result.by_error['shared-misses'];
+  const summary = {
+    trials: result.all.trials, budget, errors: result.all.injected_errors, located: result.all.strategies.rescue.corrected,
+    random: result.all.strategies.random.corrected, sharedLocated: shared.strategies.rescue.corrected, sharedErrors: shared.injected_errors,
+  };
+  writeFileSync('src/data/rescue-study.json', JSON.stringify(summary, null, 2) + '\n');
+}
 console.log(JSON.stringify({ fixtures, ...result.all }, null, 2));

@@ -1,0 +1,9 @@
+{
+  "trials": 150,
+  "budget": 12,
+  "errors": 1074,
+  "located": 563,
+  "random": 207,
+  "sharedLocated": 1,
+  "sharedErrors": 96
+}

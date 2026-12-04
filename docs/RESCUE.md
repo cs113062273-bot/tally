@@ -26,3 +26,42 @@ Starting from the authored events, the trial runner introduces isolated omission
 Before simulated review, 18 tallies fell on the wrong side of the cut-off. Rescue located all six near-cut-off omission bursts, but the twelve half-rate mistakes remained below the cut-off with the time cap. Both waveform phases were masked for the entire omitted cycles in the shared-miss scenario. Rescue located just **1 of 96** such mistakes. Full-minute observation remains important when both inputs miss the same breaths.
 
 Run `npx --no-install tsx scripts/eval_rescue.ts ../results/rescue_budget.json` from `web` with FFmpeg on the path. The **[results](../results/rescue_budget.json)** include overall and per-scenario results. Run `node scripts/check_rescue.mjs` against a built local preview on port 4202 to exercise the browser workflow.
+
+## Motion enhancement and capture
+
+**Enhance** pairs the original recording with a canvas driven by the same playback time. The worker estimates translation, expansion and rotation from frame margins. The enhanced view can compensate for those components and amplify the remaining measured optical displacement where the trained block model supports it. The display caps the gain at 2× and the per-pixel displacement at six analysis pixels. Withheld recordings offer stabilization only. The estimator and Rescue continue using their original measurements and timestamps.
+
+An offline pixel replay sent the same renderer's output through v6 against authored breath events. On the four usable synthetic recordings, 2× preserved the original best-phase F1 and did not add unmatched events in that phase. At 3×, the calm recording newly triggered the motion gate, so the control is limited to 2×. Stabilizing the supplied shake recording left it motion-rejected, so this display is evidence for inspection only. [Pixel replay](../results/rescue_motion_events.json) · [Optical motion magnification background](https://people.csail.mit.edu/celiu/motionmag/motionmag.html).
+
+**Capture** checks the aligned chest-and-belly guide from actual preview frames before counting and during capture. It reports sustained low light, low detail, frame-wide movement, strong local activity and interruptions. These cues use intensity gradients and frame differences, with no claim to anatomically recognize the chest or diagnose the cause of blur. The measurement sampler still requires a contiguous observed minute and rejects long gaps. The browser test uses a video track that changes lighting, detail and motion and then stops supplying frames, including a return to clear framing after each condition.
+
+## Event decoder and fast-breathing investigation
+
+Regional fusion groups trained-model-supported signals by image location. The event decoder estimates time-varying cadence from overlapping short-time spectra, then searches measured peaks for a temporally consistent sequence with gaps allowed. The phase-aware candidate removes periodic margin components first. Tests compare each method, a median consensus, and fixed routing between the original, recovered and decoded signals. These candidates publish individual events or point estimates for research. They have no independently calibrated intervals.
+
+| Fixed candidate | Dhaka point MAE, 137 children | Point MAE at 60/min or higher, 25 children | Mean emitted-event F1, annotated AIR clips |
+| --- | ---: | ---: | ---: |
+| v6 | 10.09/min | 30.04/min | 0.416 |
+| Regional fusion | 11.51/min | 35.28/min | 0.417 |
+| Phase-aware residual | 10.02/min | 30.47/min | 0.416 |
+| Event sequence | 11.66/min | 34.10/min | 0.406 |
+| Estimator consensus | 12.14/min | 36.26/min | — |
+| Fixed adaptive route | 10.62/min | 30.98/min | — |
+
+The Dhaka development replay takes exactly the first 600 cached frames per clip. Its window differs from earlier archived batch results. Of 42 children at or above the age cut-off, 21 had a v6 point estimate below it. A candidate within 5/min of the expert rate existed for 14 of those 21 cases. Seven lacked such a candidate, and 11 estimates were near half the reference rate. The signal-quality gate withheld 25 of 42 fast cases. These are overlapping diagnostics, based on point estimates and evidence gates. They are distinct from visible prompts. AIR contributes one annotated recording per available subject, 17 recordings and 415 events. AIR is a diagnostic set here because production v6 may have used those subjects during training.
+
+For the 34 unresolved fast cases in the separate 195-child retrospective release replay, the existing outcome table records 15 quality refusals, 16 threshold or competing-rhythm cases, and three independent-tally requests. New methods were evaluated on Dhaka and AIR, with the 195-child cohort excluded from candidate selection. The new decoder and routing variants stay in research because the fast-subgroup results fell short of v6. [Released appraisal](DESKTOP_RELEASE.md) · [Dhaka results](../results/rescue_clinical_sequences.json) · [AIR events](../results/rescue_air_sequences.json).
+
+## Desktop release verification
+
+| Checklist | Implementation and evidence |
+| --- | --- |
+| 30–31 | Phase-aware one-to-one event alignment, prioritized replay windows, individual confirmation and change history after the hand tally. |
+| 32–33 | Side-by-side motion view with model-region overlay, capped gain and stabilization. Capture coach tested through a synthetic camera with each fault and its recovery. |
+| 34–35 | Fixed comparison of regional fusion, residual motion removal, short-time spectra, event decoding, consensus and adaptive routing. Separate Dhaka fast-subgroup errors and retrospective outcome breakdown. |
+| 36–38 | Error localization under the same viewing budget, fixed synthetic inputs, one annotated recording per AIR subject, and a benchmark against sequential, random and quality-prioritized viewing. |
+| 39 | The consented-reader runner and counterbalanced protocol are ready. Reader observations are a separate evidence requirement. |
+| 40–41 | Capture, Analyze, Rescue and Report share the recording. Use Shallow breathing for original/enhanced footage, model evidence and a reviewed tally in one session. Use Camera shake to inspect why stabilization alone cannot restore a reading. |
+| 42 | A versioned worker caches the app, model and bundled training footage after the first connected visit. Uploaded videos stay local and outside the app cache. The Playwright check reloads offline, reads a cached video byte range, runs the model, enhances the frame, verifies the hand tally and exports the review. |
+
+To reproduce, use `python -P research/scripts/eval_rescue_sequences.py clinical <scratch>` and `python -P research/scripts/eval_rescue_sequences.py air <scratch>` with the prepared frame caches. For motion replay run `npx --no-install tsx scripts/eval_event_research.ts synthetic ../results/rescue_motion_events.json` from `web`. Run `node scripts/check_capture_coach.mjs` and `node scripts/check_offline_review.mjs` against a production preview. [Reader protocol](READER_PILOT.md).

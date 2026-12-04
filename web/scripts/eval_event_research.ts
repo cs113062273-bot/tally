@@ -1,0 +1,106 @@
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { analyze } from '../src/engine/analysis';
+import { eventResearch } from '../src/engine/eventSequence';
+import { countRate, type Models } from '../src/engine/estimator';
+import { previewField, warpPreview } from '../src/engine/motionPreview';
+import { evaluateReading } from '../src/engine/reading';
+import { frameVisibility } from '../src/engine/visibility';
+import { matchEvents, medianGap } from '../src/lib/rescue';
+import { framesFromNpy } from './npy';
+
+const models = JSON.parse(readFileSync('src/engine/models.json', 'utf8')) as Models;
+const fs = models.params.fs;
+const [mode, output, jobsFile, cache, first = '0', stride = '1'] = process.argv.slice(2);
+if (!output || !['synthetic', 'clinical', 'air'].includes(mode)) throw new Error('Usage: eval_event_research.ts mode output [jobs cache first stride]');
+
+function analyzeFrames(frames: Float32Array[], H: number, W: number) {
+  const a = analyze(frames, H, W, models.params);
+  const visibility = frames.map(frame => frameVisibility(frame, W));
+  return { a, ...evaluateReading(a, models, visibility) };
+}
+
+function eventMetrics(wave: Float64Array, rate: number, ticks: number[], truth: number[]) {
+  const options = [ticks, countRate(wave.map(v => -v), rate, fs).peaks];
+  const tolerance = Math.min(.35, .35 * medianGap(truth));
+  const scores = options.map(events => {
+    const matched = matchEvents(truth, events.map(tick => tick / fs), tolerance);
+    return {
+      count: events.length, extra: events.length - matched.pairs.length, missed: truth.length - matched.pairs.length,
+      precision: matched.pairs.length / (events.length || 1), recall: matched.pairs.length / truth.length,
+      f1: 2 * matched.pairs.length / (truth.length + events.length), timing_mae_s: matched.pairs.length ? matched.error / matched.pairs.length : null,
+    };
+  });
+  return { emitted: scores[0], opposite: scores[1], phase_diagnostic_f1: Math.max(...scores.map(score => score.f1)) };
+}
+
+function eventRow(frames: Float32Array[], H: number, W: number, truth: number[], id: string) {
+  const { a, estimation: base, gate } = analyzeFrames(frames, H, W);
+  const r = eventResearch(a, base, models);
+  return {
+    row: {
+      id, gate, truth_events: truth.length,
+      rate: { v6: base.rr, roi: r.local.rate, residual: r.corrected.rr, sequence: r.sequence.rate, consensus: r.consensus, routed: r.routed },
+      events: {
+        v6: eventMetrics(base.wave, base.rr, base.peaks, truth),
+        roi: eventMetrics(r.local.wave, r.local.rate, r.local.peaks, truth),
+        residual: eventMetrics(r.corrected.wave, r.corrected.rr, r.corrected.peaks, truth),
+        sequence: eventMetrics(r.sequence.wave, r.sequence.rate, r.sequence.peaks, truth),
+      },
+    },
+    analysis: a, base,
+  };
+}
+
+if (mode === 'synthetic') {
+  const records = [];
+  const H = 180, W = 320;
+  for (const id of ['calm', 'fast', 'mannequin', 'shallow', 'shake']) {
+    const name = `public/samples/training-${id}`;
+    const bytes = execFileSync('ffmpeg', ['-v', 'error', '-i', `${name}.mp4`, '-t', '60',
+      '-vf', `fps=${fs},scale=${W}:${H}:flags=area,format=gray`, '-f', 'rawvideo', 'pipe:1'], { maxBuffer: 40 * 1024 * 1024 });
+    const frames = Array.from({ length: bytes.length / (W * H) }, (_, i) => Float32Array.from(bytes.subarray(i * W * H, (i + 1) * W * H)));
+    const meta = JSON.parse(readFileSync(`${name}.json`, 'utf8')) as { breath_times: number[] };
+    const truth = meta.breath_times.slice(0, -1).map((onset, i) => onset + .4 * (meta.breath_times[i + 1] - onset)).filter(t => t < 60);
+    const { analysis: a, base, row } = eventRow(frames, H, W, truth, id);
+    const blocks = a.gh * a.gw;
+    const heat = Float32Array.from({ length: blocks }, (_, i) => Math.max(base.weights[i], base.weights[i + blocks], base.weights[i + blocks * 2]));
+    const field = previewField(a, heat, models.params, row.gate === 'available')!;
+    const enhanced = [];
+    for (const gain of row.gate === 'available' ? [2, 3] : [1]) {
+      const rendered = frames.map((frame, i) => {
+        const out = new Float32Array(frame.length);
+        warpPreview(frame, out, W, H, 1, field, i / fs, gain, true);
+        return out;
+      });
+      const estimate = analyzeFrames(rendered, H, W);
+      enhanced.push({ gain, gate: estimate.gate, rate: estimate.estimation.rr,
+        events: eventMetrics(estimate.estimation.wave, estimate.estimation.rr, estimate.estimation.peaks, truth) });
+    }
+    records.push({ ...row, enhanced });
+    console.log(id, row.gate, row.rate, enhanced.map(result => ({ gain: result.gain, gate: result.gate, rate: result.rate,
+      extras: Math.min(result.events.emitted.extra, result.events.opposite.extra) })));
+  }
+  writeFileSync(output, JSON.stringify(records, null, 2) + '\n');
+} else {
+  const jobs = JSON.parse(readFileSync(jobsFile, 'utf8')) as { key: string; id: string; ref: number; cutoff: number; times: number[] }[];
+  writeFileSync(output, '');
+  for (let i = Number(first); i < jobs.length; i += Number(stride)) {
+    const { key, id, ref, cutoff, times } = jobs[i];
+    const { frames, H, W } = framesFromNpy(join(cache, `${key}.npy`));
+    const period = frames.slice(0, 60 * fs);
+    if (mode === 'air') {
+      const { row } = eventRow(period, H, W, times, id);
+      appendFileSync(output, JSON.stringify({ ...row, ref }) + '\n');
+      continue;
+    }
+    const { a, estimation: base, gate } = analyzeFrames(period, H, W);
+    const r = eventResearch(a, base, models);
+    const candidate = [...base.candidates.flatMap(candidate => [candidate.spectralRate, candidate.eventRate]), ...base.rhythms.map(peak => peak.rate)]
+      .some(rate => Math.abs(rate - ref) <= 5);
+    appendFileSync(output, JSON.stringify({ id, cutoff, ref, gate, candidate, hw90: base.halfWidth['90'], octave: base.octave,
+      v6: base.rr, peak: base.rrPeak, roi: r.local.rate, residual: r.corrected.rr, sequence: r.sequence.rate,
+      consensus: r.consensus, routed: r.routed, recovered: r.recovered, motion: r.motion }) + '\n');
+  }
+}

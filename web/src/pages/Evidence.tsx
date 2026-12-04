@@ -1,6 +1,7 @@
 import { BlandAltman, CallBars, RateScatter, RiskCoverage, type CallRow, type ClipRow } from '../charts/charts';
 import ev from '../data/evidence.json';
 import release from '../data/release.json';
+import rescue from '../data/rescue-study.json';
 import './evidence.css';
 
 const pct = (v: number, d = 0) => `${(v * 100).toFixed(d)}%`;
@@ -52,6 +53,16 @@ export function Evidence() {
           at {v.facilities} Bangladeshi health facilities, with breath counts from an expert panel.
         </p>
       </header>
+
+      <section className="fig" aria-labelledby="rescue-results">
+        <div className="text">
+          <h2 id="rescue-results">Can focused review find counting errors?</h2>
+          <p>In {rescue.trials} synthetic trials, Rescue located <strong>{rescue.located}</strong> of {rescue.errors} injected mistakes within a {rescue.budget}s review cap.
+            Random review located {rescue.random}. When both counts missed the same breath, Rescue located {rescue.sharedLocated} of {rescue.sharedErrors} omissions.</p>
+          <p>The experiment judges which mistakes fall inside the suggested clips. Reader performance requires a separate study.</p>
+          <p className="caption"><a href="https://github.com/cs113062273-bot/tally/blob/main/docs/RESCUE.md">Rescue evaluation and replay conditions</a></p>
+        </div>
+      </section>
 
       <section className="fig" aria-labelledby="release-results">
         <div className="text">

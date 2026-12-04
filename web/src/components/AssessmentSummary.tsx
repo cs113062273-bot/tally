@@ -69,7 +69,7 @@ export function AssessmentSummary({ result, band, seconds, manual, sample, examp
     {manual && <p className="review-summary" role="status"><b>Manual tally</b>{manual.count === null ? <span>Unable to verify</span> :
       <span><strong className="num">{manual.count}</strong> marked in {seconds} s</span>}</p>}
     {delta !== null && <p className="summary-note"><b className="num">{delta.toFixed(1)}/min</b> difference{age ? crosses ? ' · opposite sides of the cut-off' : ' · same side of the cut-off' : ''}</p>}
-    {reviewed && rescue?.edits.length ? <p className="review-summary"><b>Rescue review</b><span>{reviewed.pending || reviewed.uncertain
+    {reviewed && rescue?.edits.length ? <p className="review-summary rescue-summary" data-reviewed-count={reviewed.pending || reviewed.uncertain ? undefined : reviewed.count}><b>Rescue review</b><span>{reviewed.pending || reviewed.uncertain
       ? `${reviewed.pending} pending · ${reviewed.uncertain} unclear` : `${reviewed.count} after review`}</span></p> : null}
     {seconds < 60 && <p className="summary-note">{seconds}-second clip. Use a full minute for an age-based reading.</p>}
     {verdict && <div className={`verdict ${verdict.kind}`} role="status"><b>{verdict.title}</b><p>{verdict.detail}</p></div>}

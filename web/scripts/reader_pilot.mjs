@@ -1,33 +1,29 @@
 // Runs one consenting adult reader through the desktop pilot. Stores only local, anonymous measurements.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
-const [slotArg] = process.argv.slice(2);
+const [slotArg, consent] = process.argv.slice(2);
 const setup = slotArg === '--check-setup';
 const slot = setup ? 1 : Number(slotArg);
 assert.ok(Number.isInteger(slot) && slot >= 1 && slot <= 6, 'Pass a participant slot (1–6), or --check-setup.');
-const temp = mkdtempSync(join(tmpdir(), 'tally-reader-'));
-const source = process.env.TALLY_URL ?? 'http://127.0.0.1:4184/';
+assert.ok(setup || consent === '--consented', 'Use --consented after the reader has agreed to participate.');
+const source = process.env.TALLY_URL ?? 'http://127.0.0.1:4202/';
 const cutoff = 50;
-const phantom = join(temp, 'pilot-motion.mp4');
-const files = ['public/samples/phantom-calm.mp4', 'public/samples/phantom-fast.mp4', phantom].map((file) => resolve(file));
-const modes = ['manual', 'sequential', 'alongside'];
+const files = ['training-calm', 'training-mannequin', 'training-shake'].map(name => resolve(`public/samples/${name}.mp4`));
+const modes = ['manual', 'alongside', 'rescue'];
 const instructions = {
   manual: 'Choose “Count by hand only”, play the clip, and mark each breath. Save your tally when the minute ends.',
-  sequential: 'Start the analysis, then choose “Recount by hand” and play the clip. Mark each breath and compare the tally at the end.',
-  alongside: 'Choose “Count by hand alongside Tally”. Mark each breath and compare the tally at the end.',
+  alongside: 'Count alongside Tally. Use the original analysis and result to check your count.',
+  rescue: 'Count alongside Tally, then review event differences with Rescue when it becomes available.',
 };
 const rows = [];
 const output = join(tmpdir(), `tally-reader-${slot}-${Date.now()}.json`);
 let browser;
 
 try {
-  execFileSync('python', ['../research/scripts/make_phantom.py', phantom, '--size', '640x360', '--rate', '51',
-    '--seed', '5501', '--shake', '0.6', '--light', '0.65'], { stdio: 'ignore' });
   browser = await chromium.launch({ channel: 'chrome', headless: setup });
   for (let i = 0; i < modes.length; i++) {
     // The first three slots rotate order and assignment; the second three reverse the rotations.
@@ -45,15 +41,26 @@ try {
       name: 'Pilot recording.mp4', mimeType: 'video/mp4', buffer: readFileSync(file),
     });
     await button(/2–11 mo/).click();
-    const startName = {
-      manual: 'Count by hand only', sequential: 'Start counting for 60 s', alongside: 'Count by hand alongside Tally',
-    }[mode];
+    const startName = mode === 'manual' ? 'Count by hand only' : 'Count by hand alongside Tally';
     await button(startName).waitFor();
-    await page.evaluate(({ heading, instruction, startName }) => {
+    await page.evaluate(({ heading, instruction, startName, mode }) => {
+      const controls = document.createElement('section');
+      controls.style.cssText = 'position:sticky;top:0;z-index:10;text-align:center;padding:9px 14px;background:#e4ebff;color:#0f2328';
       const banner = document.createElement('p');
       banner.textContent = `${heading}. ${instruction}`;
-      banner.style.cssText = 'text-align:center;padding:10px 20px;margin:0;background:#e4ebff;color:#0f2328';
-      document.body.prepend(banner);
+      controls.append(banner);
+      const finish = document.createElement('button');
+      finish.textContent = 'Finish trial';
+      finish.disabled = true;
+      const stop = document.createElement('button');
+      stop.textContent = 'Leave trial unresolved';
+      controls.append(finish, stop);
+      document.body.prepend(controls);
+      if (mode !== 'rescue') {
+        const style = document.createElement('style');
+        style.textContent = '.rescue-stage,.rescue-entry,.enhance-toggle { display: none !important; }';
+        document.head.append(style);
+      }
       for (const el of document.querySelectorAll('.actions button')) {
         if (el.innerText !== startName) el.style.display = 'none';
       }
@@ -62,28 +69,50 @@ try {
           window.pilotStarted = performance.now();
         }
       }, true);
-    }, { heading, instruction: instructions[mode], startName });
-    if (!setup) {
-      await page.locator('.review-summary').waitFor({ timeout: 300000 });
-      observation = await page.evaluate((manual) => {
-        const tally = document.querySelector('.review-summary strong');
-        const verdict = document.querySelector('.reading .verdict[role="status"]');
-        return {
-          elapsed_s: (performance.now() - window.pilotStarted) / 1000,
-          marks: tally ? Number(tally.textContent) : null,
-          app_decision: manual ? null : verdict?.classList.contains('fast') ? 'at_or_above'
-            : verdict?.classList.contains('normal') ? 'below' : 'unresolved',
+      let savedAt = null, replayStart = null, replayMs = 0;
+      const video = document.querySelector('video');
+      video.addEventListener('play', () => { if (savedAt !== null) replayStart = performance.now(); });
+      video.addEventListener('pause', () => {
+        if (replayStart !== null) { replayMs += performance.now() - replayStart; replayStart = null; }
+      });
+      new MutationObserver(() => {
+        const manualSaved = !!document.querySelector('.assessment-summary .review-summary');
+        if (manualSaved) savedAt ??= performance.now();
+        const busy = !!document.querySelector('.sample-progress progress');
+        finish.disabled = !manualSaved || busy;
+      }).observe(document.getElementById('root'), { childList: true, subtree: true });
+      const finishTrial = unresolved => {
+        if (window.pilotObservation) return;
+        const tally = document.querySelector('.assessment-summary .review-summary strong');
+        const reviewed = document.querySelector('[data-reviewed-count]');
+        const inReview = !!document.querySelector('.assessment-summary .rescue-summary');
+        const aiStatus = document.querySelector('.assessment-summary .verdict[role="status"]')?.classList;
+        const original = tally ? Number(tally.textContent) : null;
+        const final = unresolved ? null : reviewed ? Number(reviewed.dataset.reviewedCount) : inReview ? null : original;
+        window.pilotObservation = {
+          elapsed_s: window.pilotStarted === undefined ? null : (performance.now() - window.pilotStarted) / 1000,
+          replay_s: (replayMs + (replayStart === null ? 0 : performance.now() - replayStart)) / 1000,
+          original, final, unresolved: unresolved || final === null,
+          app_decision: mode === 'manual' ? null : aiStatus?.contains('fast') ? 'at_or_above'
+            : aiStatus?.contains('normal') ? 'below' : 'unresolved',
         };
-      }, mode === 'manual');
+      };
+      finish.addEventListener('click', () => finishTrial(false));
+      stop.addEventListener('click', () => finishTrial(true));
+    }, { heading, instruction: instructions[mode], startName, mode });
+    if (!setup) {
+      const ended = await page.waitForFunction(() => window.pilotObservation, null, { timeout: 360000 })
+        .then(handle => handle.jsonValue(), () => null);
+      observation = ended ?? { elapsed_s: 360, replay_s: null, original: null, final: null, unresolved: true, app_decision: 'timeout' };
     }
     if (setup) console.log(`Ready: ${mode}`);
     else {
-      assert.ok(Number.isFinite(observation.elapsed_s), 'Start time was not captured');
-      const { marks, elapsed_s, app_decision } = observation;
-      const manualDecision = marks === null ? 'unresolved' : marks >= cutoff ? 'at_or_above' : 'below';
-      rows.push({ mode, scene: scene + 1, reference_marks: reference, marks, elapsed_s: +elapsed_s.toFixed(2),
-        absolute_count_error: marks === null ? null : Math.abs(marks - reference),
-        decision: app_decision ?? manualDecision, missed_fast: reference >= cutoff && (app_decision ?? manualDecision) === 'below' });
+      const { original, final, elapsed_s, replay_s, app_decision, unresolved } = observation;
+      const decision = final === null ? 'unresolved' : final >= cutoff ? 'at_or_above' : 'below';
+      rows.push({ mode, scene: scene + 1, reference_marks: reference, original, final, elapsed_s: elapsed_s === null ? null : +elapsed_s.toFixed(2),
+        replay_s: replay_s === null ? null : +replay_s.toFixed(2),
+        absolute_count_error: final === null ? null : Math.abs(final - reference), unresolved,
+        decision, app_decision, missed_fast: reference >= cutoff && decision === 'below' });
       writeFileSync(output, JSON.stringify({ participant_slot: slot, cutoff, rows }, null, 2) + '\n');
       console.log(output);
     }
@@ -91,5 +120,4 @@ try {
   }
 } finally {
   await browser?.close();
-  rmSync(temp, { recursive: true, force: true });
 }

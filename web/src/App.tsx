@@ -20,10 +20,18 @@ const current = (): Route => {
 
 export default function App() {
   const [route, setRoute] = useState<Route>(current);
+  const [offlineReady, setOfflineReady] = useState(false);
   useEffect(() => {
     const on = () => { setRoute(current()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
+  }, []);
+  useEffect(() => {
+    if (!navigator.serviceWorker) return;
+    const update = () => setOfflineReady(!!navigator.serviceWorker.controller);
+    update();
+    navigator.serviceWorker.addEventListener('controllerchange', update);
+    return () => navigator.serviceWorker.removeEventListener('controllerchange', update);
   }, []);
   return (
     <>
@@ -44,6 +52,7 @@ export default function App() {
       <footer className="foot">
         <div className="shell">
           <span>Research prototype</span>
+          {offlineReady && <span>Offline ready</span>}
           <a href="https://github.com/cs113062273-bot/tally">Source code</a>
         </div>
       </footer>

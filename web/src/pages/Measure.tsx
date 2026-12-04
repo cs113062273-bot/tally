@@ -4,7 +4,9 @@ import { MOTION_SCALE, MOTION_STEP, type RegionName, type RegionPoint } from '..
 import { AssessmentSummary } from '../components/AssessmentSummary';
 import { assessmentVerdict } from '../lib/assessment';
 import { ClipReview } from '../components/ClipReview';
+import { CaptureCoach } from '../components/CaptureCoach';
 import { HeatOverlay } from '../components/HeatOverlay';
+import { MotionPreview } from '../components/MotionPreview';
 import { RescuePanel } from '../components/RescuePanel';
 import { Trace } from '../components/Trace';
 import { FS, frameSize, markBreath, type Facing } from '../lib/capture';
@@ -33,6 +35,7 @@ export function Measure() {
   const [reviewEdits, setReviewEdits] = useState<ReviewEdit[]>([]);
   const [rescueOpen, setRescueOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [enhanced, setEnhanced] = useState(false);
   const previewStop = useRef<number | null>(null);
   const [time, setTime] = useState(0);
   const [layerChoice, setLayer] = useState<Layer | null>(null);
@@ -67,6 +70,7 @@ export function Measure() {
   const withheld = !!res && res.gate !== 'available';
   const layer = layerChoice ?? (trainingSample ? withheld ? 'edge' : 'motion' : 'original');
   const displayEvidence = !!res && !manual && !liveDraft;
+  const enhancedField = displayEvidence && review && enhanced ? res?.preview : null;
   const motionMap = res?.evidence.maps[Math.min(res.evidence.maps.length - 1, Math.floor(time / MOTION_STEP))];
   const cutOff = AGE_BANDS.find(option => option.id === selectedBand)?.threshold;
   const rescue = useMemo(() => displayEvidence && res?.gate === 'available' && review && !short && manualResult?.times && res.peaks.length >= 3
@@ -109,6 +113,7 @@ export function Measure() {
     setRescueOpen(false);
     setReportOpen(false);
     previewStop.current = null;
+    setEnhanced(false);
     setLayer(null);
     setRegionMarks({});
     setMarking(null);
@@ -177,7 +182,7 @@ export function Measure() {
         <span aria-current={!res ? 'step' : undefined}>Capture</span>
         <button type="button" disabled={!displayEvidence} aria-pressed={displayEvidence && !rescueOpen && !reportOpen}
           onClick={() => { setReportOpen(false); setRescueOpen(false); previewStop.current = null; }}>Analyze</button>
-        <button type="button" disabled={!rescue} aria-pressed={rescueOpen && !!rescue}
+        <button type="button" className="rescue-stage" disabled={!rescue} aria-pressed={rescueOpen && !!rescue}
           onClick={() => { setReportOpen(false); setRescueOpen(true); }}>Rescue</button>
         <button type="button" disabled={manual || liveDraft || !(res || savedReview)} aria-pressed={reportOpen}
           onClick={() => { setRescueOpen(false); previewStop.current = null; setReportOpen(true); }}>Report</button>
@@ -191,8 +196,10 @@ export function Measure() {
               {LAYERS.filter(([id]) => id !== 'reliability' || !withheld).map(([id, label]) => (
                 <button key={id} type="button" aria-pressed={layer === id} onClick={() => setLayer(id)}>{label}</button>
               ))}
+              {res?.preview && <button type="button" className="enhance-toggle" aria-pressed={enhanced} onClick={() => setEnhanced(!enhanced)}>Enhance</button>}
             </div>
           </div>}
+          <div className={`viewer-pair${enhancedField ? ' enhanced' : ''}`}>
           <div
             className={`viewer ${s.source ? 'live' : ''} ${drag ? 'drag' : ''} ${trainingSample ? 'training-sample' : ''}`}
             style={{ aspectRatio: `${size.W} / ${size.H}`, maxWidth: s.source ? 312 * size.W / size.H : undefined }}
@@ -201,7 +208,7 @@ export function Measure() {
             onDrop={onDrop}
           >
             <video ref={videoRef} playsInline muted hidden={!s.source} controls={!!exampleAge && !manual && !review} />
-            {displayEvidence && res && !live && layer !== 'original' && motionMap && (layer !== 'reliability' || !withheld) && <>
+            {displayEvidence && res && !enhancedField && !live && layer !== 'original' && motionMap && (layer !== 'reliability' || !withheld) && <>
               <HeatOverlay heat={layer === 'reliability' ? res.heat : motionMap.motion} gh={res.gh} gw={res.gw} W={size.W} H={size.H}
                 cell={res.evidence.cell} bcells={res.evidence.blockCells} mode={layer} scale={MOTION_SCALE} />
               <span className="overlay-key">{layer === 'reliability' ? 'Whole-clip model weights ? 0.5?1' :
@@ -253,12 +260,7 @@ export function Measure() {
                 )}
               </div>
             )}
-            {s.source === 'camera' && busy && (s.hints.dark || s.hints.moving) && (
-              <div className="hud" style={{ top: 'auto', bottom: 18 }}>
-                {s.hints.dark && <span className="chip warn">Add more light</span>}
-                {s.hints.moving && <span className="chip warn">Steady the camera</span>}
-              </div>
-            )}
+            {live && (s.phase === 'ready' || busy) && <CaptureCoach videoRef={videoRef} framing={s.phase === 'ready'} />}
             {s.source === 'camera' && s.phase === 'ready' && s.cameras > 1 && (
               <div className="camctl">
                 <button onClick={() => openCamera(s.facing === 'environment' ? 'user' : 'environment')}>
@@ -269,6 +271,8 @@ export function Measure() {
             {s.source && busy && !parallelFile && !exampleAge && (
               <div className="progress"><div style={{ width: `${(100 * s.t) / s.T}%` }} /></div>
             )}
+          </div>
+          {enhancedField && <MotionPreview videoRef={videoRef} field={enhancedField} width={size.W} height={size.H} amplifiable={!withheld} />}
           </div>
           <input
             ref={fileRef} type="file" accept="video/*" hidden id="file-input"
@@ -384,7 +388,7 @@ export function Measure() {
           {s.error && <div className="verdict recount" role="alert"><p>{s.error}</p></div>}
 
           <div className="actions">
-            {rescue && !rescueOpen && <button type="button" className="btn primary" onClick={() => { setReportOpen(false); setRescueOpen(true); }}>
+            {rescue && !rescueOpen && <button type="button" className="btn primary rescue-entry" onClick={() => { setReportOpen(false); setRescueOpen(true); }}>
               {rescue.events.length ? `Review ${rescue.events.length} event differences` : 'Compare breath events'}
             </button>}
             {s.phase === 'ready' && (
