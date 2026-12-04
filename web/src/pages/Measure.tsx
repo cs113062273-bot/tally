@@ -143,6 +143,18 @@ export function Measure() {
   useEffect(() => {
     if (review && !manual && !exampleAge) videoRef.current!.currentTime = 0;
   }, [review, manual, exampleAge]);
+  const liveCounting = liveTally && s.phase === 'counting';
+  useEffect(() => {
+    if (!liveCounting) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.key.toLowerCase() !== 'b') return;
+      event.preventDefault();
+      const time = videoRef.current!.currentTime;
+      setLiveMarks((marks) => marks && markBreath(marks, time));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [liveCounting, videoRef]);
 
   const setReviewMode = (next: boolean) => {
     if (next && s.source === 'file' && verdict?.kind === 'repeat') setSameRecordingRepeat(verdict.detail);
@@ -459,7 +471,7 @@ export function Measure() {
                 onClick={() => {
                   const time = videoRef.current!.currentTime;
                   setLiveMarks((marks) => marks && markBreath(marks, time));
-                }}>Mark a breath</button>
+                }} aria-keyshortcuts="B">Mark a breath <kbd aria-hidden="true">B</kbd></button>
               <div className="switch">
                 <button className="btn ghost" disabled={s.phase !== 'counting' || !liveCount}
                   onClick={() => setLiveMarks((marks) => marks?.slice(0, -1) ?? null)}>Undo mark</button>
