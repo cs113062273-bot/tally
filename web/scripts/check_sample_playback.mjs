@@ -153,6 +153,8 @@ try {
     const overlays = await page.locator('.heat').evaluateAll(items => items.map(canvas => canvas.toDataURL()));
     assert.equal(overlays.length, 2);
     assert.notEqual(overlays[0], overlays[1]);
+    const traceTops = await page.locator('.compare-recording .clip-review').evaluateAll(items => items.map(element => element.getBoundingClientRect().top));
+    assert.ok(Math.abs(traceTops[0] - traceTops[1]) < 1, 'Comparison traces align across both columns');
     if (pair.includes('shake') && process.env.TALLY_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.TALLY_SCREENSHOT_DIR, 'tally-compare.png'), fullPage: true });
     if (pair.includes('shake')) {
       await slider.fill('59.5');
